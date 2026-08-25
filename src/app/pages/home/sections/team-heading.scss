@@ -1,0 +1,11 @@
+// Moved out of team-heading.html. The "view all Team" link carried the WordPress
+// editor's usual three nested inline styles — underline on the outer span, blue
+// on the inner span, and both again on the anchor. All three only ever coloured
+// the anchor's text, so they collapse to this single rule.
+//
+// Scoped by Elementor element id, not by the component: `ViewEncapsulation.None`
+// means these rules are injected globally.
+.elementor-element-004be73 h6 a {
+  color: #0000ff;
+  text-decoration: underline;
+}

@@ -1,0 +1,16 @@
+// Moved out of stats.html. The "50+" and "100+" figures shipped from WordPress
+// with a malformed inline font shorthand — `style=", sans-serif;font-size: 30px;
+// font-style: normal;font-weight: 600"`. The leading `, sans-serif` is a
+// declaration with no property name, so the browser drops it and applies only
+// the three below; those three are reproduced here verbatim.
+//
+// Scoped by Elementor element id, not by the component: `ViewEncapsulation.None`
+// means these rules are injected globally.
+.elementor-element-9e978b5,
+.elementor-element-c021f81 {
+  .elementor-heading-title > span {
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 600;
+  }
+}

@@ -1,13 +1,83 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <title>ResponscityWebsite</title>
-  <base href="/">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <title>Home Page - Responscity</title>
+  <base href="/">
+
+  <meta name="description" content="Innovative technology solutions for urban development, disaster management, and governance. Our expertise spans smart city management, e-governance platforms, and advanced disaster response systems, all designed to foster sustainable and efficient communities.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Home Page - Responscity">
+  <meta property="og:site_name" content="Responscity">
+  <meta property="og:image" content="/wp-content/uploads/2025/07/New2-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/wp-content/uploads/2025/07/cropped-responscity-symbol-135x135-36-32x32.png" sizes="32x32">
+  <link rel="icon" href="/wp-content/uploads/2025/07/cropped-responscity-symbol-135x135-36-192x192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/wp-content/uploads/2025/07/cropped-responscity-symbol-135x135-36-180x180.png">
+
+  <!-- The site's own theme bundles, taken verbatim from responscity.co.in.
+       LiteSpeed builds a separate combined stylesheet per page and they are NOT
+       interchangeable — each carries only the templates that page enqueues, so
+       applying both at once restyles the other page's footer. Only the active
+       page's is enabled; the page component toggles them via `disabled`.
+       Note a disabled sheet is not downloaded at all, so enabling one starts a
+       fetch — `ElementorPage` waits for it before measuring the page. -->
+  <link rel="stylesheet" href="vendor/theme.css" data-page-theme="home">
+  <link rel="stylesheet" href="vendor/theme-solutions.css" data-page-theme="solutions" disabled>
+  <link rel="stylesheet" href="vendor/theme-about.css" data-page-theme="about" disabled>
+  <link rel="stylesheet" href="vendor/theme-blog.css" data-page-theme="blog" disabled>
+  <link rel="stylesheet" href="vendor/theme-case-studies.css" data-page-theme="case-studies" disabled>
+  <link rel="stylesheet" href="vendor/theme-faq.css" data-page-theme="faq" disabled>
+  <link rel="stylesheet" href="vendor/theme-why-us.css" data-page-theme="why-us" disabled>
+  <link rel="stylesheet" href="vendor/theme-team.css" data-page-theme="team" disabled>
+  <link rel="stylesheet" href="vendor/theme-careers.css" data-page-theme="careers" disabled>
+  <link rel="stylesheet" href="vendor/theme-reviews-awards.css" data-page-theme="reviews-awards" disabled>
+  <link rel="stylesheet" href="vendor/theme-partnerships.css" data-page-theme="partnerships" disabled>
+  <link rel="stylesheet" href="vendor/theme-dhi-post.css" data-page-theme="how-startups-are-cutting-cloud-costs-renegotiating-deals-with-service-providers" disabled>
+  <link rel="stylesheet" href="vendor/theme-disaster-management.css" data-page-theme="industries__trashed/disaster_management" disabled>
+  <link rel="stylesheet" href="vendor/theme-citizen-connect-portal.css" data-page-theme="industries__trashed/citizen_connect_portal" disabled>
+  <link rel="stylesheet" href="vendor/theme-citizen-connect-mobile.css" data-page-theme="industries__trashed/citizen_connect_mobile" disabled>
+  <link rel="stylesheet" href="vendor/theme-disaster-management-post.css" data-page-theme="disaster_management" disabled>
+  <link rel="stylesheet" href="vendor/theme-dhi.css" data-page-theme="dhi" disabled>
+  <link rel="stylesheet" href="vendor/theme-flood-management-post.css" data-page-theme="how-chat-gpt-is-revolutionizing-the-way-we-find-information" disabled>
+  <link rel="stylesheet" href="vendor/theme-citizen-connect.css" data-page-theme="citizen_connect" disabled>
+  <link rel="stylesheet" href="vendor/theme-solutions-disaster-management.css" data-page-theme="solutions/disaster_management" disabled>
+  <link rel="stylesheet" href="vendor/theme-e-governance.css" data-page-theme="solutions/e_governance" disabled>
+  <link rel="stylesheet" href="vendor/inline.css">
+  <!-- Elementor's dialog library styles, which the live site loads on demand for
+       the header mega-menu popups. Generic and identical for every page. -->
+  <link rel="stylesheet" href="vendor/dialog.min.css">
+
+  <!-- Inter / Inter Tight are deliberately NOT loaded, to match the live site.
+       responscity.co.in links these two stylesheets from a stale origin host
+       where they 404, so it registers no @font-face for them and renders in the
+       system sans-serif fallback. The real fonts are downloaded and ready in
+       vendor/ — enabling the two links below switches the site to genuine Inter,
+       which looks better but no longer matches production. Fix the font hosting
+       upstream first, then turn these on.
+  <link rel="stylesheet" href="vendor/intertight.css">
+  <link rel="stylesheet" href="vendor/inter.css">
+  -->
+  <script>
+    // Enable the bundle matching the entry URL before first paint; the HTML
+    // `disabled` attribute alone is not honoured by every engine.
+    (function () {
+      // The whole path, not just its first segment: nested pages such as
+      // /industries__trashed/disaster_management/ have their own bundle.
+      var id = location.pathname.replace(/^\/+|\/+$/g, '') || 'home';
+      document.querySelectorAll('link[data-page-theme]').forEach(function (l) {
+        l.disabled = l.dataset.pageTheme !== id;
+      });
+    })();
+  </script>
 </head>
-<body>
+<!-- Classes common to every page, so the chrome is styled before Angular boots.
+     Each page component then sets its full, page-specific list. -->
+<body class="wp-singular page-template-default page wp-custom-logo wp-embed-responsive wp-theme-tecnologia esm-default full header-layout-logo-menu has-page-header no-middle-header responsive-layout vamtam-is-elementor elementor-active elementor-pro-active vamtam-wc-cart-empty wc-product-gallery-slider-active vamtam-font-smoothing layout-full elementor-default elementor-kit-5 elementor-page">
   <app-root></app-root>
 </body>
 </html>

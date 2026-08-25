@@ -1,0 +1,152 @@
+/* ---------------------------------------------------------------------------
+   Bootstrap, assembled by hand — everything except Reboot.
+
+   The page templates are the live site's markup kept verbatim, styled by the
+   per-page bundles in public/vendor/. Bootstrap's Reboot sets bare element
+   selectors (body font, heading sizes, link colour, margins), so pulling in the
+   whole of `bootstrap.css` would restyle every one of those pages at once.
+   There is no prebuilt Reboot-free file that still carries the components, so
+   the pieces are imported individually below.
+
+   Verified with `node tools/measure-render.js` (21 routes x 3 widths): with
+   these imports and no Bootstrap classes on the copied markup, every element
+   lands exactly where it did before. Re-run that check before adding an import.
+
+   Class collisions with the copied markup were checked exhaustively against the
+   full bootstrap.css. The dead Tailwind / Mobirise classes that pasted content
+   carried have been removed from e-governance.html and
+   solutions-disaster-management.html, so `container`, `row`, `col-*` and `py-5`
+   are ours alone. `clearfix` in home.html is the one remaining overlap and
+   measures identical.
+
+   Bootstrap 5.3 still uses `@import` internally, so the build prints Sass
+   deprecation warnings. They come from Bootstrap's own files, not from here.
+--------------------------------------------------------------------------- */
+
+@import 'bootstrap/scss/functions';
+
+/* --- Bootstrap configuration, so the theme's geometry comes out of Bootstrap's
+       own variables instead of hand-written CSS. ------------------------------
+
+   Elementor's boxed section is `max-width: 1280px` with 30px section padding,
+   i.e. the cap starts biting at a 1340px viewport. Moving the xxl breakpoint to
+   1340px and its container to 1280px makes `.container-xxl` reproduce that
+   exactly at every width, rather than approximately. */
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1340px,
+);
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1280px,
+);
+
+$primary: #010ed0; // --e-global-color-vamtam_accent_1
+$border-radius: 4px;
+$border-radius-sm: 4px;
+
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+
+/* 30px is the theme's section gutter and has no slot on Bootstrap's 0/4/8/16/24/48
+   scale, so the scale is extended rather than the padding hard-coded. */
+$spacers: map-merge(
+  $spacers,
+  (
+    'gutter': 30px,
+  )
+);
+
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+/* The header's three columns are 15.666% / 56.997% / 27.292% — Elementor's own
+   proportions, which do not land on Bootstrap's 12ths. Extending the width
+   utility keeps them as generated Bootstrap classes (`.w-logo`, `.w-nav`,
+   `.w-actions`) instead of a hand-written rule, and keeps the menu centred
+   exactly where it sits today. */
+$utilities: map-merge(
+  $utilities,
+  (
+    'width':
+      map-merge(
+        map-get($utilities, 'width'),
+        (
+          responsive: true,
+          values:
+            map-merge(
+              map-get(map-get($utilities, 'width'), 'values'),
+              (
+                logo: 15.666%,
+                nav: 56.997%,
+                actions: 27.292%,
+              )
+            ),
+        )
+      ),
+  )
+);
+
+/* NOTE: `bootstrap/scss/reboot` is deliberately absent — see the header above. */
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/transitions';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/navbar';
+@import 'bootstrap/scss/dropdown';
+@import 'bootstrap/scss/utilities/api';
+
+/* ---------------------------------------------------------------------------
+   Brand values as Bootstrap variables.
+
+   Every number here was read off the rendered header before it was converted
+   (getComputedStyle, so the --e-global-color-vamtam_* chain is already
+   resolved). Setting Bootstrap's own custom properties means the navbar and
+   buttons below carry the Responscity look without a single new CSS class.
+
+   The site declares Inter / Inter Tight but deliberately never loads them (they
+   404 on live), so both resolve to the system sans-serif. Declared the same way
+   here so the fallback matches.
+--------------------------------------------------------------------------- */
+:root {
+  --rc-ink: #242627;
+  --rc-font-heading: 'Inter Tight', sans-serif;
+  --rc-font-body: 'Inter', sans-serif;
+
+  /* Navbar: 70px tall, white, items in Inter Tight 16/1.2 500 with the theme's
+     20px/5px padding and 11px gap either side (--e-nav-menu-horizontal-menu-item-margin
+     was calc(22px / 2)). */
+  --bs-navbar-padding-y: 0;
+  --bs-navbar-padding-x: 0;
+  --bs-navbar-color: var(--rc-ink);
+  --bs-navbar-hover-color: #{$primary};
+  --bs-navbar-active-color: #{$primary};
+  --bs-navbar-brand-padding-y: 0;
+  --bs-navbar-brand-margin-end: 0;
+  --bs-nav-link-color: var(--rc-ink);
+  --bs-nav-link-hover-color: #{$primary};
+  --bs-nav-link-font-size: 16px;
+  --bs-nav-link-font-weight: 500;
+  --bs-nav-link-padding-y: 20px;
+  --bs-nav-link-padding-x: 5px;
+
+  /* Dropdown panel: same white as the bar, hairline border, soft shadow. */
+  --bs-dropdown-bg: #ffffff;
+  --bs-dropdown-border-color: rgba(0, 0, 0, 0.1);
+  --bs-dropdown-border-radius: 0;
+  --bs-dropdown-link-color: var(--rc-ink);
+  --bs-dropdown-link-active-color: #{$primary};
+  --bs-dropdown-link-active-bg: #ffffff;
+  --bs-dropdown-item-padding-y: 15px;
+  --bs-dropdown-spacer: 6px;
+}
