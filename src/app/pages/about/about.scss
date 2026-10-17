@@ -1,0 +1,521 @@
+/* About page.
+   Layout comes from Bootstrap classes in about.html; this file holds only the
+   values Bootstrap has no utility for (brand colours, exact sizes, breakpoints).
+   Everything is nested under `.about-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h4` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+
+.about-page {
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  // Standard block: content up to $width wide, 30px gutters ($phone-gutter on phones).
+  @mixin block($width) {
+    max-width: calc(#{$width} + 60px);
+    margin-inline: auto;
+    padding-inline: 30px;
+
+    @include mobile {
+      max-width: none;
+      padding-inline: $phone-gutter;
+    }
+  }
+
+  /* ---- Intro: badge and headline ------------------------------------------- */
+  .about-intro {
+    max-width: 860px;
+    margin-inline: auto;
+    padding: calc(5vh + 30px) 40px calc(1vh + 10px);
+
+    @include mobile {
+      padding: 30px $phone-gutter 1vh;
+    }
+  }
+
+  .about-intro__badge {
+    margin-bottom: 20px;
+    padding: 4px 9px 6px;
+    background-color: $panel;
+
+    span {
+      font-family: var(--rc-font-heading);
+      font-size: 10px;
+      line-height: 17px;
+      letter-spacing: 1px;
+      color: $badge-text;
+    }
+
+    @include mobile {
+      margin-bottom: 10px;
+    }
+  }
+
+  .about-intro__title {
+    margin: 0 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: $heading;
+
+    @include tablet {
+      font-size: 35px;
+    }
+
+    @include mobile {
+      margin-bottom: 15px;
+      font-size: 30px;
+    }
+  }
+
+  /* ---- Timeline -------------------------------------------------------------- */
+  .about-timeline {
+    @include block(800px);
+
+    margin-top: 30px;
+
+    @include mobile {
+      margin-top: 0;
+    }
+  }
+
+  .timeline {
+    position: relative;
+  }
+
+  // The big marker rides down the line (it sticks 200px from the top).
+  // Only as wide as the dot: it is scaled up while scrolling, and a full-width
+  // box would spill past the screen edge.
+  .timeline__marker {
+    position: sticky;
+    top: 200px;
+    z-index: 10;
+    width: max-content;
+    margin: 0 auto -23px;
+
+    // On phones the line sits 15px in (the milestone inset); centre the 20px dot on it.
+    @include mobile {
+      margin: 0 0 -20px 5px;
+    }
+  }
+
+  .timeline__marker-dot {
+    font-size: 20px;
+    line-height: 27px;
+    color: $accent;
+    transform-origin: center bottom;
+    transition: transform 0.1s;
+  }
+
+  .milestone__col {
+    position: relative;
+    width: 50%;
+
+    // Left column; the right column carries the line.
+    &:first-child {
+      padding: 5% 11% 5% 0;
+    }
+
+    &:last-child {
+      padding: 5% 0 5% 11%;
+      border-left: 1px solid $border;
+    }
+
+    @include tablet {
+      &:first-child {
+        padding-right: 7.5%;
+      }
+
+      &:last-child {
+        padding-left: 7.5%;
+      }
+    }
+
+    // One column on phones, every block beside the line.
+    @include mobile {
+      width: 100%;
+
+      &:first-child,
+      &:last-child {
+        padding: 0 0 30px 20px;
+        border-left: 1px solid $border;
+      }
+    }
+  }
+
+  .milestone {
+    @include mobile {
+      padding-inline: 15px;
+    }
+  }
+
+  .milestone__dot {
+    position: absolute;
+    top: 45%;
+    left: -9px;
+    font-size: 16px;
+    color: $accent;
+
+    &--top {
+      @include mobile {
+        top: 3%;
+      }
+    }
+  }
+
+  .milestone__image {
+    height: 300px;
+    border-radius: 4px;
+    object-fit: cover;
+
+    &--stretch {
+      object-fit: fill;
+    }
+  }
+
+  .milestone__year {
+    margin: 0 0 4px;
+    font-size: 14px;
+    line-height: 22.4px;
+    color: $muted;
+
+    @include mobile {
+      line-height: 24px;
+    }
+  }
+
+  .milestone__title {
+    margin: 0 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $heading;
+
+    @include tablet {
+      font-size: 22px;
+    }
+
+    @include mobile {
+      font-size: 18px;
+      line-height: 1.4;
+    }
+  }
+
+  .milestone__text {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: $muted;
+
+    @include mobile {
+      line-height: 1.5;
+    }
+  }
+
+  /* ---- Why us ----------------------------------------------------------------- */
+  .about-why {
+    @include block(800px);
+
+    margin-top: 100px;
+    // The copy ends with an empty paragraph's worth of space.
+    padding-bottom: 50px;
+
+    @include tablet {
+      margin-top: 60px;
+    }
+
+    @include mobile {
+      margin-top: 40px;
+      padding-bottom: 20px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: $muted;
+    }
+  }
+
+  .about-why__badge {
+    @include badge;
+
+    display: table;
+    margin-bottom: 20px;
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+
+  /* ---- Core values banner --------------------------------------------------- */
+  .about-banner {
+    @include block(1280px);
+
+    margin-top: 90px;
+
+    @include tablet {
+      margin-top: 60px;
+    }
+
+    @include mobile {
+      margin-top: 10px;
+    }
+  }
+
+  .about-banner__panel {
+    padding: 25px;
+    border-radius: 4px;
+    background: $ink url('/wp-content/uploads/2023/03/shape-dots.svg') no-repeat 90% 100% / auto;
+
+    @include tablet {
+      background-position: 65vw 15vh;
+      background-size: 30vw auto;
+    }
+
+    @include mobile {
+      padding: 20px 35px;
+      background-position: 60vw 4em;
+      background-size: 200px auto;
+    }
+  }
+
+  .about-banner__badge {
+    @include badge;
+
+    display: table;
+    margin-bottom: calc(20px + 13vh);
+    background-color: rgb(0 0 0 / 15%);
+    color: $accent-soft;
+
+    @include tablet {
+      margin-bottom: calc(20px + 8vh);
+    }
+
+    @include mobile {
+      margin-bottom: calc(15px + 4vh);
+    }
+  }
+
+  .about-banner__title {
+    @include section-heading;
+
+    padding-right: 35%;
+    color: $accent-soft;
+
+    @include mobile {
+      padding-right: 30%;
+    }
+  }
+
+  /* ---- Values ------------------------------------------------------------------ */
+  .about-values {
+    @include block(1280px);
+
+    margin-top: 90px;
+
+    @include tablet {
+      margin-top: 40px;
+    }
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
+
+  // Each value keeps the 66px space of its (never-loaded) icon above the title,
+  // except on phones where that space is dropped.
+  .about-value {
+    width: 25%;
+    padding: 86px 5% 0 0;
+
+    // Two per row on tablet and phones.
+    @include tablet {
+      width: 50%;
+    }
+
+    @include mobile {
+      margin-bottom: 30px;
+      padding: 0 15px 0 0;
+
+      &:nth-child(even) {
+        padding: 0 0 0 10px;
+      }
+    }
+  }
+
+  .about-value__title {
+    margin: 0.6em 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $heading;
+
+    @include tablet {
+      font-size: 22px;
+    }
+
+    @include mobile {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+  }
+
+  .about-value__text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: $muted;
+  }
+
+  /* ---- Team band ----------------------------------------------------------------- */
+  .about-team {
+    position: relative;
+    margin-top: 80px;
+    padding: calc(18vh + 20px) 30px;
+    background-image: linear-gradient(230deg, #afc6e6 0%, #e9e6ef 86%);
+
+    @include tablet {
+      margin-top: 40px;
+      padding-block: calc(10vh + 20px);
+    }
+
+    @include mobile {
+      margin-top: 0;
+      padding: calc(6vh + 20px) $phone-gutter;
+    }
+
+    // Scattered dots over the gradient.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('/wp-content/uploads/2023/03/bg-dot-shape.svg') no-repeat center / auto;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: $muted;
+
+      &:last-of-type {
+        margin-bottom: 36px;
+      }
+
+      @include mobile {
+        line-height: 1.5;
+      }
+    }
+  }
+
+  .about-team__inner {
+    position: relative;
+    z-index: 5;
+    max-width: 700px;
+    margin-inline: auto;
+  }
+
+  .about-team__title {
+    @include section-heading;
+
+    margin-bottom: 20px;
+  }
+
+  /* ---- Better together -------------------------------------------------------- */
+  .about-together {
+    @include block(1280px);
+
+    margin-top: 60px;
+    margin-bottom: 201px;
+
+    @include tablet {
+      margin-top: 30px;
+      margin-bottom: 61px;
+    }
+
+    @include mobile {
+      margin-top: 40px;
+      margin-bottom: 41px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: $muted;
+
+      &:last-of-type {
+        margin-bottom: 31px;
+
+        @include tablet {
+          margin-bottom: 21px;
+        }
+      }
+
+      @include mobile {
+        line-height: 1.5;
+      }
+    }
+  }
+
+  .about-together__copy {
+    justify-content: center;
+    width: 40%;
+    min-height: 475px;
+    padding-right: 55px;
+
+    @include tablet {
+      width: 50%;
+      min-height: 300px;
+      padding-right: 30px;
+    }
+
+    @include mobile {
+      justify-content: flex-start;
+      width: 100%;
+      min-height: 0;
+      margin-bottom: 30px;
+      padding-right: 0;
+    }
+  }
+
+  .about-together__title {
+    @include section-heading;
+
+    margin-bottom: calc(5% + 15px);
+
+    @include tablet {
+      margin-bottom: 25px;
+    }
+
+    @include mobile {
+      margin-bottom: 20px;
+    }
+  }
+
+  .about-together__photo {
+    width: 60%;
+    border-radius: 4px;
+    background: url('/wp-content/uploads/2025/07/71994a_f1d418e7301746b6900425f4ba66e526mv2.png') center / cover
+      no-repeat;
+
+    @include tablet {
+      width: 50%;
+      background-image: url('/wp-content/uploads/2023/03/campaign-creators-gMsnXqILjp4-unsplash.jpg');
+    }
+
+    @include mobile {
+      width: 100%;
+      height: 35vh;
+    }
+  }
+}

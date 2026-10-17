@@ -2,24 +2,39 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ElementorPage } from '../../shared/elementor-page';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageFooter } from '../../shared/page-footer/page-footer';
+import { Reveal } from '../../shared/reveal';
 
-/** The Careers page, using the site's own Elementor markup verbatim. */
+/** The Careers page: intro, why work here, benefits and a closing call to action. */
 @Component({
   selector: 'app-careers',
   templateUrl: './careers.html',
   styleUrl: './careers.scss',
   encapsulation: ViewEncapsulation.None,
   preserveWhitespaces: true,
-  imports: [PageHeader, PageFooter],
+  imports: [PageHeader, PageFooter, Reveal],
 })
 export class Careers extends ElementorPage {
   protected readonly themeId = 'careers';
 
-  protected readonly bodyClasses =
-    'wp-singular page-template-default page page-id-1298 wp-custom-logo ' +
-    'wp-embed-responsive wp-theme-tecnologia esm-default full header-layout-logo-menu ' +
-    'has-page-header no-middle-header responsive-layout has-post-thumbnail ' +
-    'vamtam-is-elementor elementor-active elementor-pro-active vamtam-wc-cart-empty ' +
-    'wc-product-gallery-slider-active vamtam-font-smoothing layout-full ' +
-    'elementor-default elementor-kit-5 elementor-page elementor-page-1298 elementor-page-3780';
+  /** Open roles are listed on LinkedIn. */
+  protected readonly openPositions = 'https://www.linkedin.com/company/7941886/admin/posted-jobs/open/';
+
+  protected readonly benefits = [
+    {
+      title: 'Paid Leaves & Vacation',
+      text: 'Enjoy a structured annual leave policy including earned leaves, casual leaves, and paid holidays for personal time off.',
+    },
+    {
+      title: 'Professional Training & Upskilling',
+      text: 'Access to learning programs, certifications, and workshops to help you grow in your role.',
+    },
+    {
+      title: 'Festival & National Holidays',
+      text: 'Paid holidays on major Indian festivals and national days to celebrate with your loved ones.',
+    },
+    {
+      title: 'Team Celebrations & Annual Events',
+      text: 'From team lunches to festive celebrations—we believe in working hard and celebrating together.',
+    },
+  ];
 }

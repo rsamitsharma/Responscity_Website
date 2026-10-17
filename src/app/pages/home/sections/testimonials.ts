@@ -1,11 +1,9 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component } from '@angular/core';
 
-/** Customer testimonial */
+/** "What our customers say": a customer quote and a link to all reviews. */
 @Component({
-  selector: 'section[data-id="d5539b0"]',
+  selector: 'app-home-testimonials',
   templateUrl: './testimonials.html',
   styleUrl: './testimonials.scss',
-  encapsulation: ViewEncapsulation.None,
-  preserveWhitespaces: true,
 })
 export class TestimonialsSection {}

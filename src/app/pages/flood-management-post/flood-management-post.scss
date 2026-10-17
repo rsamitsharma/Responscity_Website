@@ -1,0 +1,12 @@
+/* "Why Every City Needs an IoT-Based Flood Management System" blog post
+   (route /how-chat-gpt-is-revolutionizing-the-way-we-find-information/).
+   The header and "See More" row come from the shared case-study layout, and the
+   body from the shared post body (shared/_post-body.scss).
+   Everything is nested under `.fmp-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
+
+@use '../../shared/post-body' as *;
+
+.fmp-page {
+  @include post-body;
+}

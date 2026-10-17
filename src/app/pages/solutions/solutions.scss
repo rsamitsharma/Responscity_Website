@@ -1,0 +1,442 @@
+/* Solutions page (route /solutions/).
+   Layout comes from Bootstrap classes in the template; this file holds only the
+   values Bootstrap has no utility for. The closing "Why choose" block is the
+   shared service-page split (shared/_service-page.scss).
+   Everything is nested under `.sol-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h3 / h4 / a` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/service-page' as *;
+@use '../../shared/page-title' as *;
+
+.sol-page {
+  @include service-page;
+  @include page-title;
+
+  /* ---- Page title (badge and heading: shared/_page-title.scss) ---------------------- */
+  .sol-intro {
+    @include block(800px);
+
+    padding-block: 10px calc(1vh + 10px);
+
+    @include mobile {
+      padding-block: 0 1vh;
+    }
+
+    > * {
+      padding-inline: 10px;
+
+      @include mobile {
+        padding-inline: 0;
+      }
+    }
+  }
+
+  .sol-intro__title {
+    margin-bottom: 20px;
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+
+  .sol-intro__lead {
+    margin: 0 0 20px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: $muted;
+
+    @include mobile {
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+  }
+
+  // Full bleed on tablet, 15px in on phones.
+  .sol-image {
+    max-width: 1280px;
+    height: calc(36vh + 20px);
+    margin-inline: auto;
+    border-radius: 4px;
+    background: url('/wp-content/uploads/2025/07/Home-Page.png') center / cover no-repeat;
+
+    @include tablet {
+      border-radius: 0;
+    }
+
+    @include mobile {
+      height: calc(25vh + 20px);
+      margin-inline: $phone-gutter;
+    }
+  }
+
+  /* ---- Headings --------------------------------------------------------------------- */
+  // Below the image: 80px, an empty 1px row, then 80px (50px tablet, 0 phones).
+  .sol-heading {
+    @include block(1280px);
+
+    margin-top: 161px;
+
+    @include tablet {
+      margin-top: 131px;
+    }
+
+    @include mobile {
+      margin-top: 31px;
+    }
+  }
+
+  // A third of the row on tablet, as on the live site.
+  .sol-heading__title {
+    @include section-heading;
+
+    width: 45%;
+
+    @include tablet {
+      width: calc(100% / 3);
+    }
+
+    @include mobile {
+      width: 100%;
+      margin-bottom: 0;
+    }
+  }
+
+  // Includes the 100px under the service cards and a 7px spacer row.
+  .sol-heading--modules {
+    margin-top: 207px;
+
+    @include tablet {
+      margin-top: 87px;
+    }
+  }
+
+  .sol-heading__text {
+    width: 45%;
+    margin: 40px 0 16px 9.332%;
+    font-size: 16px;
+    line-height: 1.4;
+    color: $muted;
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  /* ---- Two lines of introduction (tablet and up) ------------------------------------ */
+  // Both lines keep the 567px width they have on desktop. On tablet (where the
+  // live site lets them run off the screen) they stack instead.
+  .sol-lead {
+    @include block(1280px);
+
+    position: relative;
+    margin-block: 40px 80px;
+    padding-block: 40px 80px;
+
+    @include tablet {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+    }
+
+    p {
+      width: 567px;
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: $muted;
+
+      @include tablet {
+        width: auto;
+        max-width: 567px;
+      }
+    }
+  }
+
+  // Starts 30px into the third column (54.332% of the row; two thirds on tablet).
+  .sol-lead__second {
+    position: absolute;
+    top: 40px;
+    left: calc(60px + (100% - 60px) * 0.54332);
+
+    @include tablet {
+      position: static;
+    }
+  }
+
+  /* ---- Service cards ---------------------------------------------------------------- */
+  // The bottom padding adds to the last row's 30px.
+  .sol-services {
+    padding: 100px 30px;
+    background-image: linear-gradient(180deg, #afc6e6 0%, #e9e6ef 100%);
+
+    @include tablet {
+      padding-block: 30px 40px;
+    }
+
+    @include mobile {
+      padding: 40px $phone-gutter 30px;
+    }
+  }
+
+  .sol-services__row {
+    gap: 30px;
+    max-width: 1280px;
+    min-height: 290px;
+    margin: 0 auto 30px;
+
+    @include mobile {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  .sol-card {
+    flex: 0 0 calc((100% - 60px) / 3);
+    padding-bottom: 15px;
+    border-radius: 4px;
+    background-color: #fff;
+    transition: box-shadow 0.3s;
+
+    &:hover {
+      box-shadow: 4px 4px 14px 1px rgb(0 0 0 / 15%);
+    }
+
+    // Stacked on phones, 30px apart; the third card has no gap of its own.
+    @include mobile {
+      flex-basis: auto;
+      margin-bottom: 30px;
+
+      &:nth-child(3) {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .sol-card__body {
+    margin-bottom: 15px;
+    padding: 20px 30px 10px;
+    color: inherit;
+
+    @include mobile {
+      padding-inline: 20px;
+    }
+
+    &:hover .sol-card__title {
+      color: $accent;
+    }
+  }
+
+  // Icons sit on a text line, as the live icons did.
+  .sol-card__icon {
+    margin-bottom: 15px;
+
+    i {
+      display: inline-block;
+      width: 65px;
+      height: 65px;
+      overflow: hidden;
+      font-size: 65px;
+      line-height: 65px;
+      text-align: center;
+      color: $accent;
+    }
+  }
+
+  .sol-card__title {
+    margin: 0 0 15px;
+    font-family: var(--rc-font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $ink;
+    transition: color 0.3s;
+
+    @include tablet {
+      font-size: 22px;
+    }
+
+    @include mobile {
+      font-size: 18px;
+      line-height: 1.4;
+    }
+  }
+
+  .sol-card__text {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #3f444b;
+  }
+
+  .sol-card__footer {
+    padding: 15px 30px 0;
+    border-top: 1px solid $border;
+
+    @include mobile {
+      padding-inline: 20px;
+    }
+  }
+
+  .sol-card__more {
+    @include text-link;
+  }
+
+  /* ---- Module groups ---------------------------------------------------------------- */
+  .sol-group {
+    max-width: 1300px;
+    margin: 70px auto 0;
+    padding-inline: 10px;
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
+
+  .sol-heading--modules + .sol-group {
+    margin-top: 138px;
+
+    @include mobile {
+      margin-top: 20px;
+    }
+  }
+
+  .sol-group + .sol-group + .sol-group {
+    margin-top: 105px;
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
+
+  .sol-group__title {
+    margin: 0;
+    padding: 10px 0 25px;
+    font-family: var(--rc-font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #919191;
+
+    @include tablet {
+      font-size: 22px;
+    }
+
+    @include mobile {
+      font-size: 18px;
+      line-height: 1.4;
+      text-align: center;
+    }
+  }
+
+  .sol-group__grid {
+    padding-block: 10px;
+  }
+
+  .sol-module {
+    width: calc(100% / 3);
+    padding: 10px;
+
+    @include mobile {
+      width: 100%;
+    }
+  }
+
+  .sol-module__body {
+    gap: 15px;
+  }
+
+  .sol-module__icon {
+    display: block;
+    align-self: center;
+  }
+
+  .sol-module__title {
+    margin: 0.6em 0 0.3em;
+    font-family: var(--rc-font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $heading;
+
+    @include tablet {
+      line-height: 1.1;
+    }
+
+    &--flush {
+      margin-bottom: 0;
+    }
+  }
+
+  // 14px text on the 16px text's line height; keeps its forced line breaks.
+  .sol-module__text {
+    margin: 0;
+    white-space: pre-line;
+    font-size: 14px;
+    line-height: 22.4px;
+    color: $muted;
+
+    @include mobile {
+      line-height: 24px;
+    }
+  }
+
+  /* ---- Why choose us ---------------------------------------------------------------- */
+  // Follows a 141px spacer row.
+  .sol-why {
+    margin-top: 141px;
+
+    @include tablet {
+      margin-top: 201px;
+    }
+
+    @include mobile {
+      margin-top: 60px;
+    }
+
+    .svc-split__copy {
+      width: 47%;
+      padding-right: 50px;
+
+      @include tablet {
+        width: 50%;
+        padding-right: 30px;
+      }
+
+      @include mobile {
+        width: 100%;
+        padding-right: 0;
+      }
+
+      // The copy ends with an empty line.
+      p {
+        margin-bottom: calc(1lh + 47px);
+
+        @include tablet {
+          margin-bottom: calc(1lh + 37px);
+        }
+      }
+    }
+
+    .svc-split__photo {
+      width: 53%;
+      background: url('/wp-content/uploads/2025/07/71994a_8e7fc45fdf524b28b1b0126bf05c68c9mv2.png') center / cover
+        no-repeat;
+
+      @include tablet {
+        width: 50%;
+      }
+
+      @include mobile {
+        width: 100%;
+      }
+    }
+  }
+
+  .sol-end {
+    height: 1px;
+    margin-block: 100px;
+
+    @include tablet {
+      margin-block: 0;
+    }
+  }
+}

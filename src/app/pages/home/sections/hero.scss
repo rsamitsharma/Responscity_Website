@@ -1,0 +1,82 @@
+@use '../../../shared/page-theme' as *;
+
+@include border-box;
+
+:host {
+  display: block;
+  margin: -70px 0 115px; // slides up under the header on desktop
+  padding-inline: 30px;
+  background: url('/wp-content/uploads/2025/07/cityscape-with-night-scene-lights-city-1.jpg') center / cover;
+
+  @include tablet {
+    margin: 0 0 60px;
+  }
+
+  @include mobile {
+    margin-bottom: 40px;
+    padding-inline: $phone-gutter;
+  }
+}
+
+.inner {
+  max-width: 1280px;
+  min-height: 100vh;
+  margin-inline: auto;
+
+  @include tablet {
+    min-height: 50vh;
+  }
+
+  @include mobile {
+    min-height: 74vh;
+  }
+}
+
+// The copy sits in the left 55%, with 10vh (15px / 5px) clear below it.
+.content {
+  width: 100%;
+  padding: 0 45% calc(10vh + 20px) 0;
+
+  @include tablet {
+    padding-bottom: 35px;
+  }
+
+  @include mobile {
+    padding: 0 0 25px;
+  }
+}
+
+.title {
+  width: 106.818%; // runs slightly past the column, as designed
+  margin: 0;
+  padding-bottom: 30px;
+  font-family: var(--rc-font-heading);
+  font-size: 65px;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: #fff;
+
+  @include tablet {
+    font-size: 40px;
+  }
+
+  @include mobile {
+    width: 100%;
+    font-size: 33px;
+  }
+}
+
+.lead {
+  margin: 0 0 1em;
+  font-size: 24px;
+  line-height: 1.4;
+  color: #f5f5f5;
+
+  @include tablet {
+    font-size: 22px;
+  }
+
+  @include mobile {
+    font-size: 14px;
+  }
+}

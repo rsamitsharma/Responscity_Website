@@ -20,12 +20,31 @@ import { PageFooter } from '../../shared/page-footer/page-footer';
 export class CitizenConnectMobile extends ElementorPage {
   protected readonly themeId = 'industries__trashed/citizen_connect_mobile';
 
-  protected readonly bodyClasses =
-    'wp-singular page-template page-template-elementor_header_footer page page-id-7177 ' +
-    'page-child parent-pageid-542 wp-custom-logo wp-embed-responsive wp-theme-tecnologia ' +
-    'esm-default full header-layout-logo-menu has-page-header no-middle-header ' +
-    'responsive-layout has-post-thumbnail vamtam-is-elementor elementor-active ' +
-    'elementor-pro-active vamtam-wc-cart-empty wc-product-gallery-slider-active ' +
-    'vamtam-font-smoothing layout-full elementor-default elementor-template-full-width ' +
-    'elementor-kit-5 elementor-page elementor-page-7177';
+  protected readonly features = [
+    'Real-time integration with civic departments',
+    'Push notifications for updates and surveys',
+    'Multilingual interface',
+    'Geo-tagged complaint logging and service tracking',
+  ];
+
+  /** Results, in two columns. */
+  protected readonly results = [
+    [
+      'Created a structured digital registry of households through DHI tagging.',
+      'Enabled real-time geo-tracking of field officers for on-ground accountability.',
+      'Boosted civic participation with multilingual access across all demographics.',
+    ],
+    [
+      'Eliminated paper-based workflows, leading to fully digitized municipal processes.',
+      'Increased paid service usage through seamless in-app request and payment features.',
+      'Generated actionable insights from citizen behavior to drive smarter city planning.',
+    ],
+  ];
+
+  protected readonly stats = [
+    { value: '85%', label: 'Hours delivered back to the business' },
+    { value: '30%', label: 'Increased tax compliance, through app-based access' },
+    { value: '50,000+', label: 'Success rate of bot case completion' },
+    { value: '60%', label: 'Reduction in physical visits to municipal offices' },
+  ];
 }

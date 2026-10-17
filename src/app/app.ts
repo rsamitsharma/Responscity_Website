@@ -1,9 +1,10 @@
 import { Component, HostListener, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
+import { MegaMenu } from './shared/mega-menu/mega-menu';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, MegaMenu],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

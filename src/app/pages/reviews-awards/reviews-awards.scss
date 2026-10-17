@@ -1,0 +1,421 @@
+/* Partners & Clients page (route /reviews-awards/).
+   Layout comes from Bootstrap classes in reviews-awards.html; this file holds
+   only the values Bootstrap has no utility for (brand colours, exact sizes,
+   breakpoints). Everything is nested under `.ra-page` so it outranks the
+   theme's global `.elementor-kit-5 h1 / h2 / h6` rules that still apply. */
+
+@use '../../shared/page-theme' as *;
+
+.ra-page {
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  // Standard block: content up to $width wide, 30px gutters ($phone-gutter on phones).
+  @mixin block($width) {
+    display: flow-root;
+    max-width: calc(#{$width} + 60px);
+    margin-inline: auto;
+    padding-inline: 30px;
+
+    @include mobile {
+      max-width: none;
+      padding-inline: $phone-gutter;
+    }
+  }
+
+  .ra-badge {
+    @include badge;
+
+    display: table;
+    margin-bottom: 20px;
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+
+  .ra-heading {
+    @include section-heading;
+  }
+
+  /* ---- Intro: badge, headline and banner image -------------------------------- */
+  .ra-intro {
+    padding: calc(5vh + 30px) 40px 10px;
+
+    @include mobile {
+      padding: 30px $phone-gutter 10px;
+    }
+  }
+
+  .ra-intro__badge {
+    padding: 4px 9px 6px;
+    background-color: $panel;
+
+    span {
+      font-family: var(--rc-font-heading);
+      font-size: 10px;
+      line-height: 17px;
+      letter-spacing: 1px;
+      color: $badge-text;
+    }
+  }
+
+  .ra-hero {
+    @include block(800px);
+
+    padding-block: 10px calc(1vh + 10px);
+
+    @include mobile {
+      padding-block: 0 1vh;
+    }
+  }
+
+  .ra-hero__title {
+    margin: 0 10px 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: $heading;
+
+    @include tablet {
+      font-size: 35px;
+    }
+
+    @include mobile {
+      margin: 0 0 15px;
+      font-size: 30px;
+    }
+  }
+
+  .ra-band {
+    max-width: 1280px;
+    height: calc(36vh + 20px);
+    margin-inline: auto;
+    border-radius: 4px;
+    background: url('/wp-content/uploads/2025/07/71994a_bfc7609cfa0f40bbb248ee5d2d8e7e51mv2.png') center / cover
+      no-repeat;
+
+    @include tablet {
+      border-radius: 0;
+    }
+
+    @include mobile {
+      height: calc(25vh + 20px);
+      margin-inline: $phone-gutter;
+    }
+  }
+
+  .ra-statement {
+    @include block(800px);
+
+    margin-block: 80px 60px;
+
+    @include mobile {
+      margin-block: 30px 15px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: $ink;
+    }
+  }
+
+  /* ---- Clients and partners ----------------------------------------------------------- */
+  .ra-clients {
+    padding: 60px 30px;
+    background-image: linear-gradient(240deg, #afc6e6 0%, #e9e6ef 100%);
+
+    @include tablet {
+      padding-block: 30px;
+    }
+
+    @include mobile {
+      padding: 40px 20px 20px;
+    }
+  }
+
+  .ra-clients__inner {
+    max-width: 1280px;
+    margin-inline: auto;
+
+  }
+
+  .ra-partners {
+    @include block(1280px);
+
+    margin-block: 100px 40px;
+
+    @include tablet {
+      margin-top: 60px;
+    }
+
+    @include mobile {
+      margin-block: 40px 30px;
+    }
+  }
+
+  // Rows of four on desktop, two on tablet. On phones the rows dissolve into one
+  // continuous two-column grid, and the placeholder cells are dropped.
+  .ra-logos {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+
+    @include mobile {
+      flex-flow: row wrap;
+      gap: 15px;
+    }
+  }
+
+  .ra-logos__row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-block: 20px;
+
+    @include tablet {
+      margin-block: 10px 0;
+    }
+
+    @include mobile {
+      display: contents;
+    }
+  }
+
+  // Padding is a share of the column.
+  .ra-logo {
+    width: 25%;
+
+    @include tablet {
+      width: 50%;
+    }
+
+    @include mobile {
+      width: calc(50% - 7.5px);
+    }
+
+    &--empty {
+      min-height: 1px;
+
+      @include mobile {
+        display: none;
+      }
+    }
+  }
+
+  .ra-logo__tile {
+    flex: 1;
+    margin-right: 20px;
+    padding: 28% 10% 15%;
+    border-radius: 4px;
+    background-color: #fff;
+
+    @include tablet {
+      margin: 0 15px 30px 0;
+    }
+
+    @include mobile {
+      margin: 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: 125px;
+      margin-bottom: 20px;
+      object-fit: contain;
+    }
+
+    &--tall {
+      padding-top: 20%;
+
+      img {
+        height: 172px;
+      }
+    }
+
+    @include mobile {
+      &,
+      &--tall {
+        padding: 15px 10px;
+      }
+
+      img,
+      &--tall img {
+        height: 70px;
+        margin-bottom: 10px;
+      }
+    }
+  }
+
+  .ra-logo__name {
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+    white-space: pre-line;
+    color: $heading;
+
+    @include tablet {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    @include mobile {
+      font-size: 12px;
+      line-height: 1.3;
+    }
+  }
+
+  /* ---- Testimonials -------------------------------------------------------------------- */
+  .ra-reviews-head {
+    @include block(1280px);
+
+    margin-block: 100px 40px;
+
+    @include tablet {
+      margin-top: 60px;
+    }
+
+    @include mobile {
+      margin-block: 40px 30px;
+    }
+  }
+
+  // Heading and rating side by side; padding is a share of each half-column.
+  .ra-reviews-head__title {
+    width: 50%;
+    padding-right: 2.5%;
+
+    @include mobile {
+      width: 100%;
+      padding-right: 0;
+    }
+  }
+
+  .ra-reviews-head__rating {
+    justify-content: flex-end;
+    width: 50%;
+    padding-left: 3.5%;
+
+    @include mobile {
+      justify-content: flex-start;
+      width: 100%;
+      padding: 0 0 7%;
+    }
+  }
+
+  .ra-clutch {
+    width: 180px;
+  }
+
+  .ra-reviews {
+    @include block(1280px);
+  }
+
+  .ra-review {
+    width: 33.333%;
+
+    @include mobile {
+      width: 100%;
+    }
+
+    &:nth-child(1) .ra-review__card {
+      margin-right: 20px;
+    }
+
+    &:nth-child(2) .ra-review__card {
+      margin-inline: 10px;
+    }
+
+    &:nth-child(3) .ra-review__card {
+      margin-left: 20px;
+    }
+
+    @include mobile {
+      &:nth-child(n) .ra-review__card {
+        margin: 0 0 20px;
+      }
+    }
+  }
+
+  // On phones the very last card sits flush on the divider.
+  .ra-reviews:last-of-type .ra-review:last-child .ra-review__card {
+    @include mobile {
+      margin-bottom: 0;
+    }
+  }
+
+  // Content sits at the bottom of each equal-height card.
+  .ra-review__card {
+    flex: 1;
+    margin: 0 0 30px;
+    padding-top: 30px;
+    border: 1px solid $border;
+    border-radius: 4px;
+  }
+
+  .ra-review__score {
+    padding-left: 30px;
+    font-size: 20px;
+    line-height: 1.5;
+    color: $muted;
+  }
+
+  .ra-review__quote {
+    margin: 0;
+    padding: 30px;
+
+    p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: $muted;
+
+      @include mobile {
+        line-height: 1.5;
+      }
+    }
+  }
+
+  .ra-review__author {
+    padding: 40px 30px 25px;
+    border-radius: 0 0 4px 4px;
+    background-color: $panel;
+
+    @include mobile {
+      padding: 20px 20px 5px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: $muted;
+    }
+  }
+
+  .ra-rule {
+    @include block(1280px);
+
+    margin-bottom: 201px;
+    padding-block: 40px;
+
+    @include tablet {
+      margin-bottom: 1px;
+    }
+
+    &::before {
+      content: '';
+      display: block;
+      border-top: 1px solid $border;
+    }
+  }
+}

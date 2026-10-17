@@ -1,0 +1,813 @@
+/* Why us page.
+   Layout comes from Bootstrap classes in why-us.html; this file holds only the
+   values Bootstrap has no utility for (brand colours, exact sizes, breakpoints).
+   Everything is nested under `.why-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / a` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+
+.why-page {
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  // Standard block: content up to $width wide, 30px gutters ($phone-gutter on phones).
+  @mixin block($width) {
+    display: flow-root;
+    max-width: calc(#{$width} + 60px);
+    margin-inline: auto;
+    padding-inline: 30px;
+
+    @include mobile {
+      max-width: none;
+      padding-inline: $phone-gutter;
+    }
+  }
+
+  .why-link {
+    @include text-link;
+  }
+
+  /* ---- Intro: badge, headline and banner image -------------------------------- */
+  .why-intro {
+    padding: calc(5vh + 30px) 40px 10px;
+
+    @include mobile {
+      padding: 30px $phone-gutter 10px;
+    }
+  }
+
+  .why-intro__badge {
+    padding: 4px 9px 6px;
+    background-color: $panel;
+
+    span {
+      font-family: var(--rc-font-heading);
+      font-size: 10px;
+      line-height: 17px;
+      letter-spacing: 1px;
+      color: $badge-text;
+    }
+  }
+
+  .why-hero {
+    @include block(800px);
+
+    padding-block: 10px calc(1vh + 10px);
+
+    @include mobile {
+      padding-block: 0 1vh;
+    }
+
+    > * {
+      margin-inline: 10px;
+
+      @include mobile {
+        margin-inline: 0;
+      }
+    }
+  }
+
+  .why-hero__title {
+    margin-block: 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: $heading;
+
+    @include tablet {
+      font-size: 35px;
+    }
+
+    @include mobile {
+      margin-bottom: 15px;
+      font-size: 30px;
+    }
+  }
+
+  .why-hero__lead {
+    margin-block: 0 20px;
+    font-size: 20px;
+    line-height: 1.5;
+    color: $muted;
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+
+  .why-band {
+    max-width: 1280px;
+    height: calc(36vh + 20px);
+    margin-inline: auto;
+    border-radius: 4px;
+    background: url('/wp-content/uploads/2025/07/New2-1.png') center / cover no-repeat;
+
+    @include tablet {
+      border-radius: 0;
+    }
+
+    @include mobile {
+      height: calc(25vh + 20px);
+      margin-inline: $phone-gutter;
+    }
+  }
+
+  /* ---- Statement and dividers ----------------------------------------------------- */
+  .why-statement {
+    @include block(800px);
+
+    margin-block: 80px -30px;
+
+    @include mobile {
+      margin-block: 30px 0;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: $ink;
+    }
+  }
+
+  // A hairline with generous space either side.
+  .why-rule {
+    @include block(1280px);
+
+    padding-block: 80px;
+
+    &::before {
+      content: '';
+      display: block;
+      border-top: 1px solid $border;
+    }
+
+    &--first {
+      @include mobile {
+        padding-block: 30px 50px;
+      }
+    }
+
+    &--second {
+      @include tablet {
+        padding-block: 60px;
+      }
+
+      // Phones drop the line and keep only a 1px sliver.
+      @include mobile {
+        height: 1px;
+        padding-block: 0;
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+  }
+
+  /* ---- People, purpose, process --------------------------------------------------- */
+  .why-pillars {
+    @include block(1280px);
+
+    @include mobile {
+      margin-bottom: 25px;
+    }
+  }
+
+  // Each pillar keeps the 66px space of its (never-loaded) icon above the title,
+  // except on phones where that space is dropped.
+  // Right padding is 20% of the column (10% on tablet), written against the row.
+  .why-pillar {
+    width: 33.333%;
+    padding: 86px 6.6667% 0 0;
+
+    @include tablet {
+      padding-right: 3.3333%;
+    }
+
+    @include mobile {
+      width: 100%;
+      margin-bottom: 30px;
+      padding: 0;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .why-pillar__title {
+    margin: 0.6em 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $heading;
+
+    @include tablet {
+      font-size: 22px;
+    }
+
+    @include mobile {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+  }
+
+  .why-pillar__text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: $muted;
+  }
+
+  /* ---- How we do it ------------------------------------------------------------------ */
+  .why-how {
+    @include block(1280px);
+  }
+
+  // Vertical and right spacing are 10% / 20% of the column, written against the row.
+  .why-how__copy {
+    width: 50%;
+    padding: 5% 10% 5% 0;
+
+    @include tablet {
+      padding-right: 5%;
+    }
+
+    @include mobile {
+      width: 100%;
+      padding: 30px 0;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: $muted;
+
+      // Room for the blank line the copy ends with, plus the gap to the link.
+      &:last-of-type {
+        margin-bottom: calc(1.4em + 52px);
+      }
+
+      @include mobile {
+        line-height: 1.5;
+
+        &:last-of-type {
+          margin-bottom: 25px;
+        }
+      }
+    }
+  }
+
+  .why-how__title {
+    @include section-heading;
+
+    margin-bottom: 20px;
+  }
+
+  .why-how__photo {
+    width: 50%;
+    min-height: 50px;
+    border-radius: 4px;
+    background: url('/wp-content/uploads/2025/07/71994a_8e7fc45fdf524b28b1b0126bf05c68c9mv2.png') center / cover
+      no-repeat;
+
+    @include mobile {
+      width: 100%;
+      height: 25vh;
+    }
+  }
+
+  /* ---- Our impact banner ---------------------------------------------------------- */
+  .why-impact {
+    @include block(1280px);
+
+    margin-block: 90px;
+
+    @include tablet {
+      margin-block: 70px 20px;
+    }
+
+    @include mobile {
+      margin-block: 30px 15px;
+      padding-inline: $phone-gutter;
+    }
+  }
+
+  .why-impact__panel {
+    border-radius: 4px;
+    background-color: $ink;
+
+    @include mobile {
+      padding-inline: 15px;
+    }
+  }
+
+  .why-impact__body {
+    padding: 25px;
+    background: url('/wp-content/uploads/2023/03/shape-dots.svg') no-repeat 90% 100% / auto;
+
+    @include tablet {
+      background-position: 65vw 15vh;
+      background-size: 30vw auto;
+    }
+
+    @include mobile {
+      padding: 20px 50px 20px 20px;
+      background-position: 60vw 4em;
+      background-size: 200px auto;
+    }
+  }
+
+  .why-impact__badge {
+    @include badge;
+
+    display: table;
+    margin-bottom: calc(13vh + 20px);
+    background-color: rgb(0 0 0 / 15%);
+    color: $accent-soft;
+
+    @include tablet {
+      margin-bottom: calc(8vh + 20px);
+    }
+
+    @include mobile {
+      margin-bottom: calc(4vh + 15px);
+    }
+  }
+
+  .why-impact__title {
+    @include section-heading;
+
+    margin-bottom: 20px;
+    padding-right: 30%;
+    color: $accent-soft;
+
+    @include mobile {
+      margin-bottom: 15px;
+      padding-right: 0;
+    }
+  }
+
+  /* ---- Clutch rating and key numbers -------------------------------------------------- */
+  .why-stats {
+    @include block(1280px);
+
+    margin-bottom: 40px;
+  }
+
+  .why-clutch {
+    width: 20%;
+
+    @include tablet {
+      width: 100%;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid $border;
+    }
+  }
+
+  .why-stat {
+    position: relative;
+    width: 20%;
+
+    @include tablet {
+      width: 25%;
+    }
+
+    // Short vertical bar to the left of each number.
+    &::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: -1px;
+      width: 3px;
+      height: 27px;
+      background-color: $border;
+    }
+
+    // On tablet the first number starts the row: no bar, no indent.
+    &:nth-child(2) {
+      @include tablet {
+        &::before {
+          display: none;
+        }
+
+        .why-stat__value,
+        .why-stat__label {
+          padding-left: 0;
+        }
+      }
+    }
+  }
+
+  // Number and unit are inline text on the body's line, as on the live site.
+  .why-stat__value,
+  .why-stat__unit {
+    span {
+      font-family: var(--rc-font-heading);
+      font-weight: 600;
+      color: $heading;
+    }
+  }
+
+  .why-stat__value {
+    margin-right: 4px;
+    padding-left: 20px;
+
+    span {
+      font-size: 30px;
+      line-height: 1.2;
+
+      @include tablet {
+        font-size: 24px;
+        line-height: 1.1;
+      }
+    }
+  }
+
+  .why-stat__unit {
+    margin-top: 9px;
+
+    @include tablet {
+      margin-top: 5px;
+    }
+
+    span {
+      font-size: 20px;
+      line-height: 1.3;
+
+      @include tablet {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .why-stat__label {
+    margin: 0 0 16px;
+    padding-left: 20px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: $ink;
+  }
+
+  /* ---- Executive management --------------------------------------------------------- */
+  .why-team {
+    @include block(960px);
+
+    margin-block: 80px 100px;
+
+    @include tablet {
+      margin-block: 40px;
+    }
+  }
+
+  .why-team__title {
+    @include section-heading;
+
+    margin-bottom: 20px;
+    padding-left: 30%;
+
+    @include tablet {
+      padding-left: 0;
+    }
+
+    @include mobile {
+      margin-bottom: 10px;
+    }
+  }
+
+  .why-team__link {
+    margin-bottom: 20px;
+    padding: 0 0 3% 30%;
+
+    @include tablet {
+      padding-left: 0;
+    }
+
+    @include mobile {
+      margin-bottom: 10px;
+    }
+  }
+
+  // Three across; two on tablet and one (plus a peek of the next) on phones,
+  // with the rest reached by scrolling sideways.
+  .why-team__row {
+    --cols: 3;
+    --gap: 30px;
+    --hint: 0px;
+    --col: calc(100% / var(--cols) - var(--gap) - var(--hint) / var(--cols));
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: var(--col);
+    grid-auto-columns: var(--col);
+    gap: 30px var(--gap);
+    padding-bottom: 20px;
+    overflow: auto hidden;
+    scroll-behavior: smooth;
+
+    @include tablet {
+      --cols: 2;
+    }
+
+    @include mobile {
+      --cols: 1;
+      --gap: 20px;
+      --hint: 20px;
+    }
+  }
+
+  .why-leader__photo {
+    display: block;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .why-leader__name {
+    margin: 0 0 5px;
+    font-family: var(--rc-font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    a {
+      color: $ink;
+    }
+  }
+
+  .why-leader__role {
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #777;
+  }
+
+  /* ---- Partners ----------------------------------------------------------------------- */
+  .why-partners {
+    @include block(1280px);
+
+    min-height: 320px;
+    margin-bottom: 201px;
+
+    @include tablet {
+      margin-bottom: 81px;
+    }
+
+    @include mobile {
+      margin-bottom: 61px;
+    }
+  }
+
+  .why-partners__intro {
+    width: 58%;
+    padding-right: 15px;
+
+    @include tablet {
+      width: 50%;
+    }
+
+    @include mobile {
+      width: 100%;
+      margin-bottom: 30px;
+      padding-right: 0;
+    }
+
+    p {
+      max-width: 485px;
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: $muted;
+    }
+  }
+
+  .why-partners__badge {
+    @include badge;
+
+    align-self: flex-start;
+    margin-bottom: 20px;
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+
+  .why-partners__title {
+    @include section-heading;
+
+    margin-bottom: 20px;
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+
+  // Desktop widths per column; halves on tablet. On phones the columns dissolve
+  // so every logo joins one two-column grid.
+  .why-logos {
+    display: flex;
+    flex-direction: column;
+
+    &--bottom {
+      width: 10.812%;
+      justify-content: flex-end;
+      gap: 60px;
+      padding: 0 25px 20px 0;
+    }
+
+    &--top {
+      width: 15.54%;
+      gap: 50px;
+    }
+
+    &--spread {
+      width: 15.615%;
+      justify-content: space-around;
+      gap: 40px;
+      padding: 30px 0 10px;
+    }
+
+    @include tablet {
+      width: 50%;
+    }
+
+    @include mobile {
+      display: contents;
+    }
+  }
+
+  // Each logo sits on a text line of its own, aligned left, right or centre.
+  .why-logo img {
+    width: 100%;
+    height: auto;
+    vertical-align: middle;
+  }
+
+  .why-logo--dafza img {
+    max-width: 795px;
+    height: 70px;
+    object-fit: contain;
+
+    @include tablet {
+      max-width: 75px;
+    }
+
+    @include mobile {
+      max-width: 55px;
+    }
+  }
+
+  // Squeezed into a 70px-high box at every width, as on the live site.
+  .why-logo--esri {
+    text-align: end;
+
+    img {
+      max-width: 1000px;
+      height: 70px;
+      object-fit: fill;
+
+      @include tablet {
+        max-width: 65px;
+      }
+
+      @include mobile {
+        max-width: 386px;
+      }
+    }
+  }
+
+  .why-logo--intel {
+    margin-left: 10px;
+
+    img {
+      max-width: 83px;
+
+      @include tablet {
+        max-width: 65px;
+      }
+
+      @include mobile {
+        max-width: 55px;
+      }
+    }
+  }
+
+  .why-logo--nasscom {
+    margin-bottom: 10px;
+
+    @include tablet {
+      margin: 0 0 0 -20px;
+    }
+
+    img {
+      width: 130%;
+      max-width: 258px;
+
+      @include tablet {
+        max-width: 210px;
+      }
+
+      @include mobile {
+        max-width: 150px;
+      }
+    }
+  }
+
+  .why-logo--bob {
+    margin-left: 15px;
+    text-align: center;
+
+    img {
+      max-width: 175px;
+
+      @include tablet {
+        max-width: 155px;
+      }
+
+      @include mobile {
+        max-width: 120px;
+      }
+    }
+  }
+
+  .why-logo--microsoft {
+    margin-left: -15%;
+
+    img {
+      max-width: 181px;
+
+      @include tablet {
+        max-width: 140px;
+      }
+
+      @include mobile {
+        max-width: 100px;
+      }
+    }
+  }
+
+  .why-logo--emblem {
+    margin-right: 15px;
+    text-align: end;
+
+    img {
+      max-width: 82px;
+
+      @include tablet {
+        max-width: 60px;
+      }
+
+      @include mobile {
+        max-width: 45px;
+      }
+    }
+  }
+
+  .why-logo--iim {
+    text-align: center;
+
+    img {
+      max-width: 99px;
+
+      @include tablet {
+        max-width: 80px;
+      }
+
+      @include mobile {
+        max-width: 55px;
+      }
+    }
+  }
+
+  // Phones: even cells, every logo scaled to fit the same box. Written after the
+  // per-logo rules so it overrides their sizes and offsets.
+  @include mobile {
+    .why-partners .why-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50%;
+      height: 90px;
+      margin: 0;
+      padding: 10px 15px;
+
+      img {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        max-height: 55px;
+        object-fit: contain;
+      }
+    }
+  }
+}

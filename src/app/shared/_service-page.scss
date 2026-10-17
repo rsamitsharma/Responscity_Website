@@ -1,0 +1,429 @@
+
+@use 'page-theme' as *;
+
+
+@mixin block($width) {
+  display: flow-root;
+  max-width: calc(#{$width} + 60px);
+  margin-inline: auto;
+  padding-inline: 30px;
+
+  @include mobile {
+    max-width: none;
+    padding-inline: $phone-gutter;
+  }
+}
+
+@mixin body-text {
+  font-size: 16px;
+  line-height: 1.4;
+  color: $muted;
+
+  @include mobile {
+    line-height: 1.5;
+  }
+}
+
+
+@mixin stray-span-strut {
+  &::after {
+    content: '';
+    font-size: 48px;
+    line-height: 57.6px;
+
+    @include tablet {
+      line-height: 33px;
+    }
+
+    @include mobile {
+      line-height: 32.5px;
+    }
+  }
+}
+
+@mixin service-page {
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* ---- Intro ------------------------------------------------------------------------- */
+  .svc-intro {
+    @include block(800px);
+
+    margin-block: 80px;
+
+    @include tablet {
+      margin-bottom: 65px;
+    }
+
+    @include mobile {
+      margin-block: 30px 0;
+      padding-bottom: 5px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: $ink;
+    }
+  }
+
+  .svc-intro__title {
+    margin: 0 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: normal;
+    color: $heading;
+
+    @include tablet {
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    @include mobile {
+      font-size: 20px;
+    }
+  }
+
+  /* ---- Photo + copy splits ------------------------------------------------------------ */
+  .svc-split {
+    @include block(1280px);
+
+    min-height: 475px;
+
+    @include tablet {
+      min-height: 300px;
+    }
+
+    @include mobile {
+      min-height: 0;
+    }
+
+    p {
+      @include body-text;
+
+      margin: 0 0 16px;
+    }
+  }
+
+  // Copy is vertically centred beside the photo, top-aligned once stacked.
+  .svc-split__copy {
+    justify-content: center;
+  }
+
+  .svc-split__photo {
+    min-height: 50px;
+    border-radius: 4px;
+
+    @include mobile {
+      width: 100%;
+      height: 35vh;
+    }
+  }
+
+  .svc-split__title {
+    @include section-heading;
+
+    margin-bottom: calc(5% + 15px);
+
+    @include tablet {
+      margin-bottom: 25px;
+    }
+
+    @include mobile {
+      margin-bottom: 20px;
+    }
+  }
+
+  // Photo left, copy right.
+  .svc-split--photo-first {
+    margin-bottom: 100px;
+
+    @include tablet {
+      margin-bottom: 60px;
+    }
+
+    @include mobile {
+      margin-bottom: 20px;
+    }
+
+    .svc-split__photo {
+      width: 52%;
+
+      @include tablet {
+        width: 50%;
+      }
+
+      @include mobile {
+        width: 100%;
+        margin-bottom: 30px;
+      }
+    }
+
+    // Left padding is 20% of the column, written against the row.
+    .svc-split__copy {
+      width: 48%;
+      padding: 20px 0 40px 9.6%;
+
+      @include tablet {
+        width: 50%;
+        padding: 15px 0 0 30px;
+      }
+
+      @include mobile {
+        justify-content: flex-start;
+        width: 100%;
+        padding: 0;
+      }
+    }
+  }
+
+  // Copy left, photo right.
+  .svc-split--photo-last {
+    @include tablet {
+      margin-bottom: 60px;
+    }
+
+    @include mobile {
+      margin-bottom: 40px;
+    }
+
+    .svc-split__copy {
+      width: 40%;
+      padding-right: 55px;
+
+      @include tablet {
+        width: 50%;
+        padding-right: 30px;
+      }
+
+      @include mobile {
+        justify-content: flex-start;
+        width: 100%;
+        margin-bottom: 30px;
+        padding-right: 0;
+      }
+
+      p {
+        margin-bottom: 31px;
+
+        @include tablet {
+          margin-bottom: 21px;
+        }
+      }
+    }
+
+    .svc-split__photo {
+      width: 60%;
+
+      @include tablet {
+        width: 50%;
+      }
+    }
+  }
+
+  // A section heading on its own, half the row wide ("Key Modules…").
+  .svc-heading {
+    @include block(1280px);
+
+    margin-bottom: 40px;
+
+    @include mobile {
+      margin-bottom: 20px;
+    }
+  }
+
+  .svc-heading__title {
+    @include section-heading;
+    @include stray-span-strut;
+
+    width: 50%;
+
+    @include mobile {
+      width: 100%;
+    }
+  }
+
+  .svc-spacer {
+    height: 70px;
+
+    @include mobile {
+      height: 20px;
+    }
+  }
+
+  /* ---- Accordion ---------------------------------------------------------------------- */
+  .svc-accordion {
+    max-width: 1300px;
+    margin-inline: auto;
+    padding: 10px;
+
+    @include mobile {
+      padding-inline: $phone-gutter;
+    }
+  }
+
+  .svc-accordion__item {
+    margin-bottom: 10px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .svc-accordion__title {
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #ebebeb;
+    border-radius: 10px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #1f2124;
+    cursor: pointer;
+    list-style: none;
+
+    @include mobile {
+      line-height: 1.5;
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  // Plus when closed, minus when open.
+  .svc-accordion__icon {
+    display: flex;
+    font-size: 15px;
+
+    .fa-minus {
+      display: none;
+    }
+  }
+
+  .svc-accordion__item[open] .svc-accordion__icon {
+    .fa-plus {
+      display: none;
+    }
+
+    .fa-minus {
+      display: block;
+    }
+  }
+
+  .svc-accordion__body {
+    display: flow-root;
+    padding: 20px;
+
+    p {
+      @include body-text;
+
+      margin: 0 0 16px;
+    }
+  }
+
+  // Some items end with an empty line.
+  .svc-accordion__body .svc-accordion__text--gap {
+    margin-bottom: calc(1lh + 32px);
+  }
+
+  /* ---- Results ------------------------------------------------------------------------ */
+  .svc-results {
+    @include block(1280px);
+
+    margin-bottom: 100px;
+
+    @include tablet {
+      margin-bottom: 60px;
+    }
+
+    @include mobile {
+      margin-bottom: 40px;
+    }
+  }
+
+  .svc-results__inner {
+    padding-bottom: 30px;
+    background: url('/wp-content/uploads/2023/04/shape-bg.svg') no-repeat 90% 100% / 19% auto;
+
+    @include tablet {
+      padding-bottom: 0;
+      background-position: 100% 50%;
+    }
+
+    @include mobile {
+      padding-top: 60px;
+      background-position: 100% 0;
+      background-size: 80px auto;
+    }
+  }
+
+  .svc-results__title {
+    @include section-heading;
+
+    width: 100%;
+    margin-bottom: 40px;
+    padding-right: 50%;
+
+    @include mobile {
+      margin-bottom: 20px;
+      padding-right: 0;
+    }
+  }
+
+  // Each item keeps the 23px slot of its (never-loaded) check icon, plus 5px.
+  .svc-results__list {
+    width: 35%;
+    margin: 0;
+    padding: 0 15px 0 0;
+    list-style: none;
+
+    @include tablet {
+      width: 40%;
+    }
+
+    @include mobile {
+      width: 100%;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    li {
+      @include body-text;
+
+      padding: 0 0 15px 28px;
+
+      & + li {
+        margin-top: 15px;
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+      }
+
+      @include mobile {
+        padding-bottom: 7.5px;
+
+        & + li {
+          margin-top: 7.5px;
+        }
+      }
+    }
+  }
+
+  // The second column sits 15px in from the gap; stacked on phones it needs no gap below.
+  .svc-results__list + .svc-results__list {
+    padding: 0 0 0 15px;
+
+    @include mobile {
+      margin-bottom: 0;
+      padding: 0;
+    }
+  }
+}

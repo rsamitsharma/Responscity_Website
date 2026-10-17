@@ -1,11 +1,9 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component } from '@angular/core';
 
-/** Expertise blurb and "Why to choose us" button */
+/** "Our expertise spans…" statement with the "Why to choose us" button. */
 @Component({
-  selector: 'section[data-id="f9b3f45"]',
+  selector: 'app-home-intro',
   templateUrl: './intro.html',
   styleUrl: './intro.scss',
-  encapsulation: ViewEncapsulation.None,
-  preserveWhitespaces: true,
 })
 export class IntroSection {}

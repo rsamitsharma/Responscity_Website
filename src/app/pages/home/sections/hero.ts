@@ -1,11 +1,11 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component } from '@angular/core';
+import { Reveal } from '../../../shared/reveal';
 
-/** Hero banner and headline */
+/** Full-height hero banner with the headline. */
 @Component({
-  selector: 'section[data-id="e81e776"]',
+  selector: 'app-home-hero',
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
-  encapsulation: ViewEncapsulation.None,
-  preserveWhitespaces: true,
+  imports: [Reveal],
 })
 export class HeroSection {}

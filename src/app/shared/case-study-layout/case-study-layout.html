@@ -1,0 +1,43 @@
+<div class="top" role="presentation"></div>
+
+<!-- Post header -->
+<header class="hero d-flex flex-wrap">
+  <div class="hero__copy d-flex flex-column">
+    <div class="badge-pill"><a href="/category/uncategorized/" rel="tag">Uncategorized</a></div>
+    <h1 class="hero__title" appReveal="fadeIn" revealSlow>{{ heading() }}</h1>
+    <div class="hero__tags">
+      Industry:@for (tag of tags(); track tag.url) {@if (!$first) {, }<a [href]="tag.url" rel="tag">{{ tag.label }}</a>}
+    </div>
+  </div>
+  <div class="hero__photo" role="presentation" [style.background-image]="photoBackground()"></div>
+</header>
+
+<!-- Post body -->
+<ng-content />
+
+<!-- More case studies -->
+<section class="more">
+  <div class="badge-pill">case studies</div>
+  <h2 class="more__title">See More Case Studies</h2>
+
+  <div class="more__row" role="list">
+    @for (study of moreCaseStudies(); track study.url) {
+      <article class="study d-flex flex-column overflow-hidden" role="listitem">
+        <a class="study__image" [href]="study.url" tabindex="-1">
+          <img [src]="study.image.src" [width]="study.image.width" [height]="study.image.height" alt="" loading="lazy">
+        </a>
+        <div class="study__category">
+          <a href="/category/uncategorized/" rel="category tag">Uncategorized</a>
+        </div>
+        <div class="study__text d-flex flex-column flex-grow-1">
+          <h3 class="study__title"><a [href]="study.url">{{ study.title }}</a></h3>
+          <div class="study__excerpt flex-grow-1"><p>{{ study.excerpt }}</p></div>
+          <div>
+            <a class="study__more" [href]="study.url" [attr.aria-label]="'Read more about ' + study.title"
+              tabindex="-1">Learn more</a>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

@@ -1,0 +1,30 @@
+/* Citizen Connect Web Portal page (route /industries__trashed/citizen_connect_portal/).
+   The layout is the shared service page (shared/_service-page.scss); this file
+   adds the photos.
+   Everything is nested under `.cp-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/service-page' as *;
+
+.cp-page {
+  @include service-page;
+
+  // The laptop sits 100px down the column on desktop, centred below that.
+  .svc-split--photo-first .svc-split__photo {
+    background: url('/wp-content/uploads/2025/07/laptop.png') 0 100px / 100% auto no-repeat;
+
+    @include tablet {
+      background-position: center;
+    }
+  }
+
+  .svc-split--photo-last .svc-split__photo {
+    background: url('/wp-content/uploads/2025/07/7773489_1867-1536x768.jpg') center / contain no-repeat;
+
+    @include mobile {
+      height: auto;
+      aspect-ratio: 2 / 1;
+    }
+  }
+}

@@ -1,0 +1,68 @@
+@use '../../../shared/page-theme' as *;
+
+@include border-box;
+
+// Full-bleed band; the logo strip is wider than the screen and clipped.
+:host {
+  display: block;
+  margin-bottom: 145px;
+  padding: 10px;
+  overflow: hidden;
+
+  @include tablet {
+    margin-bottom: 70px;
+  }
+
+  @include mobile {
+    margin-bottom: 55px;
+  }
+}
+
+// 120% of the band: it overhangs by 10% on each side.
+.viewport {
+  --per-view: 8;
+  --gap: 100px;
+
+  container-type: inline-size;
+  margin-inline: -10%;
+
+  @include tablet {
+    --per-view: 4;
+  }
+
+  @include mobile {
+    --gap: 22px;
+  }
+}
+
+// Moving left by half its width (= one full set of logos) takes 1.5s per logo.
+.track {
+  width: max-content;
+  animation: clients-crawl 12s linear infinite;
+
+  .viewport:hover & {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.logo {
+  flex-shrink: 0;
+  width: calc(100cqw / var(--per-view));
+  margin: 0 var(--gap) 0 0;
+  text-align: center;
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@keyframes clients-crawl {
+  to {
+    transform: translateX(-50%);
+  }
+}

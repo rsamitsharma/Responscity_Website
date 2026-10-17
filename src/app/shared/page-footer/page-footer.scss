@@ -1,0 +1,320 @@
+@use '../page-theme' as *;
+
+:host {
+  display: block;
+  background-image: linear-gradient(180deg, #f4f4ff 0%, #f6f6ff 100%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+// The theme indents and bullets every list.
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  list-style: none;
+}
+
+// Each band: content up to 1280px, 30px gutters (20px on phones).
+.footer-links,
+.footer-rule,
+.footer-bottom {
+  padding-inline: 30px;
+
+  @include mobile {
+    padding-inline: 20px;
+  }
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* ---- Company details and link columns --------------------------------------------- */
+.footer-links {
+  padding-block: 20px 50px;
+
+  @include tablet {
+    padding-bottom: 0;
+  }
+}
+
+// Desktop: one row of five columns. Tablet: details and Solutions on their own
+// rows, then three columns. Phone: Company and Resources share a row.
+.footer-col--about {
+  width: 35%;
+  margin: 0;
+  padding-right: 15px;
+  font-style: normal;
+}
+
+.footer-col--solutions {
+  width: 21%;
+  padding-right: 15px;
+}
+
+.footer-col--company,
+.footer-col--resources {
+  width: 14%;
+  padding-inline: 15px;
+}
+
+.footer-col--join {
+  width: 16%;
+  padding-left: 15px;
+}
+
+@include tablet {
+  .footer-col--about,
+  .footer-col--solutions {
+    width: 100%;
+    margin-bottom: 40px;
+    padding: 0;
+  }
+
+  .footer-col--company,
+  .footer-col--resources,
+  .footer-col--join {
+    width: 33.333%;
+    padding: 0 15px 0 0;
+  }
+}
+
+@include mobile {
+  .footer-col--about,
+  .footer-col--solutions,
+  .footer-col--company,
+  .footer-col--resources {
+    margin-bottom: 45px;
+  }
+
+  .footer-col--company {
+    width: 50%;
+    padding-right: 20px;
+  }
+
+  .footer-col--resources {
+    width: 50%;
+  }
+
+  .footer-col--join {
+    width: 100%;
+    padding: 0;
+  }
+}
+
+.footer-about {
+  padding: 5px 0 10px 15%;
+
+  @include tablet {
+    padding: 5px 0 0;
+  }
+}
+
+.footer-about__name {
+  margin: 0 0 4px;
+  font-family: var(--rc-font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: $heading;
+
+  @include tablet {
+    font-size: 18px;
+  }
+
+  @include mobile {
+    font-size: 16px;
+  }
+}
+
+.footer-about__address {
+  max-width: 337px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  color: $muted;
+
+  @include mobile {
+    max-width: none;
+    line-height: 1.5;
+  }
+}
+
+.footer-about__contacts {
+  margin-top: 15px;
+
+  // The mobile number sits a little further down than the landline.
+  li + li {
+    margin-top: 5px;
+
+    &:last-child {
+      margin-top: 15px;
+    }
+  }
+}
+
+.footer-about__contact {
+  display: inline-block;
+  font-family: var(--rc-font-heading);
+  font-size: 16px;
+  line-height: 1.4;
+  color: $ink;
+  transition: all 0.3s;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+.footer-heading {
+  margin: 0 0 15px;
+  font-family: var(--rc-font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: $heading;
+
+  @include tablet {
+    font-size: 22px;
+  }
+
+  @include mobile {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+}
+
+.footer-menu__link {
+  padding-block: 5px;
+  font-size: 16px;
+  line-height: 20px;
+  color: $badge-text;
+  transition: all 0.4s;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+.footer-col--solutions .footer-menu {
+  width: 50%;
+}
+
+.footer-col--join {
+  .footer-heading,
+  .footer-menu {
+    margin-bottom: 20px;
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+
+  .footer-menu__link {
+    color: $ink;
+
+    &:hover {
+      color: $accent;
+    }
+  }
+}
+
+// Pale blue, turning white on hover; the text stays blue.
+.footer-hire {
+  --bs-btn-hover-color: #{$accent};
+  --bs-btn-active-color: #{$accent};
+}
+
+/* ---- Rule --------------------------------------------------------------------------- */
+.footer-rule .footer-inner {
+  padding-block: 35px;
+
+  @include tablet {
+    padding-block: 40px;
+  }
+
+  &::before {
+    content: '';
+    display: block;
+    border-top: 1px solid $border;
+  }
+}
+
+/* ---- Copyright, privacy and social links -------------------------------------------- */
+.footer-bottom {
+  padding-bottom: 35px;
+}
+
+.footer-bottom__legal,
+.footer-social {
+  width: 50%;
+
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.footer-bottom__copyright {
+  margin: 0 20px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: $ink;
+}
+
+.footer-bottom__privacy {
+  font-size: 14px;
+  line-height: 1.4;
+  color: $ink;
+  transition: all 0.4s;
+
+  &:hover {
+    color: $muted;
+  }
+}
+
+// 25px between icons, and after the last one on wider screens.
+.footer-social {
+  gap: 25px;
+  padding-right: 25px;
+
+  @include mobile {
+    margin-bottom: 30px;
+    padding-right: 0;
+  }
+}
+
+.footer-social__link {
+  width: 40px;
+  height: 40px;
+  background: $accent-soft;
+  transition: all 0.3s;
+
+  i {
+    width: 1em;
+    font-size: 20px;
+    line-height: 1;
+    text-align: center;
+    color: $accent;
+  }
+
+  &:hover {
+    background: $accent;
+    opacity: 0.9;
+
+    i {
+      color: $accent-soft;
+    }
+  }
+}

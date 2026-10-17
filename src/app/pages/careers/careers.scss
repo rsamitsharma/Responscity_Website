@@ -1,0 +1,412 @@
+/* Careers page.
+   Layout comes from Bootstrap classes in careers.html; this file holds only the
+   values Bootstrap has no utility for (brand colours, exact sizes, breakpoints).
+   Everything is nested under `.careers-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h4` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+
+.careers-page {
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  // Standard block: content up to $width wide, 30px gutters ($phone-gutter on phones).
+  @mixin block($width) {
+    display: flow-root;
+    max-width: calc(#{$width} + 60px);
+    margin-inline: auto;
+    padding-inline: 30px;
+
+    @include mobile {
+      max-width: none;
+      padding-inline: $phone-gutter;
+    }
+  }
+
+  .careers-badge {
+    @include badge;
+
+    display: table;
+    margin-bottom: 20px;
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+
+  /* ---- Intro: badge, headline and banner image -------------------------------- */
+  .careers-intro {
+    padding: calc(5vh + 30px) 40px 10px;
+
+    @include mobile {
+      padding: 30px $phone-gutter 10px;
+    }
+  }
+
+  .careers-intro__badge {
+    padding: 4px 9px 6px;
+    background-color: $panel;
+
+    span {
+      font-family: var(--rc-font-heading);
+      font-size: 10px;
+      line-height: 17px;
+      letter-spacing: 1px;
+      color: $badge-text;
+    }
+  }
+
+  .careers-hero {
+    @include block(800px);
+
+    padding-block: 10px calc(1vh + 10px);
+
+    @include mobile {
+      padding-block: 0 1vh;
+    }
+
+    > * {
+      margin-inline: 10px;
+
+      @include mobile {
+        margin-inline: 0;
+      }
+    }
+  }
+
+  .careers-hero__title {
+    margin-block: 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: $heading;
+
+    @include tablet {
+      font-size: 35px;
+    }
+
+    @include mobile {
+      margin-bottom: 15px;
+      font-size: 30px;
+    }
+  }
+
+  .careers-hero__lead,
+  .careers-hero__cta {
+    margin-block: 0 20px;
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+
+  .careers-hero__lead {
+    font-size: 20px;
+    line-height: 1.5;
+    color: $muted;
+  }
+
+  .careers-band {
+    max-width: 1280px;
+    height: calc(36vh + 20px);
+    margin-inline: auto;
+    border-radius: 4px;
+    background: url('/wp-content/uploads/2025/07/71994a_7ba5effc699d434d8c90495b85c3e810mv2.png') center / cover
+      no-repeat;
+
+    @include tablet {
+      border-radius: 0;
+    }
+
+    @include mobile {
+      height: calc(25vh + 20px);
+      margin-inline: $phone-gutter;
+    }
+  }
+
+  /* ---- People first ------------------------------------------------------------------- */
+  .careers-people {
+    @include block(800px);
+
+    margin-block: 80px;
+
+    @include mobile {
+      margin-block: 30px 0;
+      padding-bottom: 5px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: $ink;
+    }
+  }
+
+  /* ---- A place to grow --------------------------------------------------------------- */
+  .careers-grow__head {
+    @include block(1280px);
+
+    margin-top: 80px;
+
+    @include tablet {
+      margin-top: 60px;
+    }
+
+    @include mobile {
+      margin-top: 30px;
+    }
+  }
+
+  .careers-grow__title {
+    @include section-heading;
+
+    width: 36%;
+
+    @include tablet {
+      width: 33.333%;
+    }
+
+    @include mobile {
+      width: auto;
+    }
+  }
+
+  // Two columns with a gap between; on tablet they sit in the outer thirds.
+  .careers-grow {
+    @include block(1280px);
+
+    margin-block: 40px 80px;
+
+    @include tablet {
+      margin-bottom: 40px;
+    }
+
+    @include mobile {
+      margin-block: 20px;
+    }
+
+    p {
+      width: 45%;
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: $muted;
+
+      + p {
+        margin-left: 9.332%;
+      }
+
+      @include tablet {
+        width: 33.333%;
+
+        + p {
+          margin-left: 33.333%;
+        }
+      }
+
+      @include mobile {
+        width: 100%;
+
+        + p {
+          margin: 1px 0 20px;
+        }
+      }
+    }
+  }
+
+  /* ---- Benefits ------------------------------------------------------------------------ */
+  .careers-benefits {
+    padding: 60px 30px;
+    background-image: linear-gradient(240deg, #afc6e6 0%, #e9e6ef 100%);
+
+    @include tablet {
+      padding-block: 30px;
+    }
+
+    @include mobile {
+      padding: 40px 20px 20px;
+    }
+  }
+
+  .careers-benefits__inner {
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+
+  .careers-benefits__title {
+    @include section-heading;
+  }
+
+  .careers-benefits__row {
+    margin-block: 40px;
+
+    @include tablet {
+      margin-block: 30px 0;
+    }
+  }
+
+  // Each card's padding is a share of its column, as on the live site.
+  .careers-benefit {
+    width: 25%;
+
+    @include tablet {
+      width: 50%;
+    }
+
+    @include mobile {
+      width: 100%;
+    }
+
+    &:nth-child(1) .careers-benefit__card {
+      margin-right: 20px;
+    }
+
+    &:nth-child(2) .careers-benefit__card {
+      margin: 0 15px 0 10px;
+    }
+
+    &:nth-child(3) .careers-benefit__card {
+      margin: 0 10px 0 15px;
+    }
+
+    &:nth-child(4) .careers-benefit__card {
+      margin-left: 20px;
+    }
+
+    @include tablet {
+      &:nth-child(odd) .careers-benefit__card {
+        margin: 0 15px 30px 0;
+      }
+
+      &:nth-child(even) .careers-benefit__card {
+        margin: 0 0 30px 15px;
+      }
+    }
+
+    @include mobile {
+      &:nth-child(n) .careers-benefit__card {
+        margin: 0 0 20px;
+      }
+    }
+  }
+
+  .careers-benefit__card {
+    flex: 1;
+    padding: 20% 10% 15%;
+    border-radius: 4px;
+    background-color: #fff;
+
+    @include mobile {
+      padding: 25px 20px;
+    }
+  }
+
+  .careers-benefit__title {
+    margin: 0 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $heading;
+
+    @include tablet {
+      font-size: 22px;
+    }
+
+    @include mobile {
+      font-size: 18px;
+      line-height: 1.4;
+    }
+  }
+
+  .careers-benefit__text {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: $muted;
+
+    @include mobile {
+      line-height: 1.5;
+    }
+  }
+
+  .careers-benefits__cta {
+    @include mobile {
+      margin-bottom: 10px;
+    }
+  }
+
+  /* ---- Come on board ----------------------------------------------------------------- */
+  .careers-board {
+    @include block(1280px);
+
+    min-height: 475px;
+    margin-block: 100px 201px;
+
+    @include tablet {
+      min-height: 300px;
+      margin-block: 60px 61px;
+    }
+
+    @include mobile {
+      min-height: 400px;
+      margin-block: 40px 41px;
+    }
+  }
+
+  // Vertically centred beside the photo; top-aligned once stacked on phones.
+  .careers-board__copy {
+    justify-content: center;
+    width: 40%;
+    padding-right: 55px;
+
+    @include tablet {
+      width: 50%;
+      padding-right: 30px;
+    }
+
+    @include mobile {
+      justify-content: flex-start;
+      width: 100%;
+      margin-bottom: 30px;
+      padding-right: 0;
+    }
+  }
+
+  .careers-board__title {
+    @include section-heading;
+
+    margin-bottom: calc(5% + 15px);
+
+    @include tablet {
+      margin-bottom: 25px;
+    }
+
+    @include mobile {
+      margin-bottom: 20px;
+    }
+  }
+
+  .careers-board__photo {
+    width: 60%;
+    min-height: 50px;
+    border-radius: 4px;
+    background: url('/wp-content/uploads/2025/07/71994a_f1d418e7301746b6900425f4ba66e526mv2.png') center / cover
+      no-repeat;
+
+    @include tablet {
+      width: 50%;
+    }
+
+    @include mobile {
+      width: 100%;
+      height: 35vh;
+    }
+  }
+}
