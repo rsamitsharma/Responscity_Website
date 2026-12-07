@@ -13,9 +13,12 @@
 }
 
 /* ---- Blue panel ------------------------------------------------------------ */
+// Capped on wide screens so its text lines up with the 1280px content column.
 .panel {
   position: relative;
+  max-width: 1380px;
   min-height: 46vh;
+  margin-inline: auto;
   padding: 50px;
   border-radius: 40px;
   background-color: $accent;

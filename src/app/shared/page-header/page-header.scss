@@ -129,6 +129,12 @@ a {
   width: 95%;
 }
 
+// Stays on one line when the actions column is tight (just above tablet width).
+.w-actions .btn {
+  flex: none;
+  white-space: nowrap;
+}
+
 .site-nav {
   gap: 22px;
 }

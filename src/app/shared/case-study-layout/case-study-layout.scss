@@ -166,6 +166,11 @@
     --cols: 1;
     --hint: 40px;
   }
+
+  @include large-phone {
+    --cols: 2;
+    --hint: 10%;
+  }
 }
 
 .study {

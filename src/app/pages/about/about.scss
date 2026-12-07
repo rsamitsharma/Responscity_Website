@@ -173,8 +173,14 @@
     border-radius: 4px;
     object-fit: cover;
 
+    // Stretched on desktop as on the live site; cropped on narrower screens,
+    // where stretching would squash it.
     &--stretch {
       object-fit: fill;
+
+      @include tablet {
+        object-fit: cover;
+      }
     }
   }
 
@@ -283,6 +289,11 @@
       padding: 20px 35px;
       background-position: 60vw 4em;
       background-size: 200px auto;
+    }
+
+    // Wider phones: the dots stay against the right edge, clear of the text.
+    @include large-phone {
+      background-position: right -50px top 4em;
     }
   }
 

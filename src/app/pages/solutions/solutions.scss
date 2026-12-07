@@ -149,6 +149,20 @@
         width: auto;
         max-width: 567px;
       }
+
+    }
+
+    // Small laptops: the first line clears the second, and the second ends at
+    // the row edge instead of running off screen.
+    @media (min-width: $desktop) and (max-width: 1339px) {
+      p:first-child {
+        max-width: 54.332%;
+      }
+
+      .sol-lead__second {
+        right: 30px;
+        width: auto;
+      }
     }
   }
 
@@ -337,6 +351,10 @@
 
     @include mobile {
       width: 100%;
+    }
+
+    @include large-phone {
+      width: 50%;
     }
   }
 

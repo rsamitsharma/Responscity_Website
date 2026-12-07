@@ -106,26 +106,13 @@ $utilities: map-merge(
 @import 'bootstrap/scss/dropdown';
 @import 'bootstrap/scss/utilities/api';
 
-/* ---------------------------------------------------------------------------
-   Brand values as Bootstrap variables.
 
-   Every number here was read off the rendered header before it was converted
-   (getComputedStyle, so the --e-global-color-vamtam_* chain is already
-   resolved). Setting Bootstrap's own custom properties means the navbar and
-   buttons below carry the Responscity look without a single new CSS class.
-
-   The site declares Inter / Inter Tight but deliberately never loads them (they
-   404 on live), so both resolve to the system sans-serif. Declared the same way
-   here so the fallback matches.
---------------------------------------------------------------------------- */
 :root {
   --rc-ink: #242627;
   --rc-font-heading: 'Inter Tight', sans-serif;
   --rc-font-body: 'Inter', sans-serif;
 
-  /* Navbar: 70px tall, white, items in Inter Tight 16/1.2 500 with the theme's
-     20px/5px padding and 11px gap either side (--e-nav-menu-horizontal-menu-item-margin
-     was calc(22px / 2)). */
+
   --bs-navbar-padding-y: 0;
   --bs-navbar-padding-x: 0;
   --bs-navbar-color: var(--rc-ink);
@@ -151,11 +138,7 @@ $utilities: map-merge(
   --bs-dropdown-spacer: 6px;
 }
 
-/* ---------------------------------------------------------------------------
-   Elementor Responsive Grid Fallbacks
-   Since Elementor's core frontend CSS is absent, these rules ensure that the
-   Elementor columns wrap and stack correctly on tablet and mobile screens.
---------------------------------------------------------------------------- */
+
 .elementor-container {
   display: flex;
   flex-wrap: wrap;
@@ -208,11 +191,7 @@ $utilities: map-merge(
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Buttons: the theme's button, expressed through Bootstrap's own .btn variables.
-   14px Inter Tight on a 4px-radius block; padding steps down on tablet and
-   phone exactly as the theme's did.
---------------------------------------------------------------------------- */
+
 .btn {
   --bs-btn-font-family: var(--rc-font-heading);
   --bs-btn-font-size: 14px;

@@ -38,6 +38,16 @@ $phone-gutter: 20px;
   }
 }
 
+// Large phones and small tablets held upright: phone layout, but wide enough
+// for two cards across.
+$large-phone: 480px;
+
+@mixin large-phone {
+  @media (min-width: $large-phone) and (max-width: $mobile) {
+    @content;
+  }
+}
+
 
 @mixin section($desktop-space, $tablet-space, $mobile-space) {
   :host {

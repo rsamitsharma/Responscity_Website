@@ -130,6 +130,20 @@
       background-size: 100% auto;
     }
   }
+
+  // Large phones: the artwork keeps its phone size and sits beside the title
+  // instead of growing over it.
+  @include large-phone {
+    &--alert,
+    &--dhi {
+      background-size: 150px auto;
+    }
+
+    &--wide {
+      background-position: 100% 50%;
+      background-size: auto 100%;
+    }
+  }
 }
 
 .number,
@@ -175,6 +189,10 @@
     font-size: 16px;
   }
 
+  @include large-phone {
+    width: 55%;
+  }
+
   a {
     color: inherit;
     transition: color 0.3s;
@@ -204,6 +222,10 @@
     @include mobile {
       width: 70%;
       margin-block: 60px;
+    }
+
+    @include large-phone {
+      width: 45%;
     }
 
     a:hover {

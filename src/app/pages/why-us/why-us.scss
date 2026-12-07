@@ -325,6 +325,11 @@
       background-position: 60vw 4em;
       background-size: 200px auto;
     }
+
+    // Wider phones: the dots stay against the right edge, clear of the text.
+    @include large-phone {
+      background-position: right -50px top 4em;
+    }
   }
 
   .why-impact__badge {
@@ -354,6 +359,10 @@
     @include mobile {
       margin-bottom: 15px;
       padding-right: 0;
+    }
+
+    @include large-phone {
+      padding-right: 30%;
     }
   }
 
@@ -523,6 +532,10 @@
       --cols: 1;
       --gap: 20px;
       --hint: 20px;
+    }
+
+    @include large-phone {
+      --cols: 2;
     }
   }
 

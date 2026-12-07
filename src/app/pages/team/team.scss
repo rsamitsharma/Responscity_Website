@@ -177,6 +177,16 @@
       width: 100%;
       padding: 0;
     }
+
+    // Two per row on wider phones.
+    @include large-phone {
+      width: 50%;
+      padding-right: 10px;
+
+      &:nth-child(even) {
+        padding: 0 0 0 10px;
+      }
+    }
   }
 
   // A fixed 10:13 frame; the photo fills its height and is centred.

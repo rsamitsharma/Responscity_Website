@@ -125,6 +125,7 @@
   img {
     width: 36%;
     height: 100px;
+    object-fit: contain;
 
     @include mobile {
       width: 65%;
@@ -168,6 +169,11 @@
 /* ---- Gold award (dotted) -------------------------------------------------- */
 .tile--gold {
   background: $panel url('/wp-content/uploads/2023/03/shape-dots-black.svg') no-repeat right bottom / 50% auto;
+
+  // Phone size at most, so it stays clear of the heading on wider phones.
+  @include mobile {
+    background-size: min(50%, 170px) auto;
+  }
 
   .heading {
     margin-bottom: 180px;
