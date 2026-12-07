@@ -1,0 +1,11 @@
+/* Citizen Connect case study (route /citizen_connect/).
+   The header and "See More" row come from the shared case-study layout, and the
+   body from the shared case-study body (shared/_case-study-body.scss).
+   Everything is nested under `.cc-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h4 / a` rules that still apply to every page. */
+
+@use '../../shared/case-study-body' as *;
+
+.cc-page {
+  @include case-study-body;
+}

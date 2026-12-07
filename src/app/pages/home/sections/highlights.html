@@ -1,0 +1,40 @@
+<div class="inner">
+    <div class="grid-row d-flex flex-wrap">
+        <div class="column column--start" appScrollMotion>
+            <section class="tile tile--awards d-flex flex-wrap">
+                <h2 class="heading heading--light">Organizations recognized our work</h2>
+                <div class="emblem"><img src="/wp-content/uploads/2025/07/SS.png" width="215" height="387" alt=""></div>
+                <div class="award-logo">
+                    <img src="/wp-content/uploads/2025/07/image-1-4.png" width="388" height="202" alt="" loading="lazy">
+                </div>
+                <div class="w-100"><a class="btn btn-pale" href="/reviews-awards/">Partners &amp; Clients</a></div>
+            </section>
+        </div>
+        <div class="column column--end column--gold" appScrollMotion>
+            <section class="tile tile--gold">
+                <h2 class="heading">We recognized with the Gold Award by the Government of Gujarat.</h2>
+            </section>
+        </div>
+    </div>
+
+    <div class="grid-row d-flex flex-wrap">
+        <div class="column column--start column--tech" appScrollMotion>
+            <section class="tile tile--tech d-flex flex-wrap">
+                <h2 class="heading">We use latest technologies to run your project smoothly</h2>
+                @for (tech of technologies; track tech) {
+                    <span class="chip">{{ tech }}</span>
+                }
+            </section>
+        </div>
+        <div class="column column--end column--careers" appScrollMotion>
+            <section class="tile tile--careers">
+                <h2 class="heading heading--light">Create a great career and grow your future with Responscity</h2>
+                <div class="photo">
+                    <img src="/wp-content/uploads/2023/03/GettyImages-1157345255.jpg" width="550" height="460" alt=""
+                        loading="lazy">
+                </div>
+                <div class="careers-cta"><a class="btn btn-pale" href="/careers/">View open positions</a></div>
+            </section>
+        </div>
+    </div>
+</div>

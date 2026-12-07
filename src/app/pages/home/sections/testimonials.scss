@@ -1,0 +1,92 @@
+@use '../../../shared/page-theme' as *;
+
+@include border-box;
+@include section(145px, 75px, 60px);
+
+.inner {
+  max-width: 750px;
+}
+
+.badge-pill {
+  @include badge;
+
+  display: table;
+  margin-bottom: 25px;
+
+  @include mobile {
+    margin-bottom: 15px;
+  }
+}
+
+// The quote is slightly narrower than the column and centred in it.
+.quote {
+  width: calc(100.131% * 1.05 - 40px);
+  margin: 0 auto 75px;
+
+  @include tablet {
+    margin-bottom: 50px;
+  }
+
+  @include mobile {
+    margin-bottom: 85px;
+  }
+}
+
+.text {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.4;
+  color: $heading;
+
+  @include tablet {
+    font-size: 22px;
+  }
+
+  @include mobile {
+    font-size: 18px;
+  }
+}
+
+.author {
+  display: inline-block;
+  margin-top: 25px;
+
+  span {
+    display: block;
+  }
+}
+
+.name {
+  font-family: var(--rc-font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: $heading;
+
+  @include tablet {
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  @include mobile {
+    font-size: 14px;
+  }
+}
+
+.role {
+  font-size: 14px;
+  line-height: 1.4;
+  color: $muted;
+}
+
+.view-all {
+  text-align: end;
+
+  @include mobile {
+    text-align: start;
+  }
+}
+
+.link {
+  @include text-link;
+}

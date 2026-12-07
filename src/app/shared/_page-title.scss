@@ -1,0 +1,64 @@
+/* The top of the pages built from the site's page template (Solutions,
+   Contact): a small grey badge naming the page and the big centred heading
+   under it. Include it inside the page's root class:
+
+     .ct-page {
+       @include page-title;
+     }
+*/
+
+@use 'page-theme' as *;
+
+@mixin page-title {
+
+  // The badge row: content up to 1280px, 30px gutters ($phone-gutter on phones).
+  .page-title {
+    display: flow-root;
+    max-width: 1340px;
+    margin-inline: auto;
+    padding: calc(5vh + 30px) 30px 10px;
+
+    @include mobile {
+      max-width: none;
+      padding: 30px $phone-gutter 10px;
+    }
+  }
+
+  // The badge's height comes from the body line it sits on.
+  .page-title__badge {
+    display: table;
+    margin-inline: auto;
+    padding: 4px 9px 6px;
+    border-radius: 4px;
+    background-color: $panel;
+
+    span {
+      font-family: var(--rc-font-heading);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.7;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: $badge-text;
+    }
+  }
+
+  .page-title__heading {
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: 60px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -1px;
+    text-align: center;
+    color: $heading;
+
+    @include tablet {
+      font-size: 35px;
+    }
+
+    @include mobile {
+      font-size: 30px;
+    }
+  }
+}

@@ -1,0 +1,333 @@
+/* Site header. Layout comes from Bootstrap classes in the template (the desktop
+   column widths are the `w-logo / w-nav / w-actions` utilities from
+   styles.scss); this file holds only what Bootstrap has no utility for.
+   Encapsulated, so these selectors also outrank the theme's global
+   `.elementor-kit-5 a / button` rules. */
+
+@use '../page-theme' as *;
+
+// Contents only, so the tablet/phone bar sticks for the length of the page
+// rather than within a 70px wrapper.
+:host {
+  display: contents;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+}
+
+// Every column is underlined with the same hairline.
+.bar-col {
+  border-bottom: 1px solid $border;
+}
+
+.logo {
+  max-width: 153px;
+
+  @include mobile {
+    max-width: 120px;
+  }
+}
+
+/* ---- Client support + phone (both bars) ------------------------------------------- */
+.support {
+  display: flex;
+  flex: none;
+  align-self: flex-start;
+  width: 142px;
+  margin-top: 16px;
+}
+
+.support__badge {
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-family: var(--rc-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: $ink;
+  background: $panel;
+  transition: all 0.3s;
+
+  &:hover {
+    color: $accent;
+    background: $accent-soft;
+  }
+
+  i {
+    font-size: 9px;
+  }
+}
+
+.support__phone {
+  margin-top: 5px;
+  font-family: var(--rc-font-heading);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: $ink;
+  transition: all 0.3s;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+/* ---- Desktop bar ------------------------------------------------------------------- */
+.desktop-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+  padding-inline: 30px;
+  background: #fff;
+
+  @include tablet {
+    display: none;
+  }
+}
+
+// Shown only once the page has settled, as on the live site.
+.desktop-header__bar {
+  max-width: 1280px;
+  min-height: 70px;
+  margin-inline: auto;
+  opacity: 0;
+  animation: header-fade-in 1s ease forwards;
+}
+
+@keyframes header-fade-in {
+  0%,
+  90% {
+    opacity: 0;
+  }
+
+  99%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.desktop-header-spacer {
+  height: 70px;
+
+  @include tablet {
+    display: none;
+  }
+}
+
+// The logo keeps 5% of its column clear on the right.
+.w-logo .logo {
+  width: 95%;
+}
+
+// Stays on one line when the actions column is tight (just above tablet width).
+.w-actions .btn {
+  flex: none;
+  white-space: nowrap;
+}
+
+.site-nav {
+  gap: 22px;
+}
+
+.site-nav__item {
+  position: relative;
+}
+
+.site-nav__link {
+  padding: 20px 5px;
+  font-family: var(--rc-font-heading);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: $ink;
+  transition: all 0.4s;
+
+  &:hover,
+  &.is-active {
+    color: $accent;
+  }
+}
+
+// Caret after the items that open a mega menu, in the gap to the next item.
+.site-nav__item--mega::before {
+  content: '\f0d7';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  font-family: 'Font Awesome 5 Free';
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  color: $muted;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.site-nav__item--mega:hover::before {
+  color: $accent;
+}
+
+/* ---- Tablet / phone bar ------------------------------------------------------------ */
+.mobile-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding-inline: 30px;
+  background: #fff;
+
+  @include desktop {
+    display: none;
+  }
+
+  @include mobile {
+    padding-inline: 20px;
+  }
+
+  .support {
+    margin-top: 6px;
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  // Narrow enough that the number breaks onto two lines, as on the live site.
+  .support__phone {
+    max-width: 128.19px;
+  }
+}
+
+.mobile-header__bar {
+  min-height: 70px;
+}
+
+.mobile-header__brand,
+.mobile-header__actions {
+  width: 50%;
+}
+
+@include mobile {
+  .mobile-header__brand {
+    width: 40%;
+  }
+
+  .mobile-header__actions {
+    width: 60%;
+  }
+}
+
+.mobile-header__contact {
+  margin-right: 15px;
+
+  @include mobile {
+    margin-right: 10px;
+  }
+}
+
+.burger {
+  align-items: center;
+  justify-content: center;
+  padding: 0.25em;
+  border: 0;
+  border-radius: 3px;
+  font-size: 22px;
+  line-height: 1;
+  color: $ink;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    color: $ink;
+    background: transparent;
+  }
+
+  @include mobile {
+    border-radius: 0;
+    font-size: 24px;
+  }
+}
+
+/* ---- Drawer: full width under the bar, folds open from the top -------------------- */
+.drawer {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  z-index: 9997;
+  display: grid;
+  grid-template-rows: 0fr;
+  border-top: 1px solid $border;
+  background: #fff;
+  transform: scaleY(0);
+  transform-origin: top;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s,
+    transform 0.3s,
+    visibility 0s 0.3s;
+
+  &.is-open {
+    grid-template-rows: 1fr;
+    transform: scaleY(1);
+    visibility: visible;
+    transition:
+      grid-template-rows 0.3s,
+      transform 0.3s;
+  }
+
+  > ul {
+    min-height: 0;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+}
+
+.drawer__link {
+  padding: 15px 30px;
+  font-family: var(--rc-font-heading);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: $ink;
+  transition: all 0.3s;
+
+  &:hover,
+  &:focus,
+  &.is-active {
+    color: $ink;
+    background: $panel;
+  }
+
+  @include mobile {
+    padding-inline: 20px;
+  }
+}
+
+.drawer__link--sub {
+  border-left: 8px solid transparent;
+  line-height: 20px;
+}
+
+.drawer__sub {
+  border-top: 1px solid $border;
+}
+
+.drawer__arrow {
+  margin-block: -10px;
+  padding: 10px 0 10px 10px;
+  font-size: 16px;
+  line-height: 1;
+}

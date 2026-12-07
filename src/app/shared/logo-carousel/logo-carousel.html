@@ -1,0 +1,9 @@
+<div class="viewport" (mouseenter)="hovered = true" (mouseleave)="hovered = false">
+    <div class="track" [class.track--animating]="animating()" [style.--index]="index()">
+        @for (logo of slides(); track $index) {
+            <figure class="slide" [attr.aria-hidden]="$index >= logos().length ? 'true' : null">
+                <img [src]="logo.src" [width]="logo.width" [height]="logo.height" [alt]="logo.alt">
+            </figure>
+        }
+    </div>
+</div>

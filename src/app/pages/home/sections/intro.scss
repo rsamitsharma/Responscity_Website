@@ -1,0 +1,30 @@
+@use '../../../shared/page-theme' as *;
+
+@include border-box;
+@include section(135px, 80px, 55px);
+
+.inner {
+  max-width: 765px;
+}
+
+.statement {
+  margin: 0 0 38px;
+  font-family: var(--rc-font-heading);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $heading;
+
+  @include tablet {
+    margin-bottom: 30px;
+    font-size: 30px;
+    line-height: 1.1;
+  }
+
+  @include mobile {
+    margin-bottom: 22px;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+}
+

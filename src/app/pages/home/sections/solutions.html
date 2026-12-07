@@ -1,0 +1,16 @@
+<div class="inner">
+    <h2 class="heading">Pioneering solutions that set industry standards.</h2>
+
+    <div class="cards d-flex flex-wrap justify-content-between">
+        @for (card of cards; track card.url) {
+            <a class="card-link d-block" [href]="card.url">
+                <img class="icon" [src]="'/images/home/' + card.icon + '.svg'" [width]="card.iconSize"
+                    [height]="card.iconSize" [style.height.px]="card.iconSize" alt="">
+                <h3 class="title fw-semibold">{{ card.title }}</h3>
+                <div class="text">{{ card.text }}</div>
+            </a>
+        }
+    </div>
+
+    <div><a class="link" href="/solutions/">View all services</a></div>
+</div>

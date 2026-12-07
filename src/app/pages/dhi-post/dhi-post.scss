@@ -1,0 +1,11 @@
+/* DHI blog post (route /how-startups-are-cutting-cloud-costs-…/).
+   The header and "See More" row come from the shared case-study layout, and the
+   body from the shared post body (shared/_post-body.scss).
+   Everything is nested under `.dp-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
+
+@use '../../shared/post-body' as *;
+
+.dp-page {
+  @include post-body;
+}

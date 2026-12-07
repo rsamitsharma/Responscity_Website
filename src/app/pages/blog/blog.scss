@@ -1,0 +1,320 @@
+/* Blog listing page.
+   Layout comes from Bootstrap classes in blog.html; this file holds only the
+   values Bootstrap has no utility for (brand colours, exact sizes, breakpoints).
+   Everything is nested under `.blog-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h3` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as theme;
+
+$ink: #242627;
+$heading: #0a0d31;
+$muted: rgba(0, 0, 0, 0.6);
+$badge-text: #5f6567;
+$panel: #f5f5f5;
+$border: rgba(0, 0, 0, 0.15);
+$category: #adadad;
+$accent: #010ed0;
+
+// The theme's breakpoints: tablet is <= 1024px, mobile is <= 767px,
+// so desktop starts at 1025px.
+$tablet: 1024px;
+$mobile: 767px;
+$desktop: 1025px;
+
+@mixin tablet {
+  @media (max-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}
+
+@keyframes blog-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.blog-page {
+  // Bootstrap's grid assumes border-box sizing, which normally comes from its
+  // Reboot — left out of this project (see styles.scss).
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* ---- Shared section frame: 1280px content, 30px gutters ($phone-gutter on phones) */
+  .blog-section {
+    padding-inline: 30px;
+
+    @include mobile {
+      padding-inline: theme.$phone-gutter;
+    }
+  }
+
+  .blog-section__inner {
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+
+  .blog-featured__image img,
+  .blog-card__image img {
+    display: block;
+    border-radius: 10px;
+  }
+
+  .blog-read-more {
+    font-family: var(--rc-font-heading);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  /* ---- Intro: badge, title, lead ------------------------------------------ */
+  .blog-intro {
+    max-width: 860px;
+    margin-inline: auto;
+    padding: calc(5vh + 30px) 40px calc(1vh + 10px);
+
+    @include mobile {
+      padding: 30px theme.$phone-gutter 1vh;
+    }
+  }
+
+  .blog-intro__badge {
+    margin-bottom: 20px;
+    padding: 4px 9px 6px;
+    background-color: $panel;
+
+    span {
+      font-family: var(--rc-font-heading);
+      font-size: 10px;
+      line-height: 17px;
+      letter-spacing: 1px;
+      color: $badge-text;
+    }
+
+    @include mobile {
+      margin-bottom: 10px;
+    }
+  }
+
+  .blog-intro__title {
+    margin: 0 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: $heading;
+
+    @include tablet {
+      font-size: 35px;
+    }
+
+    @include mobile {
+      margin-bottom: 15px;
+      font-size: 30px;
+    }
+  }
+
+  .blog-intro__lead {
+    margin: 0 0 20px;
+    font-size: 20px;
+    line-height: 30px;
+    color: $muted;
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+
+  // Desktop only: the title and lead fade in on load.
+  @media (min-width: $desktop) {
+    .blog-intro__title,
+    .blog-intro__lead {
+      animation: blog-fade-in 2s both;
+    }
+
+    .blog-intro__lead {
+      animation-delay: 0.3s;
+    }
+  }
+
+  /* ---- Featured post (tablet + desktop) ----------------------------------- */
+  .blog-featured {
+    margin-bottom: 40px;
+  }
+
+  .blog-featured__panel {
+    padding-block: 6.5vh;
+    border-radius: 10px;
+    background-color: $panel;
+
+    @include tablet {
+      padding-block: 4vh;
+    }
+  }
+
+  .blog-featured__post {
+    width: 88%;
+
+    @include tablet {
+      width: 100%;
+      padding-inline: 30px;
+    }
+  }
+
+  .blog-featured__text {
+    padding: 8% 5% 8% 0;
+
+    @include tablet {
+      padding: 30px 30px 30px 0;
+    }
+  }
+
+  .blog-featured__title {
+    margin: 0 0 25px;
+    font-family: var(--rc-font-heading);
+    font-size: 30px;
+    line-height: 1.2;
+    color: $heading;
+
+    @include tablet {
+      margin-bottom: 20px;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+  }
+
+  .blog-featured__excerpt {
+    margin: 0 0 20px;
+    line-height: 1.4;
+    color: $muted;
+  }
+
+  .blog-featured__image {
+    width: 55%;
+
+    img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* ---- Mobile featured card and posts grid -------------------------------- */
+  .blog-featured-mobile {
+    margin-bottom: 30px;
+
+    .blog-card {
+      border-width: 0;
+      background-color: $panel;
+    }
+  }
+
+  .blog-grid {
+    padding-bottom: 201px;
+
+    .row {
+      --bs-gutter-x: 30px;
+      --bs-gutter-y: 40px;
+
+      @include tablet {
+        --bs-gutter-x: 20px;
+        --bs-gutter-y: 30px;
+      }
+    }
+
+    @include tablet {
+      padding-bottom: 81px;
+    }
+
+    @include mobile {
+      padding-bottom: 61px;
+    }
+  }
+
+  .blog-card {
+    padding: 18px 20px 30px;
+    border: 1px solid $border;
+    border-radius: 10px;
+
+    @include tablet {
+      padding: 10px 15px 15px;
+    }
+
+    @include mobile {
+      padding: 10px 10px 15px;
+    }
+  }
+
+  .blog-card__image {
+    margin-bottom: 20px;
+
+    img {
+      aspect-ratio: 100 / 55;
+    }
+  }
+
+  .blog-card__category {
+    margin-bottom: 13px;
+    padding-inline: 15px;
+    font-family: var(--rc-font-heading);
+    font-size: 10px;
+    line-height: 17px;
+    letter-spacing: 1px;
+    color: $category;
+
+    a {
+      color: inherit;
+
+      &:hover {
+        color: $accent;
+      }
+    }
+
+    @include tablet {
+      padding-inline: 10px;
+    }
+  }
+
+  .blog-card__text {
+    padding-inline: 15px;
+
+    @include tablet {
+      padding-inline: 10px;
+    }
+  }
+
+  .blog-card__title {
+    margin: 0 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 20px;
+    line-height: 1.3;
+    color: $heading;
+
+    @include tablet {
+      font-size: 18px;
+    }
+
+    @include mobile {
+      font-size: 16px;
+    }
+  }
+
+  .blog-card__excerpt {
+    margin: 0 0 20px;
+    line-height: 1.4;
+    color: $ink;
+
+    @include mobile {
+      line-height: 1.5;
+    }
+  }
+}

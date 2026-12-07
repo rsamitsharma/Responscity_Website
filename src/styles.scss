@@ -106,26 +106,13 @@ $utilities: map-merge(
 @import 'bootstrap/scss/dropdown';
 @import 'bootstrap/scss/utilities/api';
 
-/* ---------------------------------------------------------------------------
-   Brand values as Bootstrap variables.
 
-   Every number here was read off the rendered header before it was converted
-   (getComputedStyle, so the --e-global-color-vamtam_* chain is already
-   resolved). Setting Bootstrap's own custom properties means the navbar and
-   buttons below carry the Responscity look without a single new CSS class.
-
-   The site declares Inter / Inter Tight but deliberately never loads them (they
-   404 on live), so both resolve to the system sans-serif. Declared the same way
-   here so the fallback matches.
---------------------------------------------------------------------------- */
 :root {
   --rc-ink: #242627;
   --rc-font-heading: 'Inter Tight', sans-serif;
   --rc-font-body: 'Inter', sans-serif;
 
-  /* Navbar: 70px tall, white, items in Inter Tight 16/1.2 500 with the theme's
-     20px/5px padding and 11px gap either side (--e-nav-menu-horizontal-menu-item-margin
-     was calc(22px / 2)). */
+
   --bs-navbar-padding-y: 0;
   --bs-navbar-padding-x: 0;
   --bs-navbar-color: var(--rc-ink);
@@ -149,4 +136,273 @@ $utilities: map-merge(
   --bs-dropdown-link-active-bg: #ffffff;
   --bs-dropdown-item-padding-y: 15px;
   --bs-dropdown-spacer: 6px;
+}
+
+
+.elementor-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.elementor-column {
+  position: relative;
+  min-height: 1px;
+  display: flex;
+}
+
+.elementor-widget-wrap {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+
+@media (max-width: 1024px) {
+  /* Tablet Breakpoint */
+  .elementor-column {
+    width: 100%;
+  }
+  .elementor-col-50 {
+    width: 50% !important;
+  }
+  .elementor-col-33 {
+    width: 33.333% !important;
+  }
+  .elementor-col-25 {
+    width: 50% !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Mobile Breakpoint */
+  .elementor-column,
+  [class*="elementor-col-"] {
+    width: 100% !important;
+  }
+  
+  .elementor-reverse-mobile > .elementor-container {
+    flex-direction: column-reverse;
+  }
+  
+  .elementor-section-boxed > .elementor-container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+
+.btn {
+  --bs-btn-font-family: var(--rc-font-heading);
+  --bs-btn-font-size: 14px;
+  --bs-btn-font-weight: 600;
+  --bs-btn-line-height: 1.2;
+  --bs-btn-padding-y: 14px;
+  --bs-btn-padding-x: 24px;
+  --bs-btn-border-width: 0;
+  --bs-btn-border-radius: 4px;
+  --bs-btn-focus-box-shadow: none;
+
+  vertical-align: baseline;
+  transition: all 0.3s;
+
+  @media (max-width: 1024px) {
+    --bs-btn-padding-y: 13px;
+    --bs-btn-padding-x: 22px;
+  }
+
+  @media (max-width: 767px) {
+    --bs-btn-padding-y: 12px;
+    --bs-btn-padding-x: 20px;
+  }
+}
+
+/* The theme colours every link and fills every <button> (.elementor-kit-5 a,
+   .elementor-kit-5 button); .btn keeps its own colours. */
+.elementor-kit-5 .btn {
+  color: var(--bs-btn-color);
+  background-color: var(--bs-btn-bg);
+
+  &:hover {
+    color: var(--bs-btn-hover-color);
+    background-color: var(--bs-btn-hover-bg);
+  }
+
+  &:active {
+    color: var(--bs-btn-active-color);
+    background-color: var(--bs-btn-active-bg);
+  }
+}
+
+.btn-primary {
+  --bs-btn-hover-bg: #242627;
+  --bs-btn-active-bg: #242627;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-color: #fff;
+}
+
+/* Pale blue, turning solid blue on hover ("Why to choose us"). */
+.btn-soft {
+  --bs-btn-bg: #dee0ff;
+  --bs-btn-color: #{$primary};
+  --bs-btn-hover-bg: #{$primary};
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #{$primary};
+  --bs-btn-active-color: #fff;
+}
+
+/* Pale blue on dark cards, turning white on hover ("Partners & Clients"). */
+.btn-pale {
+  --bs-btn-bg: #dee0ff;
+  --bs-btn-color: #{$primary};
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-color: #242627;
+  --bs-btn-active-bg: #fff;
+  --bs-btn-active-color: #242627;
+}
+
+/* Grey pill, turning pale blue on hover. */
+.btn-pill {
+  --bs-btn-bg: #f5f5f5;
+  --bs-btn-color: #242627;
+  --bs-btn-hover-bg: #dee0ff;
+  --bs-btn-hover-color: #242627;
+  --bs-btn-active-bg: #dee0ff;
+  --bs-btn-active-color: #242627;
+  --bs-btn-border-radius: 100px;
+}
+
+/* ---------------------------------------------------------------------------
+   Entrance animations, played by the Reveal directive (shared/reveal.ts).
+   The directive only adds `.reveal` where the animation plays (desktop by
+   default), so nothing is left hidden elsewhere. Keyframes are the animate.css ones the theme used.
+--------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+}
+
+.reveal--in {
+  animation: var(--reveal-name) var(--reveal-duration, 1.25s) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+  }
+
+  .reveal--in {
+    animation: none;
+  }
+}
+
+@keyframes reveal-fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fadeInDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-fadeInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal-zoomIn {
+  from {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  // Explicit end state: .reveal starts elements at opacity 0.
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-bounceIn {
+  0%,
+  20%,
+  40%,
+  60%,
+  80%,
+  to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  0% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  20% {
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+
+  40% {
+    transform: scale3d(0.9, 0.9, 0.9);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale3d(1.03, 1.03, 1.03);
+  }
+
+  80% {
+    transform: scale3d(0.97, 0.97, 0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
 }

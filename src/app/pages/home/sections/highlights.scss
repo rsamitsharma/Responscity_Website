@@ -1,0 +1,257 @@
+@use '../../../shared/page-theme' as *;
+
+@include border-box;
+@include section(140px, 75px, 60px);
+
+/* ---- Two staggered columns ----------------------------------------------- */
+.column {
+  width: 50%;
+
+  // Parallax moves the card; the transition smooths the scroll steps.
+  > .tile {
+    transition: transform 0.1s;
+  }
+
+  @include mobile {
+    width: 100%;
+    margin-bottom: 30px;
+  }
+
+  &--start {
+    padding-right: 15px;
+
+    @include mobile {
+      padding-right: 0;
+    }
+  }
+
+  &--end {
+    padding-left: 15px;
+
+    @include mobile {
+      padding-left: 0;
+    }
+  }
+
+  &--gold {
+    margin-top: 245px;
+
+    @include tablet {
+      margin-top: 80px;
+    }
+
+    @include mobile {
+      margin-top: 0;
+    }
+  }
+
+  // Pulled up into the space beside the gold card.
+  &--tech {
+    margin-top: -240px;
+
+    @include tablet {
+      margin-top: -30px;
+    }
+
+    @include mobile {
+      margin-top: 0;
+    }
+  }
+
+  &--careers {
+    margin-top: 30px;
+
+    @include mobile {
+      margin: 0;
+    }
+  }
+}
+
+.tile {
+  align-content: center;
+  padding: 50px;
+  border-radius: 40px;
+
+  @include tablet {
+    padding: 30px;
+  }
+
+  @include mobile {
+    padding: 30px 20px;
+  }
+}
+
+.heading {
+  @include section-heading;
+
+  width: 440px;
+  max-width: 100%;
+
+  &--light {
+    color: #fff;
+  }
+}
+
+/* ---- Awards (dark) ------------------------------------------------------- */
+.tile--awards {
+  background-color: $ink;
+
+  .heading {
+    margin-bottom: 50px;
+
+    @include tablet {
+      margin-bottom: 40px;
+    }
+  }
+
+  @include tablet {
+    justify-content: space-between;
+    align-content: flex-start;
+  }
+}
+
+.emblem {
+  width: 32.323%;
+  text-align: center;
+
+  @include tablet {
+    width: 30%;
+  }
+
+  @include mobile {
+    width: 32.323%;
+  }
+
+  img {
+    width: 36%;
+    height: 100px;
+    object-fit: contain;
+
+    @include mobile {
+      width: 65%;
+    }
+  }
+}
+
+.award-logo {
+  width: 33%;
+  margin-bottom: -20px;
+
+  @include tablet {
+    width: 30%;
+  }
+
+  @include mobile {
+    width: 57%;
+    margin-bottom: 0;
+    padding-top: 10px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    @include mobile {
+      width: 80%;
+    }
+  }
+}
+
+.tile--awards .btn {
+  margin-top: 25px;
+
+  @include tablet {
+    margin-top: 40px;
+  }
+}
+
+/* ---- Gold award (dotted) -------------------------------------------------- */
+.tile--gold {
+  background: $panel url('/wp-content/uploads/2023/03/shape-dots-black.svg') no-repeat right bottom / 50% auto;
+
+  // Phone size at most, so it stays clear of the heading on wider phones.
+  @include mobile {
+    background-size: min(50%, 170px) auto;
+  }
+
+  .heading {
+    margin-bottom: 180px;
+
+    @include mobile {
+      margin-bottom: 100px;
+    }
+  }
+}
+
+/* ---- Technologies (pale blue) -------------------------------------------- */
+.tile--tech {
+  background-color: #dee0ff;
+
+  @include mobile {
+    padding-bottom: 20px;
+  }
+
+  .heading {
+    margin-bottom: 115px;
+
+    @include tablet {
+      margin-bottom: 40px;
+    }
+  }
+}
+
+.chip {
+  margin: 0 10px 10px 0;
+  padding: 12px 26px;
+  border-radius: 21px;
+  background-color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  color: $ink;
+}
+
+/* ---- Careers (dark, photo bleeding off the corner) ------------------------ */
+.tile--careers {
+  background-color: $ink;
+
+  .heading {
+    @include tablet {
+      margin-bottom: 40px;
+    }
+
+    @include mobile {
+      margin-bottom: 15px;
+    }
+  }
+}
+
+.photo {
+  margin: 0 -50px -45px 0;
+  text-align: end;
+
+  @include tablet {
+    margin: 0 -30px 40px 0;
+  }
+
+  @include mobile {
+    margin: 0 -20px 20px 0;
+  }
+
+  img {
+    width: 55%;
+    max-width: 275px;
+    height: auto;
+    border-radius: 63px 0 0 63px;
+    vertical-align: top;
+
+    @include tablet {
+      max-width: 180px;
+    }
+  }
+}
+
+.careers-cta {
+  position: relative;
+  z-index: 5;
+}

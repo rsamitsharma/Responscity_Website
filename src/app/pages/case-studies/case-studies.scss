@@ -1,0 +1,221 @@
+/* Case studies listing page.
+   Layout comes from Bootstrap classes in case-studies.html; this file holds
+   only the values Bootstrap has no utility for (brand colours, exact sizes,
+   breakpoints). Everything is nested under `.cs-page` so it outranks the
+   theme's global `.elementor-kit-5 h1 / h3` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as theme;
+
+$ink: #242627;
+$heading: #0a0d31;
+$badge-text: #5f6567;
+$panel: #f5f5f5;
+$border: rgba(0, 0, 0, 0.15);
+$category: #adadad;
+$accent: #010ed0;
+
+// The theme's breakpoints: tablet is <= 1024px, mobile is <= 767px,
+// so desktop starts at 1025px.
+$tablet: 1024px;
+$mobile: 767px;
+$desktop: 1025px;
+
+@mixin tablet {
+  @media (max-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}
+
+@keyframes cs-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.cs-page {
+  // Bootstrap's grid assumes border-box sizing, which normally comes from its
+  // Reboot — left out of this project (see styles.scss).
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* ---- Intro: badge and title -------------------------------------------- */
+  .cs-intro {
+    max-width: 860px;
+    margin-inline: auto;
+    padding: calc(5vh + 30px) 40px calc(2vh + 10px);
+
+    @include mobile {
+      padding: 30px theme.$phone-gutter 2vh;
+    }
+  }
+
+  .cs-intro__badge {
+    margin-bottom: 20px;
+    padding: 4px 9px 6px;
+    background-color: $panel;
+
+    span {
+      font-family: var(--rc-font-heading);
+      font-size: 10px;
+      line-height: 17px;
+      letter-spacing: 1px;
+      color: $badge-text;
+    }
+
+    @include mobile {
+      margin-bottom: 10px;
+    }
+  }
+
+  .cs-intro__title {
+    margin: 0 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: $heading;
+
+    @include tablet {
+      font-size: 35px;
+    }
+
+    @include mobile {
+      margin-bottom: 15px;
+      font-size: 30px;
+    }
+
+    // Desktop only: the title fades in on load.
+    @media (min-width: $desktop) {
+      animation: cs-fade-in 2s both;
+    }
+  }
+
+  /* ---- Grid: 3 columns from 768px, 1 below -------------------------------- */
+  .cs-grid {
+    padding: 0 30px 201px;
+
+    .row {
+      --bs-gutter-x: 30px;
+      --bs-gutter-y: 40px;
+
+      @include tablet {
+        --bs-gutter-x: 20px;
+        --bs-gutter-y: 30px;
+      }
+    }
+
+    @include tablet {
+      padding-bottom: 81px;
+    }
+
+    @include mobile {
+      padding: 0 theme.$phone-gutter 61px;
+    }
+  }
+
+  .cs-grid__inner {
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+
+  /* ---- Card ---------------------------------------------------------------- */
+  .cs-card {
+    padding: 18px 20px 30px;
+    border: 1px solid $border;
+    border-radius: 10px;
+
+    @include tablet {
+      padding: 10px 15px 15px;
+    }
+
+    @include mobile {
+      padding: 10px 10px 15px;
+    }
+  }
+
+  .cs-card__image {
+    margin-bottom: 20px;
+
+    img {
+      display: block;
+      aspect-ratio: 100 / 55;
+      border-radius: 10px;
+    }
+  }
+
+  .cs-card__category {
+    margin-bottom: 13px;
+    padding-inline: 15px;
+    font-family: var(--rc-font-heading);
+    font-size: 10px;
+    line-height: 17px;
+    letter-spacing: 1px;
+    color: $category;
+
+    a {
+      color: inherit;
+
+      &:hover {
+        color: $accent;
+      }
+    }
+
+    @include tablet {
+      padding-inline: 10px;
+    }
+  }
+
+  .cs-card__text {
+    padding-inline: 15px;
+
+    @include tablet {
+      padding-inline: 10px;
+    }
+  }
+
+  .cs-card__title {
+    margin: 0 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 20px;
+    line-height: 1.3;
+    color: $heading;
+
+    @include tablet {
+      font-size: 18px;
+    }
+
+    @include mobile {
+      font-size: 16px;
+    }
+  }
+
+  .cs-card__excerpt {
+    margin: 0 0 20px;
+    line-height: 1.4;
+    color: $ink;
+
+    @include mobile {
+      line-height: 1.5;
+    }
+  }
+
+  .cs-card__more {
+    font-family: var(--rc-font-heading);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+}

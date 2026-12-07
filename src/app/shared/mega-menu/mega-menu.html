@@ -1,0 +1,76 @@
+@if (menu.active(); as active) {
+    <div class="mega-menu position-fixed top-0 start-0 w-100 h-100">
+        <div class="mega-menu__scrim position-absolute start-0 w-100"></div>
+
+        <nav class="mega-menu__panel position-absolute start-0 w-100"
+            [attr.aria-label]="active === 'company' ? 'Company' : 'Solutions'" (mouseenter)="menu.open(active)"
+            (mouseleave)="menu.scheduleClose()">
+            <div class="mega-menu__inner d-flex flex-wrap mx-auto">
+                @if (active === 'company') {
+                    <div class="mega-menu__col mega-menu__col--start">
+                        <h6 class="mega-menu__headline fw-semibold m-0">Simplifying IT <br>for a complex world.</h6>
+                    </div>
+
+                    <div class="mega-menu__col mega-menu__col--middle mega-menu__company">
+                        <ul class="mega-menu__list">
+                            @for (link of companyLinks; track link.url) {
+                                <li><a class="mega-menu__link d-flex" [href]="link.url">{{ link.label }}</a></li>
+                            }
+                        </ul>
+                    </div>
+
+                    <div class="mega-menu__col mega-menu__col--end">
+                        <div class="mega-menu__aside">
+                            <h6 class="mega-menu__label">Platform partnerships</h6>
+                            <ul class="mega-menu__list mega-menu__partners">
+                                @for (partner of partners; track partner.icon) {
+                                    <li class="d-flex align-items-center">
+                                        <img [src]="'/images/mega-menu/' + partner.icon + '.svg'" width="25" height="25"
+                                            alt="">
+                                        <span>{{ partner.name }}</span>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                } @else {
+                    <div class="mega-menu__col mega-menu__col--start">
+                        <h5 class="mega-menu__heading fw-semibold">Services</h5>
+                        <ul class="mega-menu__list">
+                            @for (link of services; track link.url) {
+                                <li><a class="mega-menu__link d-flex" [href]="link.url">{{ link.label }}</a></li>
+                            }
+                        </ul>
+                    </div>
+
+                    <div class="mega-menu__col mega-menu__col--middle">
+                        <h5 class="mega-menu__heading mega-menu__heading--cards fw-semibold">Business Challenges</h5>
+                        <div class="d-flex flex-wrap">
+                            @for (card of challenges; track card.label) {
+                                <a class="mega-menu__card d-block" [href]="card.url">
+                                    <i [class]="card.icon" aria-hidden="true"></i>
+                                    <h3 class="m-0">{{ card.label }}</h3>
+                                </a>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="mega-menu__col mega-menu__col--end">
+                        <div class="mega-menu__target bg-white">
+                            <img src="/images/mega-menu/target.svg" width="65" height="65" alt="">
+                        </div>
+                        <div class="mega-menu__aside">
+                            <h5 class="mega-menu__heading fw-semibold">Industry Focus</h5>
+                            <ul class="mega-menu__list">
+                                @for (link of industryLinks; track link.url) {
+                                    <li><a class="mega-menu__link d-flex" [href]="link.url">{{ link.label }}</a></li>
+                                }
+                            </ul>
+                            <a class="mega-menu__view-all d-table fw-semibold" href="/case-studies/">View all</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </nav>
+    </div>
+}

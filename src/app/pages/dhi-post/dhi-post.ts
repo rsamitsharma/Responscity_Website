@@ -2,6 +2,7 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ElementorPage } from '../../shared/elementor-page';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageFooter } from '../../shared/page-footer/page-footer';
+import { CaseStudyLayout, CaseStudyTag } from '../../shared/case-study-layout/case-study-layout';
 
 /**
  * The "How Digital House Identification (DHI) is Transforming Urban Governance"
@@ -19,7 +20,7 @@ import { PageFooter } from '../../shared/page-footer/page-footer';
   styleUrl: './dhi-post.scss',
   encapsulation: ViewEncapsulation.None,
   preserveWhitespaces: true,
-  imports: [PageHeader, PageFooter],
+  imports: [PageHeader, PageFooter, CaseStudyLayout],
 })
 export class DhiPost extends ElementorPage {
   // Must match `data-page-theme` in index.html, which the entry-URL script
@@ -27,12 +28,16 @@ export class DhiPost extends ElementorPage {
   protected readonly themeId =
     'how-startups-are-cutting-cloud-costs-renegotiating-deals-with-service-providers';
 
-  protected readonly bodyClasses =
-    'wp-singular post-template-default single single-post postid-8435 ' +
-    'single-format-standard wp-custom-logo wp-embed-responsive wp-theme-tecnologia ' +
-    'esm-default full header-layout-logo-menu has-page-header no-middle-header ' +
-    'responsive-layout has-post-thumbnail single-post-one-column vamtam-is-elementor ' +
-    'elementor-active elementor-pro-active vamtam-wc-cart-empty ' +
-    'wc-product-gallery-slider-active vamtam-font-smoothing layout-full ' +
-    'elementor-default elementor-kit-5 elementor-page elementor-page-8435 elementor-page-6593';
+  protected readonly quote =
+    '"A city isn\'t truly smart until every home has a digital identity and every citizen has a voice."';
+
+  protected readonly tweetUrl =
+    'https://twitter.com/intent/tweet?text=%22A+city+isn%27t+truly+smart+until+every+home+has+a+digital+identity+and+every+citizen+has+a+voice.%22' +
+    '&url=https%3A%2F%2Fresponscity.co.in%2Fhow-startups-are-cutting-cloud-costs-renegotiating-deals-with-service-providers%2F';
+
+  protected readonly tags: CaseStudyTag[] = [
+    { label: 'Cybersecurity', url: '/tag/cybersecurity/' },
+    { label: 'Development', url: '/tag/development/' },
+    { label: 'IT', url: '/tag/it/' },
+  ];
 }

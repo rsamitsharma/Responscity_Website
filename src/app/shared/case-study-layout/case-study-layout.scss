@@ -1,0 +1,277 @@
+@use '../page-theme' as *;
+
+@include border-box;
+
+:host {
+  display: block;
+}
+
+// Standard block: content up to 1280px wide, 30px gutters ($phone-gutter on phones).
+@mixin block {
+  display: flow-root;
+  max-width: 1340px;
+  margin-inline: auto;
+  padding-inline: 30px;
+
+  @include mobile {
+    max-width: none;
+    padding-inline: $phone-gutter;
+  }
+}
+
+.badge-pill {
+  @include badge;
+
+  display: table;
+  margin-bottom: 20px;
+
+  a {
+    color: inherit;
+  }
+}
+
+.top {
+  height: calc(5vh + 20px);
+
+  @include mobile {
+    height: 20px;
+  }
+}
+
+/* ---- Post header -------------------------------------------------------------------- */
+.hero {
+  @include block;
+
+  min-height: 36vh;
+  margin-bottom: 120px;
+
+  @include tablet {
+    margin-bottom: 80px;
+  }
+
+  @include mobile {
+    margin-bottom: 30px;
+  }
+}
+
+// Vertically centred beside the photo; centred text once stacked on phones.
+// The top and bottom padding stand in for two 2vh spacers and their gaps.
+.hero__copy {
+  justify-content: center;
+  align-items: flex-start;
+  width: 48%;
+  padding: calc(2vh + 30px) 5.76% calc(2vh + 30px) 0;
+
+  @include tablet {
+    width: 50%;
+    padding: calc(2vh + 30px) 30px calc(2vh + 30px) 0;
+  }
+
+  @include mobile {
+    align-items: center;
+    width: 100%;
+    padding: 15px 0 calc(2vh + 15px);
+    text-align: center;
+  }
+}
+
+.hero__title {
+  @include section-heading;
+
+  margin-bottom: 30px;
+  letter-spacing: normal;
+
+  @include tablet {
+    margin-bottom: 20px;
+  }
+
+  @include mobile {
+    margin-bottom: 15px;
+  }
+}
+
+.hero__tags {
+  font-size: 14px;
+  line-height: 1.4;
+  color: $badge-text;
+
+  a {
+    color: inherit;
+  }
+}
+
+.hero__photo {
+  width: 52%;
+  min-height: 50px;
+  border-radius: 4px;
+  background: center / cover no-repeat;
+
+  @include tablet {
+    width: 50%;
+  }
+
+  @include mobile {
+    width: 100%;
+    height: 35vh;
+  }
+}
+
+/* ---- More case studies ------------------------------------------------------------ */
+// Space below includes the page's closing 1px spacer and its margins.
+.more {
+  @include block;
+
+  margin-bottom: 181px;
+
+  @include tablet {
+    margin-bottom: 61px;
+  }
+
+  @include mobile {
+    margin-bottom: 41px;
+  }
+}
+
+.more__title {
+  @include section-heading;
+
+  margin-bottom: 25px;
+}
+
+// Three across; on tablet and phones the row scrolls sideways with a peek.
+.more__row {
+  --cols: 3;
+  --gap: 30px;
+  --hint: -30px;
+  --col: calc(100% / var(--cols) - var(--gap) - var(--hint) / var(--cols));
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: var(--col);
+  grid-auto-columns: var(--col);
+  gap: 70px var(--gap);
+  padding-bottom: 20px;
+  overflow: auto hidden;
+  scroll-behavior: smooth;
+
+  @include tablet {
+    --cols: 2;
+    --gap: 20px;
+    --hint: 10%;
+
+    row-gap: 40px;
+  }
+
+  @include mobile {
+    --cols: 1;
+    --hint: 40px;
+  }
+
+  @include large-phone {
+    --cols: 2;
+    --hint: 10%;
+  }
+}
+
+.study {
+  padding: 18px 20px 30px;
+  border: 1px solid $border;
+  border-radius: 10px;
+
+  @include tablet {
+    padding: 10px 15px 15px;
+  }
+
+  @include mobile {
+    padding: 10px 10px 15px;
+  }
+}
+
+// A 100:55 frame; the photo fills its width and is centred.
+.study__image {
+  position: relative;
+  display: block;
+  margin-bottom: 20px;
+  padding-bottom: 55%;
+  overflow: hidden;
+  border-radius: 10px;
+
+  img {
+    position: absolute;
+    top: calc(50% + 1px);
+    left: calc(50% + 1px);
+    width: 100%;
+    height: auto;
+    transform: scale(1.01) translate(-50%, -50%);
+  }
+}
+
+.study__category {
+  margin-bottom: 13px;
+  padding-inline: 15px;
+  font-family: var(--rc-font-heading);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  a {
+    color: #adadad;
+  }
+
+  @include tablet {
+    padding-inline: 10px;
+  }
+}
+
+.study__text {
+  padding-inline: 15px;
+
+  @include tablet {
+    padding-inline: 10px;
+  }
+}
+
+.study__title {
+  margin: 0 0 20px;
+  font-family: var(--rc-font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+
+  @include tablet {
+    font-size: 18px;
+  }
+
+  @include mobile {
+    font-size: 16px;
+  }
+
+  a {
+    color: $ink;
+  }
+}
+
+.study__excerpt {
+  margin-bottom: 20px;
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #777;
+
+    @include mobile {
+      line-height: 1.5;
+    }
+  }
+}
+
+.study__more {
+  font-family: var(--rc-font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: $ink;
+}

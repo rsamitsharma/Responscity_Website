@@ -34,6 +34,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/solutions/solutions').then((m) => m.Solutions),
   },
   {
+    path: 'contact',
+    title: 'Contact - Responscity',
+    loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
+  },
+  {
     // Path kept from the live site — Services in the Solutions mega-menu links
     // to this slug.
     path: 'industries__trashed/citizen_connect_mobile',

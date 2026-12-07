@@ -1,0 +1,232 @@
+/* Header mega menus.
+   Layout comes from Bootstrap classes in mega-menu.html; this file holds only
+   the values Bootstrap has no utility for (brand colours, exact sizes). */
+
+$heading: #0a0d31;
+$ink: #242627;
+$accent: #010ed0;
+$accent-soft: #dee0ff;
+$panel: #f5f5f5;
+$divider: rgba(0, 0, 0, 0.15);
+$scrim: rgba(0, 0, 0, 0.6);
+$header-height: 69px;
+
+.mega-menu {
+  z-index: 9999;
+  // The scrim only dims the page; clicks and hovers pass through it.
+  pointer-events: none;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+.mega-menu__scrim {
+  top: $header-height;
+  bottom: 0;
+  background-color: $scrim;
+}
+
+.mega-menu__panel {
+  top: $header-height;
+  padding-inline: 30px;
+  border-top: 1px solid $divider;
+  // White for two thirds, grey behind the right-hand column, edge to edge.
+  background-image: linear-gradient(90deg, #fff 66%, $panel 66%);
+  pointer-events: auto;
+}
+
+.mega-menu__inner {
+  max-width: 1280px;
+  min-height: 390px;
+}
+
+/* ---- Columns: 27% / 46% / 27% from tablet up, stacked on phones ---------- */
+.mega-menu__col {
+  width: 100%;
+  background-color: #fff;
+
+  @media (min-width: 768px) {
+    width: 27%;
+
+    &--middle {
+      width: 46%;
+    }
+  }
+
+  &--start,
+  &--middle {
+    padding-block: 50px;
+  }
+
+  &--end {
+    background-color: $panel;
+  }
+}
+
+.mega-menu__company {
+  padding: 0 0 0 9em;
+
+  .mega-menu__list {
+    width: 50%;
+    padding-block: 50px;
+  }
+}
+
+.mega-menu__aside {
+  padding-left: 25%;
+}
+
+.mega-menu__col--end > .mega-menu__aside:first-child {
+  padding-top: 50px;
+}
+
+/* ---- Type ---------------------------------------------------------------- */
+.mega-menu__headline {
+  font-family: var(--rc-font-heading);
+  font-size: 30px;
+  line-height: 1.2;
+  color: $heading;
+
+  @media (max-width: 1024px) {
+    font-size: 24px;
+    line-height: 1.1;
+  }
+
+  @media (max-width: 767px) {
+    font-size: 20px;
+  }
+}
+
+.mega-menu__heading {
+  margin: 0 0 15px;
+  font-family: var(--rc-font-heading);
+  font-size: 20px;
+  line-height: 26px;
+  color: $heading;
+
+  &--cards {
+    margin-bottom: 20px;
+  }
+}
+
+.mega-menu__label {
+  margin: 0 0 15px;
+  font-family: var(--rc-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  color: $heading;
+}
+
+.mega-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mega-menu__link {
+  padding-block: 8px;
+  font-family: var(--rc-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  color: $ink;
+  transition: color 0.4s;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+/* ---- Company: platform partners ----------------------------------------- */
+.mega-menu__partners {
+  margin-bottom: 50px;
+
+  li + li {
+    margin-top: 6px;
+  }
+
+  li:not(:last-child) {
+    padding-bottom: 6px;
+  }
+
+  img {
+    margin-right: 6.25px;
+  }
+
+  span {
+    padding-left: 5px;
+    font-family: var(--rc-font-body);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    color: $ink;
+  }
+}
+
+/* ---- Solutions: business-challenge cards --------------------------------- */
+.mega-menu__card {
+  width: 200px;
+  margin: 0 15px 15px 0;
+  padding: 20px;
+  border: 1px solid $divider;
+  border-radius: 6px;
+  color: $ink;
+  transition: border-color 0.3s;
+
+  i {
+    display: block;
+    height: 35px;
+    margin-bottom: 15px;
+    font-size: 35px;
+    line-height: 35px;
+    color: $accent;
+  }
+
+  h3 {
+    font-family: var(--rc-font-body);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    color: $ink;
+    transition: color 0.5s;
+  }
+
+  &:hover {
+    border-color: $accent;
+
+    h3 {
+      color: $accent;
+    }
+  }
+}
+
+/* ---- Solutions: target badge overlapping the grey column ----------------- */
+.mega-menu__target {
+  width: max-content;
+  margin: 0 0 -70px -59px;
+  padding: 25px 24px 25px 26px;
+  border-radius: 100px;
+
+  img {
+    display: block;
+    margin-bottom: 7px;
+  }
+}
+
+.mega-menu__view-all {
+  margin-top: 15px;
+  border-bottom: 3px solid $accent-soft;
+  font-family: var(--rc-font-heading);
+  font-size: 12px;
+  line-height: 1.3;
+  color: $accent;
+  transition: color 0.3s;
+
+  &:hover {
+    color: $ink;
+  }
+}

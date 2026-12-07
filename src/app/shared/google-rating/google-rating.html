@@ -1,0 +1,11 @@
+<a class="logo" [href]="reviews" target="_blank" rel="noopener">
+    <img src="/wp-content/uploads/2023/03/Google_22G22_Logo.svg" width="42" height="42" alt="Google" loading="lazy">
+</a>
+<a class="score" [href]="reviews" target="_blank" rel="noopener">4.9</a>
+<div class="stars" role="img" aria-label="Rated 4.5 out of 5">
+    @for (fill of stars; track $index) {
+        <i [style.--fill.%]="fill"></i>
+    }
+</div>
+<div class="break"></div>
+<a class="label" [href]="reviews" target="_blank" rel="noopener">Customer Reviews</a>

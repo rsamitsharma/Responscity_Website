@@ -1,0 +1,294 @@
+/* Contact page (route /contact/).
+   Layout comes from Bootstrap classes in the template; this file holds only the
+   values Bootstrap has no utility for. The badge and heading are the shared
+   page title (shared/_page-title.scss).
+   Everything is nested under `.ct-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h3 / h4 / a` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/page-title' as *;
+
+.ct-page {
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  @include page-title;
+
+  // Standard block: content up to $width wide, 30px gutters (20px on phones).
+  @mixin block($width) {
+    display: flow-root;
+    max-width: calc(#{$width} + 60px);
+    margin-inline: auto;
+    padding-inline: 30px;
+
+    @include mobile {
+      max-width: none;
+      padding-inline: 20px;
+    }
+  }
+
+  .ct-heading {
+    @include block(800px);
+
+    margin-bottom: 10px;
+    padding-block: 10px;
+
+    @include mobile {
+      padding-block: 0;
+    }
+
+    h1 {
+      padding-inline: 10px;
+
+      @include mobile {
+        padding-inline: 0;
+      }
+    }
+  }
+
+  /* ---- Phone and email ------------------------------------------------------------- */
+  // A 380px row; includes the 1vh spacer row under it.
+  .ct-reach {
+    @include block(380px);
+
+    margin-bottom: calc(15px + 1vh);
+  }
+
+  .ct-reach__item {
+    width: 40%;
+
+    @include mobile {
+      width: 100%;
+      text-align: center;
+    }
+  }
+
+  .ct-reach__label {
+    margin: 0 0 1px;
+    padding-right: 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: $ink;
+
+    @include tablet {
+      padding-right: 0;
+    }
+  }
+
+  .ct-reach__link {
+    display: inline-block;
+    font-family: var(--rc-font-heading);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: $ink;
+    transition: color 0.3s;
+
+    &:hover {
+      color: $accent;
+    }
+  }
+
+  .ct-reach__divider {
+    width: 19.332%;
+
+    @include mobile {
+      width: 100%;
+    }
+  }
+
+  // Sits on a text line (hence the extra height below it), nudged 10px left;
+  // turned to point down once the row stacks on phones.
+  .ct-reach__chevron {
+    display: inline-block;
+    width: 60px;
+    height: 60px;
+    margin-left: -10px;
+    fill: $border;
+
+    @include tablet {
+      width: 40px;
+      height: 40px;
+    }
+
+    @include mobile {
+      margin-left: 0;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+
+      @include mobile {
+        transform: rotate(90deg);
+      }
+    }
+  }
+
+  // Full bleed below desktop.
+  .ct-photo {
+    max-width: 1280px;
+    height: calc(36vh + 20px);
+    margin-inline: auto;
+    border-radius: 4px;
+    background: url('/images/contact/front-desk.webp') top center / cover no-repeat;
+
+    @include tablet {
+      border-radius: 0;
+    }
+
+    @include mobile {
+      height: calc(25vh + 20px);
+    }
+  }
+
+  /* ---- Locations -------------------------------------------------------------------- */
+  .ct-intro {
+    @include block(1280px);
+
+    margin-block: 35px 10px;
+
+    @include tablet {
+      margin-block: 0;
+    }
+
+    @include mobile {
+      margin-bottom: 30px;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: $muted;
+    }
+  }
+
+  .ct-intro__copy {
+    padding-block: 85px 70px;
+
+    @include tablet {
+      width: 60%;
+      padding: 70px 15px 55px 0;
+    }
+
+    @include mobile {
+      width: 100%;
+      padding: 40px 0 0;
+    }
+  }
+
+  .ct-intro__title {
+    @include section-heading;
+
+    margin-bottom: 20px;
+  }
+
+  .ct-office {
+    @include block(1280px);
+
+    @include tablet {
+      margin-bottom: 70px;
+    }
+
+    @include mobile {
+      margin-bottom: 40px;
+    }
+  }
+
+  .ct-office__copy {
+    margin: 0;
+    padding-right: 24%;
+    font-style: normal;
+
+    @include tablet {
+      width: 32%;
+      padding-right: 20px;
+    }
+
+    @include mobile {
+      width: 100%;
+      margin-bottom: 30px;
+      padding-right: 0;
+    }
+  }
+
+  .ct-office__country {
+    margin: 0 0 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $heading;
+
+    @include tablet {
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    @include mobile {
+      font-size: 20px;
+    }
+  }
+
+  .ct-office__name {
+    margin: 0 0 5px;
+    font-family: var(--rc-font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $heading;
+
+    @include tablet {
+      font-size: 18px;
+    }
+
+    @include mobile {
+      font-size: 16px;
+    }
+  }
+
+  .ct-office__address {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.5;
+    color: $muted;
+  }
+
+  .ct-office__phone {
+    margin-bottom: 20px;
+    font-family: var(--rc-font-heading);
+    font-size: 20px;
+    line-height: 1.5;
+
+    a {
+      display: inline-block;
+      color: $muted;
+      transition: color 0.3s;
+
+      &:hover {
+        color: $accent;
+      }
+    }
+  }
+
+  .ct-office__directions {
+    @include text-link;
+  }
+
+  .ct-end {
+    height: 1px;
+    margin-block: 100px;
+
+    @include tablet {
+      margin-block: 0;
+    }
+  }
+}

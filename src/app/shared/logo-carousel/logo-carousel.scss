@@ -1,0 +1,36 @@
+// Slides are the strip's width divided by --per-view, with --gap added on top
+// (the track overflows rather than the gap eating into the slides).
+:host {
+  --per-view: 5;
+  --gap: 100px;
+  --slide: calc(100cqw / var(--per-view));
+
+  display: block;
+  container-type: inline-size;
+}
+
+.viewport {
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  transform: translate3d(calc(var(--index) * -1 * (var(--slide) + var(--gap))), 0, 0);
+
+  &--animating {
+    transition: transform var(--speed) ease;
+  }
+}
+
+.slide {
+  flex: 0 0 var(--slide);
+  box-sizing: border-box;
+  margin: 0 var(--gap) 0 0;
+  text-align: center;
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}

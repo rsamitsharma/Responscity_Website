@@ -4,20 +4,15 @@ import { initThemeShim } from './theme-shim';
 /**
  * Base for pages that render the site's own Elementor markup verbatim.
  *
- * Two things every such page needs:
- *  - the WordPress `<body>` class list for that page, because the theme
- *    stylesheet keys off `page-id-*`, `elementor-page-*`, `elementor-kit-5`
- *    and the `vamtam-*` layout flags;
- *  - the behaviour shim, which stands in for the Elementor JS bundle.
+ * Every such page needs its own theme stylesheet enabled, and the behaviour
+ * shim, which stands in for the Elementor JS bundle. The theme's `<body>`
+ * classes are the same on every page, so they live in index.html.
  *
- * Body classes are applied in the constructor so they land before first paint;
- * the shim runs once the markup is in the DOM.
+ * The stylesheet is switched in the constructor so it lands before first
+ * paint; the shim runs once the markup is in the DOM.
  */
 @Directive()
 export abstract class ElementorPage implements AfterViewInit, OnDestroy {
-  /** The exact `<body class="…">` value the live page serves. */
-  protected abstract readonly bodyClasses: string;
-
   /** Matches `data-page-theme` on this page's stylesheet link in index.html. */
   protected abstract readonly themeId: string;
 
@@ -26,8 +21,11 @@ export abstract class ElementorPage implements AfterViewInit, OnDestroy {
   private destroyed = false;
 
   constructor() {
-    // Deferred to a microtask: both fields are subclass properties, so they are
-    // not assigned until after this base constructor returns.
+    this.host.nativeElement.style.opacity = '0';
+    this.host.nativeElement.style.transition = 'opacity 0.3s ease-in-out';
+    
+    // Deferred to a microtask: `themeId` is a subclass property, so it is not
+    // assigned until after this base constructor returns.
     queueMicrotask(() => this.applyPageChrome());
   }
 
@@ -35,7 +33,10 @@ export abstract class ElementorPage implements AfterViewInit, OnDestroy {
     this.applyPageChrome();
     // The shim measures the page, so it must not run before the page is styled.
     void this.themeApplied().then(() => {
-      if (!this.destroyed) this.teardown = initThemeShim(this.host.nativeElement);
+      if (!this.destroyed) {
+        this.host.nativeElement.style.opacity = '1';
+        this.teardown = initThemeShim(this.host.nativeElement);
+      }
     });
   }
 
@@ -44,7 +45,6 @@ export abstract class ElementorPage implements AfterViewInit, OnDestroy {
    * so exactly one may be enabled at a time.
    */
   private applyPageChrome(): void {
-    document.body.className = this.bodyClasses;
     document
       .querySelectorAll<HTMLLinkElement>('link[data-page-theme]')
       .forEach((link) => {

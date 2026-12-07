@@ -1,0 +1,43 @@
+/* Disaster Management System case study (route /disaster_management/).
+   The header and "See More" row come from the shared case-study layout, and the
+   body from the shared case-study body (shared/_case-study-body.scss); this file
+   adds the tighter results list and its summary paragraph.
+   Everything is nested under `.dmp-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h4 / a` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/case-study-body' as *;
+
+.dmp-page {
+  @include case-study-body;
+
+  // Results sit 8px apart here (7.5px on phones, as elsewhere).
+  .cs-results__list li {
+    padding-bottom: 8px;
+
+    & + li {
+      margin-top: 8px;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    @include mobile {
+      padding-bottom: 7.5px;
+
+      & + li {
+        margin-top: 7.5px;
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+      }
+    }
+  }
+
+  // The summary has no check-mark slot: its text starts at the column edge.
+  .dmp-summary .cs-results__text {
+    padding-left: 0;
+  }
+}

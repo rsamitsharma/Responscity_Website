@@ -1,0 +1,5 @@
+@use '../../shared/post-body' as *;
+
+.fmp-page {
+  @include post-body;
+}
