@@ -1,0 +1,139 @@
+{{!--
+  Sent to Responscity when someone submits the "Got a project — Let's talk"
+  form on the website.
+
+  Written for email clients, not browsers: tables for layout, inline styles
+  only, no external CSS or webfonts. The 600px width is fixed because Outlook
+  ignores max-width on block elements.
+--}}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{subject}}</title>
+  </head>
+  <body
+    style="margin:0; padding:0; background:#f4f5f7; font-family:Arial, Helvetica, sans-serif; color:#242627;"
+  >
+    <!-- Preview text: what the inbox shows next to the subject line. -->
+    <div style="display:none; max-height:0; overflow:hidden; opacity:0;">
+      {{name}} is asking about {{project}}.
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f7;">
+      <tr>
+        <td align="center" style="padding:32px 16px;">
+          <table
+            role="presentation"
+            width="600"
+            cellpadding="0"
+            cellspacing="0"
+            style="width:600px; max-width:100%; background:#ffffff; border-radius:8px; overflow:hidden;"
+          >
+            <tr>
+              <td style="background:#010ed0; padding:24px 32px;">
+                <span style="color:#ffffff; font-size:20px; font-weight:bold; letter-spacing:0.2px;">
+                  Responscity
+                </span>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:32px;">
+                <h1 style="margin:0 0 8px; font-size:22px; line-height:1.3; color:#242627;">
+                  New project enquiry
+                </h1>
+                <p style="margin:0 0 24px; font-size:15px; line-height:1.6; color:#5c6066;">
+                  Submitted through the “Got a project — Let’s talk” form.
+                </p>
+
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:13px; color:#8b9098; width:150px;">
+                      Name
+                    </td>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:15px; color:#242627;">
+                      {{name}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:13px; color:#8b9098;">
+                      Email
+                    </td>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:15px;">
+                      <a href="mailto:{{email}}" style="color:#010ed0; text-decoration:none;">{{email}}</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:13px; color:#8b9098;">
+                      Contact no.
+                    </td>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:15px;">
+                      <a href="tel:{{phone}}" style="color:#010ed0; text-decoration:none;">{{phone}}</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:13px; color:#8b9098;">
+                      Project
+                    </td>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:15px; color:#242627;">
+                      {{project}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:13px; color:#8b9098;">
+                      NDA requested
+                    </td>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:15px; color:#242627;">
+                      {{#if nda}}
+                        <strong style="color:#b8860b;">Yes — send an NDA before discussing details</strong>
+                      {{else}}
+                        No
+                      {{/if}}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; border-bottom:1px solid #e6e8ec; font-size:13px; color:#8b9098;">
+                      Received
+                    </td>
+                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; border-bottom:1px solid #e6e8ec; font-size:15px; color:#242627;">
+                      {{receivedAt}}
+                    </td>
+                  </tr>
+                </table>
+
+                {{#if message}}
+                  <p style="margin:24px 0 8px; font-size:13px; color:#8b9098;">Message</p>
+                  <div
+                    style="padding:16px 20px; background:#f7f8fa; border-left:3px solid #010ed0; border-radius:0 4px 4px 0; font-size:15px; line-height:1.7; color:#242627; white-space:pre-wrap;"
+                  >{{message}}</div>
+                {{/if}}
+
+                <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:28px;">
+                  <tr>
+                    <td style="background:#010ed0; border-radius:4px;">
+                      <a
+                        href="mailto:{{email}}?subject=Re:%20your%20enquiry%20to%20Responscity"
+                        style="display:inline-block; padding:12px 24px; font-size:15px; color:#ffffff; text-decoration:none;"
+                      >
+                        Reply to {{name}}
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:20px 32px; background:#fafbfc; font-size:12px; line-height:1.6; color:#8b9098;">
+                Responscity Systems (P.) Ltd. · J 25, Gujarat Hira Bourse, Ichchhapore, Surat 394510<br />
+                Sent automatically by the website{{#if page}} from {{page}}{{/if}}.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
