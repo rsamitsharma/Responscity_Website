@@ -1,0 +1,7 @@
+/* The home page's palette. The neutral charcoal it introduced is now the whole site's
+   (shared/_page-theme.scss), so this passes the shared theme through unchanged; it stays
+   as the one place to give the home page colours of its own, with `with (…)`.
+   Every home section uses this instead of the shared theme directly:
+   `@use '../home-theme' as *;` */
+
+@forward '../../shared/page-theme';

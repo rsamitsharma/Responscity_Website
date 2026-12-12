@@ -7,113 +7,186 @@
             <div class="meta-header"></div>
         </div>
         <div id="main" role="main" class="vamtam-main layout-full">
-            <article class="sol-page">
-                <!-- Page title -->
-                <div class="page-title">
-                    <div class="page-title__badge"><span>Solutions</span></div>
-                </div>
-                <header class="sol-intro text-center">
-                    <h1 class="page-title__heading sol-intro__title" appReveal="fadeIn" revealSlow>Services &amp; Solutions</h1>
-                    <p class="sol-intro__lead" appReveal="fadeIn" revealSlow [revealDelay]="300">
-                        Empowering urban governance through cutting-edge technology, integrated systems, and real-time
-                        intelligence.
-                    </p>
-                </header>
-                <div class="sol-image" role="img" aria-label="A city skyline at dusk dotted with service markers"></div>
-
-                <!-- Introduction -->
-                <section class="sol-heading">
-                    <h2 class="sol-heading__title">Transforming Cities with Smart, Scalable, &amp; Citizen-First Solutions.</h2>
-                </section>
-                <section class="sol-lead d-none d-md-block">
-                    <p>Our services are designed to make cities safer, smarter, and more sustainable.</p>
-                    <p class="sol-lead__second">
-                        We combine advanced technology with deep domain expertise to empower governments and communities
-                        alike.
-                    </p>
-                </section>
-
-                <!-- Service cards -->
-                <section class="sol-services">
-                    @for (row of services; track $index) {
-                        <div class="sol-services__row d-flex">
-                            @for (card of row; track card.url) {
-                                <div class="sol-card d-flex flex-column justify-content-between">
-                                    <a class="sol-card__body d-block" [href]="card.url">
-                                        <div class="sol-card__icon">
-                                            @if (card.icon) {
-                                                <img [src]="card.icon" width="65" height="65" alt="">
-                                            } @else {
-                                                <i [class]="card.iconClass" aria-hidden="true"></i>
-                                            }
-                                        </div>
-                                        <h3 class="sol-card__title">{{ card.title }}</h3>
-                                        <div class="sol-card__text">{{ card.text }}</div>
-                                    </a>
-                                    <div class="sol-card__footer">
-                                        <a class="sol-card__more" [href]="card.url"
-                                            [attr.aria-label]="'Learn more about ' + card.title">Learn more</a>
-                                    </div>
-                                </div>
-                            }
-                        </div>
-                    }
-                </section>
-
-                <!-- Modules -->
-                <section class="sol-heading sol-heading--modules d-flex">
-                    <h2 class="sol-heading__title">Included Modules in Our Services</h2>
-                    <p class="sol-heading__text">
-                        Explore the powerful tools built into every Responscity solution—each module designed to solve
-                        real governance challenges with clarity and precision.
-                    </p>
-                </section>
-
-                @for (group of moduleGroups; track group.title) {
-                    <section class="sol-group">
-                        <h3 class="sol-group__title">{{ group.title }}</h3>
-                        <div class="sol-group__grid d-flex flex-wrap">
-                            @for (module of group.modules; track module.title) {
-                                <div class="sol-module text-center">
-                                    <div class="sol-module__body d-flex flex-column" [style.margin-top.px]="module.offset"
-                                        [style.gap.px]="module.gap">
-                                        <img class="sol-module__icon" [src]="module.icon" [width]="module.size"
-                                            [height]="module.size" alt="">
-                                        <div>
-                                            <h4 class="sol-module__title" [class.sol-module__title--flush]="module.flush">
-                                                {{ module.title }}
-                                            </h4>
-                                            <p class="sol-module__text">{{ module.text }}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            }
-                        </div>
-                    </section>
-                }
-
-                <!-- Why choose us -->
-                <section class="svc-split svc-split--photo-last sol-why d-flex flex-wrap">
-                    <div class="svc-split__copy d-flex flex-column align-items-start">
-                        <h2 class="svc-split__title">Why choose services from Responscity?</h2>
-                        <p>
-                            At Responscity, we don’t just offer technology—we deliver transformation. We build smart
-                            cities that think ahead, respond faster, and serve better. Here’s why municipalities, urban
-                            planners, and government agencies across India trust Responscity
+            <article class="sols-page">
+                <div class="sol-inner">
+                    <!-- Intro, the city picture, and the figures on a card over its lower edge -->
+                    <header class="sol-intro" appReveal="fadeInUp">
+                        <p class="sol-eyebrow">Services &amp; solutions</p>
+                        <h1 class="sol-title">Technology for cities, emergencies, industry and sport</h1>
+                        <p class="sol-lead">
+                            Responscity designs, builds and runs the platforms behind smart cities, e-governance and
+                            disaster response, and the same engineering now runs waste-to-energy plants, sports
+                            federations and clubs.
                         </p>
-                        <div><a class="btn btn-primary" href="/contact/">Get in touch</a></div>
-                    </div>
-                    <div class="svc-split__photo" role="presentation"></div>
-                </section>
+                        <div class="sol-actions">
+                            <button class="sol-button" type="button" (click)="scrollTo(services)">Browse services</button>
+                            <a class="sol-button sol-button--outline" href="/#contact">Get a free consultation</a>
+                        </div>
+                    </header>
 
-                <div class="sol-end" role="presentation"></div>
+                    <figure class="sols-banner" appReveal="fadeInUp" [revealDelay]="100">
+                        <img src="/images/solutions/city-services.jpg" width="1920" height="1080" fetchpriority="high"
+                            decoding="async" alt="A city skyline at dusk, dotted with markers for its public services">
+                    </figure>
+
+                    <section class="sol-figures sols-figures" appReveal="fadeInUp" [revealDelay]="200"
+                        aria-label="Key figures">
+                        <app-clutch-rating />
+                        <dl class="sol-stats">
+                            @for (stat of stats; track stat.label) {
+                                <div class="sol-stat">
+                                    <dt>{{ stat.label }}</dt>
+                                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                                </div>
+                            }
+                        </dl>
+                    </section>
+
+                    <!-- Every service, by the kind of work it does -->
+                    <section #services id="services" class="sol-section sols-services" aria-labelledby="sols-services-title">
+                        <div class="sol-pair sols-services__head">
+                            <div appReveal="fadeInUp">
+                                <p class="sol-eyebrow">What we build</p>
+                                <h2 id="sols-services-title" class="sol-heading">
+                                    Smart, scalable and citizen-first solutions
+                                </h2>
+                            </div>
+                            <div appReveal="fadeInUp" [revealDelay]="150">
+                                <p class="sol-text">
+                                    Our services are designed to make cities safer, smarter and more sustainable. We
+                                    combine advanced technology with deep domain expertise to empower governments,
+                                    businesses and the communities they serve.
+                                </p>
+                            </div>
+                        </div>
+
+                        @for (sector of sectors; track sector.title; let s = $index) {
+                            <div class="sols-sector">
+                                <header class="sols-sector__head" appReveal="fadeInUp">
+                                    <div class="sols-sector__name">
+                                        <span class="sols-sector__index" aria-hidden="true">0{{ s + 1 }}</span>
+                                        <h3 class="sols-sector__title">{{ sector.title }}</h3>
+                                    </div>
+                                    <p class="sols-sector__text">{{ sector.text }}</p>
+                                </header>
+
+                                <ul class="sols-cards" [class.sols-cards--4]="sector.services.length === 4">
+                                    @for (service of sector.services; track service.url; let i = $index) {
+                                        <li class="sols-card" appReveal="fadeInUp" [revealDelay]="i * 100">
+                                            <span class="sols-card__icon" aria-hidden="true">
+                                                <span [style.--icon]="'url(/images/home/' + service.icon + '.svg)'"></span>
+                                            </span>
+                                            <h4 class="sols-card__title">
+                                                <a class="sols-card__link" [href]="service.url">{{ service.title }}</a>
+                                            </h4>
+                                            <p class="sols-card__text">{{ service.text }}</p>
+                                            <div class="sols-card__foot">
+                                                <span class="sols-card__more" aria-hidden="true">Learn more</span>
+                                                @if (service.caseStudy) {
+                                                    <a class="sols-card__case" [href]="service.caseStudy"
+                                                        [attr.aria-label]="'Case study: ' + service.title">Case study</a>
+                                                }
+                                            </div>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </section>
+
+                    <!-- The modules inside the three suites, one suite at a time -->
+                    <section class="sol-section sols-suites" aria-labelledby="sols-suites-title">
+                        <div class="sol-section__head sols-suites__head" appReveal="fadeInUp">
+                            <div>
+                                <p class="sol-eyebrow">Included modules</p>
+                                <h2 id="sols-suites-title" class="sol-heading">The modules inside our suites</h2>
+                                <p class="sol-text">
+                                    Explore the tools built into our solutions, each designed to solve a real
+                                    governance problem with clarity and precision.
+                                </p>
+                            </div>
+
+                            <div class="sols-tabs" role="tablist" aria-label="Suites">
+                                @for (suite of suites; track suite.id; let i = $index) {
+                                    <button class="sols-tab" type="button" role="tab" [id]="'sols-tab-' + suite.id"
+                                        [attr.aria-controls]="'sols-panel-' + suite.id"
+                                        [attr.aria-selected]="activeSuite() === i"
+                                        [attr.tabindex]="activeSuite() === i ? 0 : -1" (click)="activeSuite.set(i)"
+                                        (keydown)="onTabKey($event)">
+                                        {{ suite.title }}
+                                        <span class="sols-tab__count">{{ suite.modules.length }}</span>
+                                    </button>
+                                }
+                            </div>
+                        </div>
+
+                        @for (suite of suites; track suite.id; let i = $index) {
+                            <div class="sols-panel" role="tabpanel" [id]="'sols-panel-' + suite.id"
+                                [attr.aria-labelledby]="'sols-tab-' + suite.id" [hidden]="activeSuite() !== i"
+                                tabindex="0">
+                                <ul class="sol-modules sols-modules">
+                                    @for (module of suite.modules; track module.title) {
+                                        <li class="sol-module">
+                                            <span class="sol-module__icon">
+                                                <img [src]="module.icon" width="64" height="64" loading="lazy" alt="">
+                                            </span>
+                                            <div>
+                                                <h3 class="sol-module__title">{{ module.title }}</h3>
+                                                <p class="sol-module__text">{{ module.text }}</p>
+                                            </div>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </section>
+
+                    <!-- Why Responscity -->
+                    <section class="sol-section sol-split sols-why" aria-labelledby="sols-why-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Why Responscity</p>
+                            <h2 id="sols-why-title" class="sol-heading">Why choose services from Responscity?</h2>
+                            <p class="sol-text">
+                                We don’t just offer technology, we deliver transformation: systems that think ahead,
+                                respond faster and serve better. Here’s why municipalities, urban planners, government
+                                agencies and businesses across India trust Responscity.
+                            </p>
+                            <ul class="sol-checklist sols-reasons">
+                                @for (reason of reasons; track reason.title) {
+                                    <li class="sol-checklist__item">
+                                        <span class="sol-checklist__check" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                                stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path d="M5 12.5l4.5 4.5L19 7.5" />
+                                            </svg>
+                                        </span>
+                                        <span><strong>{{ reason.title }}.</strong> {{ reason.text }}</span>
+                                    </li>
+                                }
+                            </ul>
+                            <div class="sol-actions">
+                                <a class="sol-button" href="/#contact">Get in touch</a>
+                                <a class="sol-button sol-button--outline" href="/why-us/">More about us</a>
+                            </div>
+                        </div>
+                        <figure class="sol-split__photo" appReveal="fadeInUp" [revealDelay]="150">
+                            <img src="/images/solutions/office.jpg" width="1400" height="775" loading="lazy"
+                                decoding="async" alt="People at work in a bright, modern office">
+                        </figure>
+                    </section>
+
+                    <app-cta-band class="sol-cta" appReveal="fadeInUp" heading="Not sure which service fits?"
+                        text="Tell us what you need to run and we’ll point you to the right platform, or build one around it." />
+                </div>
             </article>
         </div>
     </div>
     <div class="footer-wrapper">
         <footer id="main-footer" class="main-footer">
             <div data-elementor-type="footer" data-elementor-id="1273"
-                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library"></div>
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
         </footer>
     </div>
 </div>

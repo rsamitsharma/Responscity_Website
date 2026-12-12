@@ -1,0 +1,221 @@
+// iWaste service page (route /solutions/iwaste/), built from the shared solution-page blocks
+// (shared/_solution-page.scss). Nested under `.iw-page` so it outranks the theme's global
+// `.elementor-kit-5` heading rules.
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
+
+.iw-page {
+  @include solution-page;
+
+  // A raw screenshot, not a device mock-up: framed so its edges read on the soft panel.
+  .iw-showcase img {
+    max-width: 920px;
+    border: 1px solid $line;
+    border-radius: 12px;
+
+    @include mobile {
+      border-radius: 8px;
+    }
+  }
+
+  /* ---- How it works: six phases, three to a row --------------------------------------- */
+  // Clears the fixed header when "See how it works" scrolls here.
+  .iw-journey {
+    scroll-margin-top: 120px;
+  }
+
+  .iw-journey__head {
+    .sol-heading {
+      margin-bottom: 16px;
+    }
+
+    .sol-text {
+      max-width: 720px;
+    }
+  }
+
+  .iw-phases {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+
+  .iw-phase {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 28px;
+    border: 1px solid $line;
+    border-radius: $radius;
+    background-color: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s $ease;
+
+    &:hover {
+      border-color: transparent;
+      box-shadow: $shadow-hover;
+      transform: translateY(-4px);
+    }
+
+    @include mobile {
+      padding: 22px 20px;
+    }
+  }
+
+  .iw-phase__index {
+    margin-bottom: 18px;
+    font-family: var(--rc-font-heading);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: $accent-light;
+
+    @include mobile {
+      margin-bottom: 14px;
+      font-size: 32px;
+    }
+  }
+
+  .iw-phase__title {
+    margin: 0 0 8px;
+    font-family: var(--rc-font-heading);
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+    color: $navy;
+
+    @include mobile {
+      font-size: 19px;
+    }
+  }
+
+  .iw-phase__text {
+    margin: 0;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: $copy;
+  }
+
+  // The records the phase creates, pinned to the bottom so the cards in a row line up.
+  .iw-phase__steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: auto 0 0;
+    padding: 20px 0 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+      padding: 5px 11px;
+      border: 1px solid $line;
+      border-radius: 999px;
+      background-color: $surface;
+      font-family: var(--rc-font-heading);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: $navy;
+    }
+  }
+
+  /* ---- The plant gate: four records, joined by a line --------------------------------- */
+  .iw-gate__steps {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .iw-gate__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+    padding: 18px 22px;
+    border: 1px solid $line;
+    border-radius: $radius;
+    background-color: #fff;
+    box-shadow: $shadow;
+
+    // The line down to the next record, from under this code to the top of the next one.
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 22px + 28px - 1px;
+      width: 2px;
+      height: 14px;
+      background-color: $accent-light;
+    }
+
+    @include mobile {
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px;
+
+      &:not(:last-child)::after {
+        left: 16px + 24px - 1px;
+      }
+    }
+  }
+
+  .iw-gate__code {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border-radius: 12px;
+    background-color: $navy;
+    font-family: var(--rc-font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: #fff;
+
+    @include mobile {
+      height: 40px;
+      font-size: 13px;
+    }
+  }
+
+  .iw-gate__title {
+    margin: 0 0 4px;
+    font-family: var(--rc-font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+    color: $navy;
+
+    @include mobile {
+      font-size: 17px;
+    }
+  }
+
+  .iw-gate__text {
+    margin: 0;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    color: $copy;
+  }
+}

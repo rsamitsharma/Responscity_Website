@@ -8,125 +8,155 @@
         </div>
         <div id="main" role="main" class="vamtam-main layout-full">
             <article class="about-page">
-                <!-- Page intro -->
-                <header class="about-intro text-center">
-                    <div class="about-intro__badge d-table mx-auto rounded">
-                        <span class="text-uppercase fw-semibold">About</span>
-                    </div>
-                    <h1 class="about-intro__title fw-semibold" appReveal="fadeIn" revealSlow>
-                        We believe technology should empower cities—not complicate them.
-                    </h1>
-                </header>
+                <div class="about-inner">
+                    <!-- Page intro, the office photo and the key figures on top of its lower edge -->
+                    <header class="about-intro" appReveal="fadeInUp">
+                        <p class="about-eyebrow">About</p>
+                        <h1 class="about-title">We believe technology should empower cities—not complicate them.</h1>
+                        <p class="about-lead">
+                            Since 2016 we have worked side by side with municipalities and district authorities,
+                            building the platforms that keep their services running and their citizens safe.
+                        </p>
+                    </header>
 
-                <!-- Timeline: a marker pins to the line while the milestones scroll past -->
-                <section class="about-block about-timeline">
-                    <div class="timeline">
-                        <div class="timeline__marker" appReveal="zoomIn" [revealDelay]="200" revealOnTablet
-                            [appScrollMotion]="0" [motionScale]="8" [motionScaleRange]="[15, 50]" motionOnTablet>
-                            <div class="timeline__marker-dot"><i class="fas fa-dot-circle" aria-hidden="true"></i></div>
-                        </div>
+                    <figure class="about-hero" appReveal="fadeInUp" [revealDelay]="100">
+                        <img class="about-hero__photo"
+                            src="/wp-content/uploads/2025/07/71994a_f1d418e7301746b6900425f4ba66e526mv2.png" width="1663"
+                            height="920" fetchpriority="high" decoding="async" alt="">
+                    </figure>
 
-                        @for (item of milestones; track item.year; let first = $first) {
-                            <div class="milestone d-flex flex-wrap">
-                                @if (item.imageFirst) {
-                                    <ng-container *ngTemplateOutlet="picture; context: { $implicit: item }" />
-                                    <ng-container
-                                        *ngTemplateOutlet="story; context: { $implicit: item, dot: true, topDot: first }" />
-                                } @else {
-                                    <ng-container *ngTemplateOutlet="story; context: { $implicit: item, dot: false }" />
-                                    <ng-container *ngTemplateOutlet="picture; context: { $implicit: item, dot: true }" />
-                                }
+                    <dl class="about-stats" appReveal="fadeInUp" [revealDelay]="200">
+                        @for (stat of stats; track stat.label) {
+                            <div class="about-stat">
+                                <dt>{{ stat.label }}</dt>
+                                <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
                             </div>
                         }
-                    </div>
+                    </dl>
 
-                    <ng-template #picture let-item let-dot="dot">
-                        <div class="milestone__col d-flex align-items-center">
-                            @if (dot) {
-                                <i class="milestone__dot far fa-dot-circle" aria-hidden="true"></i>
-                            }
-                            <img class="milestone__image w-100" [class.milestone__image--stretch]="item.stretch"
-                                [src]="item.image.src" [width]="item.image.width" [height]="item.image.height" alt=""
-                                [attr.loading]="item.year >= '2019' ? 'lazy' : null">
+                    <!-- Why us: a short statement beside the full story -->
+                    <section class="about-section about-why" aria-labelledby="about-why-title">
+                        <div appReveal="fadeInUp">
+                            <p class="about-eyebrow">Why us</p>
+                            <h2 id="about-why-title" class="about-heading">
+                                We build real partnerships with the people behind the problems.
+                            </h2>
                         </div>
-                    </ng-template>
+                        <div class="about-why__copy" appReveal="fadeInUp" [revealDelay]="150">
+                            <p>
+                                We understand that managing a city or municipality isn’t easy. It’s complex,
+                                unpredictable, and often overwhelming. That’s exactly why we’re here. At Responscity, we
+                                don’t just build smart tools—we build real partnerships with the people behind the
+                                problems.
+                            </p>
+                            <p>
+                                When you work with us, you’re not just getting software; you’re gaining a team that knows
+                                the pressures of public service and shares your mission to serve better. We bring clarity
+                                to confusion, structure to chaos, and technology that actually makes sense for the people
+                                who use it. Simply put, we help cities function smarter—so you can focus on what matters
+                                most: your citizens.
+                            </p>
+                        </div>
+                    </section>
 
-                    <ng-template #story let-item let-dot="dot" let-topDot="topDot">
-                        <div class="milestone__col d-flex align-items-center">
-                            @if (dot) {
-                                <i class="milestone__dot far fa-dot-circle" [class.milestone__dot--top]="topDot"
-                                    aria-hidden="true"></i>
+                    <!-- Timeline: heading sticks on the left while the milestones scroll past -->
+                    <section class="about-section about-journey" aria-labelledby="about-journey-title">
+                        <header class="about-journey__head" appReveal="fadeInUp">
+                            <p class="about-eyebrow">Our journey</p>
+                            <h2 id="about-journey-title" class="about-heading">Milestones since 2016</h2>
+                            <p class="about-journey__text">
+                                From a single municipal partnership to a full suite of governance and disaster
+                                management platforms.
+                            </p>
+                        </header>
+
+                        <ol class="timeline">
+                            @for (item of milestones; track item.year; let i = $index) {
+                                <li class="milestone" appReveal="fadeInUp">
+                                    <span class="milestone__dot" aria-hidden="true"></span>
+                                    <article class="milestone__card">
+                                        <div class="milestone__body">
+                                            <p class="milestone__year">{{ item.year }}</p>
+                                            <h3 class="milestone__title">{{ item.title }}</h3>
+                                            <p class="milestone__text">{{ item.text }}</p>
+                                        </div>
+                                        <div class="milestone__media">
+                                            <img [src]="item.image.src" [width]="item.image.width"
+                                                [height]="item.image.height" [attr.loading]="i > 0 ? 'lazy' : null"
+                                                decoding="async" alt="">
+                                        </div>
+                                    </article>
+                                </li>
                             }
-                            <div class="w-100">
-                                <p class="milestone__year" [class.fw-bold]="item.bold">{{ item.year }}</p>
-                                <h4 class="milestone__title">{{ item.title }}</h4>
-                                <p class="milestone__text">{{ item.text }}</p>
+                        </ol>
+                    </section>
+
+                    <!-- Core values on a navy panel -->
+                    <section class="about-section about-values" aria-labelledby="about-values-title">
+                        <header class="about-values__head" appReveal="fadeInUp">
+                            <p class="about-eyebrow about-eyebrow--light">Our core values</p>
+                            <h2 id="about-values-title" class="about-heading about-heading--light">
+                                Innovating Governance, Empowering Communities.
+                            </h2>
+                        </header>
+
+                        <ul class="about-values__list">
+                            @for (value of values; track value.title; let i = $index) {
+                                <li class="about-value" appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <span class="about-value__top">
+                                        <span class="about-value__icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+                                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                @for (d of value.icon; track $index) {
+                                                    <path [attr.d]="d" />
+                                                }
+                                            </svg>
+                                        </span>
+                                        <span class="about-value__number" aria-hidden="true">0{{ i + 1 }}</span>
+                                    </span>
+                                    <h3 class="about-value__title">{{ value.title }}</h3>
+                                    <p class="about-value__text">{{ value.text }}</p>
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- The team and how we work together -->
+                    <section class="about-section about-people">
+                        <div class="about-team" appReveal="fadeInUp">
+                            <p class="about-eyebrow">Our team</p>
+                            <h2 class="about-card-title">A team built on experience</h2>
+                            <p class="about-card-text">
+                                We’re expanding across India, bringing together passionate minds who blend public
+                                service insight with technical excellence.
+                            </p>
+                            <p class="about-card-text">
+                                With a growing team of urban planners, developers, and civic-tech experts.
+                            </p>
+                            <a class="about-button" href="/team/">Meet the team</a>
+                        </div>
+
+                        <div class="about-together" appReveal="fadeInUp" [revealDelay]="150">
+                            <img class="about-together__photo"
+                                src="/wp-content/uploads/2023/03/campaign-creators-gMsnXqILjp4-unsplash.jpg"
+                                width="1524" height="1016" loading="lazy" decoding="async" alt="">
+                            <div class="about-together__body">
+                                <h2 class="about-card-title about-card-title--light">Better together</h2>
+                                <p class="about-card-text about-card-text--light">
+                                    We know that work is important, but so is play! We respect all of our
+                                    partnerships, and we make every effort to engage in fun ways that solve critical
+                                    problems and leave a smile on your face at the same time.
+                                </p>
+                                <p class="about-card-text about-card-text--light">
+                                    We love our job and love helping our clients. Life is just too short to not enjoy
+                                    every minute!
+                                </p>
+                                <a class="about-button about-button--light" href="/#contact">Get in touch</a>
                             </div>
                         </div>
-                    </ng-template>
-                </section>
-
-                <!-- Why us -->
-                <section class="about-block about-why">
-                    <div class="about-why__badge">Why US</div>
-                    <p>
-                        We understand that managing a city or municipality isn’t easy. It’s complex, unpredictable, and
-                        often overwhelming. That’s exactly why we’re here. At Responscity, we don’t just build smart
-                        tools—we build real partnerships with the people behind the problems.
-                    </p>
-                    <p>
-                        When you work with us, you’re not just getting software; you’re gaining a team that knows the
-                        pressures of public service and shares your mission to serve better. We bring clarity to
-                        confusion, structure to chaos, and technology that actually makes sense for the people who use it.
-                        Simply put, we help cities function smarter—so you can focus on what matters most: your citizens.
-                    </p>
-                </section>
-
-                <!-- Core values banner -->
-                <section class="about-block about-banner">
-                    <div class="about-banner__panel">
-                        <div class="about-banner__badge">Our Core Values</div>
-                        <h2 class="about-banner__title">Innovating Governance, Empowering Communities.</h2>
-                    </div>
-                </section>
-
-                <!-- The four values -->
-                <section class="about-block about-values d-flex flex-wrap">
-                    @for (value of values; track value.title) {
-                        <div class="about-value">
-                            <h4 class="about-value__title">{{ value.title }}</h4>
-                            <p class="about-value__text">{{ value.text }}</p>
-                        </div>
-                    }
-                </section>
-
-                <!-- Team band -->
-                <section class="about-team text-center">
-                    <div class="about-team__inner">
-                        <h2 class="about-team__title">A team built on experience</h2>
-                        <p>
-                            We’re expanding across India, bringing together passionate minds who blend public service
-                            insight with technical excellence.
-                        </p>
-                        <p>With a growing team of urban planners, developers, and civic-tech experts.</p>
-                        <div><a class="btn btn-primary" href="/team/">Meet the team</a></div>
-                    </div>
-                </section>
-
-                <!-- Better together -->
-                <section class="about-block about-together d-flex flex-wrap">
-                    <div class="about-together__copy d-flex flex-column align-items-start">
-                        <h2 class="about-together__title">Better together</h2>
-                        <p>
-                            We know that work is important, but so is play! We respect all of our partnerships, and we
-                            make every effort to engage in fun ways that solve critical problems and leave a smile on
-                            your face at the same time.
-                        </p>
-                        <p>We love our job and love helping our clients. Life is just too short to not enjoy every minute!</p>
-                        <div><a class="btn btn-primary" href="/contact/">Get in touch</a></div>
-                    </div>
-                    <div class="about-together__photo"></div>
-                </section>
+                    </section>
+                </div>
             </article>
         </div>
     </div>

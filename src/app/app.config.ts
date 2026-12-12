@@ -13,6 +13,7 @@ export const appConfig: ApplicationConfig = {
       routes,
       // The markup links to in-page anchors (#form-projects, #fintech-anchor…),
       // so the router needs to honour fragments and reset scroll on navigation.
+      // App (app.ts) fine-tunes the anchor jumps.
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
     ),
   ],

@@ -1,24 +1,39 @@
-<div class="inner stack">
-    @for (platform of platforms; track platform.key; let first = $first) {
-        <div #panel class="panel" [class]="'panel--' + platform.key" [id]="'platform-' + platform.key">
-            @if (first) {
-                <h2 class="heading">Purpose-Built Platforms for Modern Governance</h2>
-                <nav class="pills d-none d-md-flex flex-wrap justify-content-center" aria-label="Platforms">
-                    @for (item of platforms; track item.key; let i = $index) {
-                        <a class="btn btn-pill" [href]="'#platform-' + item.key" (click)="show($event, i)">{{ item.pill }}</a>
+<div class="inner">
+    <header class="head" appReveal="fadeInUp">
+        <p class="eyebrow">Our platforms</p>
+        <h2 class="title">Purpose-built platforms for modern governance</h2>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Platforms" (keydown)="onKey($event)">
+        @for (platform of platforms; track platform.key; let i = $index) {
+            <button #tab class="tab" type="button" role="tab" [id]="'platform-tab-' + platform.key"
+                [attr.aria-selected]="active() === i" [attr.aria-controls]="'platform-' + platform.key"
+                [tabIndex]="active() === i ? 0 : -1" (click)="select(i)">
+                <span class="tab-number" aria-hidden="true">0{{ i + 1 }}</span>
+                <span class="tab-label">{{ platform.tab }}</span>
+                <span class="tab-progress" aria-hidden="true" (animationend)="advance()"></span>
+            </button>
+        }
+    </div>
+
+    @for (platform of platforms; track platform.key; let i = $index) {
+        <div class="panel" role="tabpanel" [id]="'platform-' + platform.key"
+            [attr.aria-labelledby]="'platform-tab-' + platform.key" [hidden]="active() !== i">
+            <div class="copy">
+                <p class="badge">{{ platform.badge }}</p>
+                <h3 class="panel-title">{{ platform.title }}</h3>
+                <p class="panel-text">{{ platform.text }}</p>
+                <ul class="features">
+                    @for (feature of platform.features; track feature) {
+                        <li>{{ feature }}</li>
                     }
-                </nav>
-            }
-            <article class="card-panel row g-0">
-                <div class="col-12 col-md-6 copy d-flex flex-column justify-content-center align-items-start">
-                    <div class="badge-pill">{{ platform.badge }}</div>
-                    <h2 class="title">{{ platform.title }}</h2>
-                    <p class="text">{{ platform.text }}</p>
-                    <div><a class="btn btn-primary" [href]="platform.url">Read More</a></div>
-                </div>
-                <div class="col-12 col-md-6 picture"></div>
-            </article>
+                </ul>
+                <a class="cta" [href]="platform.url">Explore {{ platform.title }}</a>
+            </div>
+            <div class="media" [class]="'media--' + platform.image.fit">
+                <img [src]="platform.image.src" [width]="platform.image.width" [height]="platform.image.height"
+                    alt="" loading="lazy">
+            </div>
         </div>
-        <div class="gap"></div>
     }
 </div>

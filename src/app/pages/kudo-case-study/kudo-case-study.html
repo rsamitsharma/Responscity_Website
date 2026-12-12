@@ -1,0 +1,148 @@
+<div id="top"></div>
+<div
+  data-elementor-type="header"
+  data-elementor-id="171"
+  class="elementor elementor-171 elementor-location-header"
+  data-elementor-post-type="elementor_library"
+></div>
+<div id="page" class="main-container">
+  <div id="main-content">
+    <div id="main" role="main" class="vamtam-main layout-full">
+      <article class="kudocs-page">
+        <app-case-study-layout heading="Running National Kudo Championships with STRADIA" [tags]="tags"
+          photo="/images/kudo/kudo-fight.jpg" url="/case-studies/kudo-championships/">
+          <div class="kudocs-body">
+            <!-- Overview -->
+            <section class="sol-pair" aria-labelledby="kudocs-overview-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">Overview</p>
+                <h2 id="kudocs-overview-title" class="sol-heading">Every bout, every ring, every result</h2>
+              </div>
+              <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
+                Kudo International Federation India runs national and international Kudo championships that bring close
+                to two thousand players from across India to one venue. Responscity built STRADIA to run each
+                championship from the first registration to the last certificate: applications, categories and draws,
+                ring schedules, live scoring, results and reports, all in one connected system.
+              </p>
+            </section>
+
+            <!-- Clutch rating and key numbers -->
+            <section class="sol-section sol-figures kudocs-figures" appReveal="fadeInUp" aria-label="Key figures">
+              <app-clutch-rating />
+              <dl class="sol-stats">
+                @for (stat of stats; track stat.label) {
+                  <div class="sol-stat">
+                    <dt>{{ stat.label }}</dt>
+                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                  </div>
+                }
+              </dl>
+            </section>
+
+            <!-- The challenge, beside STRADIA's tournament list -->
+            <section class="sol-section sol-split" aria-labelledby="kudocs-challenge-title">
+              <figure class="sol-split__photo kudocs-shot" appReveal="fadeInUp">
+                <img src="/images/kudo/tournaments.jpg" width="1371" height="1002" loading="lazy" decoding="async"
+                  alt="STRADIA’s tournament list, showing three Kudo championships held in November 2026">
+              </figure>
+              <div appReveal="fadeInUp" [revealDelay]="150">
+                <p class="sol-eyebrow">The challenge</p>
+                <h2 id="kudocs-challenge-title" class="sol-heading">Two thousand players, two hundred categories</h2>
+                <p class="sol-text">
+                  A national championship is split into some two hundred age, gender and weight categories, fought over
+                  several rings at once. Every step leaves room for delay: checking documents, placing each player in
+                  the right division, drawing the fixtures, keeping every ring on time, and getting results and
+                  certificates out at the end of a long day.
+                </p>
+                <p class="sol-text">
+                  Officials needed to see every category, ring and bout as it happened, and players, coaches and
+                  families needed to know exactly when and where each fight would be.
+                </p>
+              </div>
+            </section>
+
+            <!-- What we built -->
+            <section class="sol-section sol-suite" aria-labelledby="kudocs-work-title">
+              <div class="sol-suite__intro" appReveal="fadeInUp">
+                <p class="sol-eyebrow">Our solution</p>
+                <h2 id="kudocs-work-title" class="sol-heading">What Responscity built</h2>
+                <p class="sol-text">
+                  STRADIA, a tournament system that takes a championship from the first application to the last
+                  certificate.
+                </p>
+                <a class="sol-button sol-button--outline kudocs-more" href="/solutions/kudo/">See every STRADIA module</a>
+              </div>
+
+              <ol class="sol-modules">
+                @for (item of work; track item.title; let i = $index) {
+                  <li class="sol-module" appReveal="fadeInUp">
+                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        @for (d of item.icon; track $index) {
+                          <path [attr.d]="d" />
+                        }
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="sol-module__title">{{ item.title }}</h3>
+                      <p class="sol-module__text">{{ item.text }}</p>
+                    </div>
+                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                  </li>
+                }
+              </ol>
+            </section>
+
+            <!-- Results -->
+            <section class="sol-section sol-panel sol-panel--split" aria-labelledby="kudocs-results-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow sol-eyebrow--light">Outcomes</p>
+                <h2 id="kudocs-results-title" class="sol-panel__title">The results</h2>
+                <p class="sol-panel__text">
+                  In November 2026 alone, STRADIA ran three championships from registration to results.
+                </p>
+              </div>
+              <ul class="sol-results">
+                @for (result of results; track result; let i = $index) {
+                  <li class="sol-result" appReveal="fadeInUp" [revealDelay]="i * 100">
+                    <span class="sol-result__check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                    {{ result }}
+                  </li>
+                }
+              </ul>
+            </section>
+
+            <!-- Call to action -->
+            <section class="sol-section sol-talk sol-talk--wide" appReveal="fadeInUp"
+              aria-labelledby="kudocs-talk-title">
+              <div>
+                <h2 id="kudocs-talk-title" class="sol-talk__title">Running a federation or a tournament?</h2>
+                <p class="sol-talk__text">
+                  Tell us about your events, and we’ll show you how STRADIA would run them.
+                </p>
+              </div>
+              <a class="sol-talk__button" href="/#contact">Let’s talk</a>
+            </section>
+          </div>
+        </app-case-study-layout>
+      </article>
+    </div>
+  </div>
+  <div class="footer-wrapper">
+    <footer id="main-footer" class="main-footer">
+      <div
+        data-elementor-type="footer"
+        data-elementor-id="1273"
+        class="elementor elementor-1273 elementor-location-footer"
+        data-elementor-post-type="elementor_library"
+      ></div>
+    </footer>
+  </div>
+</div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>

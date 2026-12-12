@@ -1,0 +1,159 @@
+<div id="top"></div>
+<div
+  data-elementor-type="header"
+  data-elementor-id="171"
+  class="elementor elementor-171 elementor-location-header"
+  data-elementor-post-type="elementor_library"
+></div>
+<div id="page" class="main-container">
+  <div id="main-content">
+    <div id="main" role="main" class="vamtam-main layout-full">
+      <article class="spcs-page">
+        <app-case-study-layout heading="Spartan: One System for a Martial Arts Academy Across Eight Centres"
+          [tags]="tags" photo="/images/martial-arts/case-hero.jpg" url="/case-studies/spartan-martial-arts/">
+          <div class="spcs-body">
+            <!-- Overview -->
+            <section class="sol-pair" aria-labelledby="spcs-overview-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">Overview</p>
+                <h2 id="spcs-overview-title" class="sol-heading">A Kudo and MMA academy in two states</h2>
+              </div>
+              <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
+                A Kudo and mixed martial arts academy teaches at eight centres: seven in south Gujarat, from Surat to
+                Navsari and Valsad, and one in Mumbai. Responscity built Spartan, the system the academy runs on: on the
+                web for head office and the front desks, and as an app for Android and iOS for its owners, managers and
+                coaches.
+              </p>
+            </section>
+
+            <!-- Clutch rating and key numbers -->
+            <section class="sol-section sol-figures spcs-figures" appReveal="fadeInUp" aria-label="Key figures">
+              <app-clutch-rating />
+              <dl class="sol-stats">
+                @for (stat of stats; track stat.label) {
+                  <div class="sol-stat">
+                    <dt>{{ stat.label }}</dt>
+                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                  </div>
+                }
+              </dl>
+            </section>
+
+            <!-- The challenge -->
+            <section class="sol-section sol-pair" aria-labelledby="spcs-challenge-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">The challenge</p>
+                <h2 id="spcs-challenge-title" class="sol-heading">One academy, eight places to teach</h2>
+              </div>
+              <div appReveal="fadeInUp" [revealDelay]="150">
+                <p class="sol-text">
+                  Each centre has its own batches, coaches, timings and fee plans, and every student climbs the belts at
+                  their own pace. Kept in registers, spreadsheets and chat groups, that makes simple questions hard to
+                  answer: who came to class today, whose package runs out this month, who is ready for the next grading,
+                  and what each centre took in fees.
+                </p>
+                <p class="sol-text">
+                  The academy wanted one system that every centre works in the same way, and that head office can read
+                  at a glance, from the office or from a phone.
+                </p>
+              </div>
+            </section>
+
+            <!-- What we built -->
+            <section class="sol-section sol-suite" aria-labelledby="spcs-work-title">
+              <div class="sol-suite__intro" appReveal="fadeInUp">
+                <p class="sol-eyebrow">Our solution</p>
+                <h2 id="spcs-work-title" class="sol-heading">What Responscity built</h2>
+                <p class="sol-text">
+                  Spartan runs on the web and in an app, from the first enquiry at the front desk to the next belt on
+                  the mat.
+                </p>
+                <a class="sol-button sol-button--outline spcs-more" href="/solutions/martial-arts/">See the full service</a>
+              </div>
+
+              <ol class="sol-modules">
+                @for (item of work; track item.title; let i = $index) {
+                  <li class="sol-module" appReveal="fadeInUp">
+                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        @for (d of item.icon; track $index) {
+                          <path [attr.d]="d" />
+                        }
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="sol-module__title">{{ item.title }}</h3>
+                      <p class="sol-module__text">{{ item.text }}</p>
+                    </div>
+                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                  </li>
+                }
+              </ol>
+            </section>
+
+            <!-- The web dashboard, with the staff app over its corner -->
+            <figure class="sol-section sol-showcase spcs-showcase" appReveal="fadeInUp">
+              <div class="spcs-screens">
+                <img class="spcs-screens__desktop" src="/images/martial-arts/dashboard.jpg" width="1907" height="955"
+                  loading="lazy" decoding="async"
+                  alt="Spartan’s dashboard on the web: students, coaches and classes across the chosen centres, and a week of Kudo and MMA batches on the schedule">
+                <img class="spcs-screens__phone" src="/images/martial-arts/app-schedule.jpg" width="366" height="792"
+                  loading="lazy" decoding="async"
+                  alt="The Spartan app’s overview: the next class and the day’s batches on a weekly schedule">
+              </div>
+            </figure>
+
+            <!-- Results -->
+            <section class="sol-section sol-panel sol-panel--split" aria-labelledby="spcs-results-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow sol-eyebrow--light">Outcomes</p>
+                <h2 id="spcs-results-title" class="sol-panel__title">The results</h2>
+                <p class="sol-panel__text">
+                  The academy now runs from one place: the front desk, the coach on the mat and head office all work on
+                  the same students.
+                </p>
+              </div>
+              <ul class="sol-results">
+                @for (result of results; track result; let i = $index) {
+                  <li class="sol-result" appReveal="fadeInUp" [revealDelay]="i * 100">
+                    <span class="sol-result__check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                    {{ result }}
+                  </li>
+                }
+              </ul>
+            </section>
+
+            <!-- Call to action -->
+            <section class="sol-section sol-talk sol-talk--wide" appReveal="fadeInUp"
+              aria-labelledby="spcs-talk-title">
+              <div>
+                <h2 id="spcs-talk-title" class="sol-talk__title">Running a martial arts academy or a chain of dojos?</h2>
+                <p class="sol-talk__text">
+                  Tell us how your centres run today, and we’ll show you what we would build for them.
+                </p>
+              </div>
+              <a class="sol-talk__button" href="/#contact">Let’s talk</a>
+            </section>
+          </div>
+        </app-case-study-layout>
+      </article>
+    </div>
+  </div>
+  <div class="footer-wrapper">
+    <footer id="main-footer" class="main-footer">
+      <div
+        data-elementor-type="footer"
+        data-elementor-id="1273"
+        class="elementor elementor-1273 elementor-location-footer"
+        data-elementor-post-type="elementor_library"
+      ></div>
+    </footer>
+  </div>
+</div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>

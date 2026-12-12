@@ -1,70 +1,100 @@
-<!-- Company details and link columns -->
-<section class="footer-links">
-    <div class="footer-inner d-flex flex-wrap">
-        <address class="footer-col footer-col--about">
-            <div class="footer-about">
-                <h4 class="footer-about__name">Responscity Systems (P.) Ltd.</h4>
-                <p class="footer-about__address">
-                    J 25, Gujarat Hira Bourse, Gem &amp; Jewellery Park, Ichchhapore, Surat, India 394510
+<div class="footer-inner">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div>
+                <a class="footer-logo" href="/">
+                    <img src="/wp-content/uploads/2025/07/cropped-Layer_x0020_1-Copy.png" width="470" height="97"
+                        alt="Responscity" loading="lazy">
+                </a>
+                <p class="footer-tagline">
+                    Innovative technology solutions for urban development, disaster management, and governance.
                 </p>
-                <ul class="footer-about__contacts list-unstyled">
-                    @for (contact of contacts; track contact.url) {
-                        <li><a class="footer-about__contact" [href]="contact.url">{{ contact.label }}</a></li>
-                    }
-                </ul>
             </div>
-        </address>
+            <ul class="footer-social">
+                @for (social of socials; track social.label) {
+                    <li>
+                        <a [href]="social.url" target="_blank" rel="noopener" [attr.aria-label]="social.label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="social.icon" /></svg>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
 
         @for (column of columns; track column.heading) {
-            <nav class="footer-col" [class]="'footer-col--' + column.modifier" [attr.aria-label]="column.heading">
-                <h4 class="footer-heading">{{ column.heading }}</h4>
-                <ul class="footer-menu list-unstyled">
+            <nav class="footer-col" [attr.aria-label]="column.heading">
+                <h2 class="footer-heading">{{ column.heading }}</h2>
+                <ul class="footer-menu">
                     @for (link of column.links; track link.url) {
                         <li>
-                            <a class="footer-menu__link d-block" [href]="link.url"
-                                [attr.aria-current]="isCurrent(link) ? 'page' : null">{{ link.label }}</a>
+                            <a [href]="link.url" [attr.aria-current]="isCurrent(link) ? 'page' : null">{{ link.label }}</a>
                         </li>
                     }
                 </ul>
             </nav>
         }
+    </div>
 
-        <nav class="footer-col footer-col--join" aria-label="Join us">
-            <h4 class="footer-heading">Join us</h4>
-            <ul class="footer-menu list-unstyled">
-                @for (link of joinLinks; track link.url) {
-                    <li>
-                        <a class="footer-menu__link d-block" [href]="link.url"
-                            [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener' : null"
-                            [attr.aria-current]="isCurrent(link) ? 'page' : null">{{ link.label }}</a>
-                    </li>
+    <ul class="footer-contact">
+        <li class="contact-item">
+            <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+            </span>
+            <div>
+                <p class="contact-item__label">Head office</p>
+                <address class="contact-item__text">
+                    <strong>Responscity Systems (P.) Ltd.</strong>
+                    J 25, Gujarat Hira Bourse, Gem &amp; Jewellery Park, Ichchhapore, Surat, India 394510
+                </address>
+            </div>
+        </li>
+        <li class="contact-item">
+            <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+            </span>
+            <div>
+                <p class="contact-item__label">Email us</p>
+                <a class="contact-item__link" [href]="email.url">{{ email.label }}</a>
+            </div>
+        </li>
+        <li class="contact-item">
+            <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+            </span>
+            <div>
+                <p class="contact-item__label">Call us</p>
+                @for (phone of phones; track phone.url) {
+                    <a class="contact-item__link" [href]="phone.url">{{ phone.label }}</a>
                 }
-            </ul>
-            <a class="btn btn-pale footer-hire" href="/careers/">We are hiring</a>
-        </nav>
-    </div>
-</section>
+            </div>
+        </li>
+        <li class="contact-item">
+            <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" /></svg>
+            </span>
+            <div>
+                <p class="contact-item__label">We're hiring</p>
+                @for (link of careers; track link.url) {
+                    <a class="contact-item__link" [href]="link.url" [attr.target]="link.external ? '_blank' : null"
+                        [attr.rel]="link.external ? 'noopener' : null"
+                        [attr.aria-current]="isCurrent(link) ? 'page' : null">{{ link.label }}</a>
+                }
+            </div>
+        </li>
+    </ul>
 
-<div class="footer-rule" role="presentation">
-    <div class="footer-inner"></div>
+    <!-- Decorative: the company name set large across the footer, fading out at the bottom -->
+    <div class="footer-wordmark" aria-hidden="true">
+        <span class="footer-wordmark__text">Responscity</span>
+    </div>
+
+    <div class="footer-bottom">
+        <p class="footer-legal">© {{ year }} Responscity Systems (P.) Ltd. All rights reserved.</p>
+        <button class="footer-totop" type="button" (click)="toTop()">
+            Back to top
+            <span class="footer-totop__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+            </span>
+        </button>
+    </div>
 </div>
-
-<!-- Copyright, privacy and social links (social links first on phones) -->
-<section class="footer-bottom">
-    <div class="footer-inner d-flex flex-column-reverse flex-md-row">
-        <div class="footer-bottom__legal d-flex flex-wrap align-items-start">
-            <p class="footer-bottom__copyright">© {{ year }} Responscity Systems. All rights reserved.</p>
-            <a class="footer-bottom__privacy" href="/privacy-policy/">Privacy Policy</a>
-        </div>
-        <ul class="footer-social d-flex justify-content-md-end list-unstyled">
-            @for (social of socials; track social.label) {
-                <li>
-                    <a class="footer-social__link d-flex align-items-center justify-content-center rounded-circle"
-                        [href]="social.url" target="_blank" rel="noopener" [attr.aria-label]="social.label">
-                        <i [class]="social.icon" aria-hidden="true"></i>
-                    </a>
-                </li>
-            }
-        </ul>
-    </div>
-</section>

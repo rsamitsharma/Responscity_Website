@@ -4,8 +4,8 @@ import { PageHeader } from '../../shared/page-header/page-header';
 import { PageFooter } from '../../shared/page-footer/page-footer';
 import { CaseStudyLayout, CaseStudyTag } from '../../shared/case-study-layout/case-study-layout';
 import { ClutchRating } from '../../shared/clutch-rating/clutch-rating';
-import { ImageSlider, SliderImage } from '../../shared/image-slider/image-slider';
-import { ScrollMotion } from '../../shared/scroll-motion';
+import { CountUp } from '../../shared/count-up';
+import { Reveal } from '../../shared/reveal';
 
 /**
  * The Disaster Management System case study (WordPress post 2808 on the
@@ -20,7 +20,7 @@ import { ScrollMotion } from '../../shared/scroll-motion';
   styleUrl: './disaster-management-post.scss',
   encapsulation: ViewEncapsulation.None,
   preserveWhitespaces: true,
-  imports: [PageHeader, PageFooter, CaseStudyLayout, ClutchRating, ImageSlider, ScrollMotion],
+  imports: [PageHeader, PageFooter, CaseStudyLayout, ClutchRating, CountUp, Reveal],
 })
 export class DisasterManagementPost extends ElementorPage {
   protected readonly themeId = 'disaster_management';
@@ -28,13 +28,9 @@ export class DisasterManagementPost extends ElementorPage {
   protected readonly tags: CaseStudyTag[] = [{ label: 'Banks & Insurance', url: '/tag/banks-insurance/' }];
 
   protected readonly stats = [
-    {
-      value: '03',
-      unit: '+',
-      label: 'Comprehensive deployment across Bharuch, Silvassa & Daman with centralized monitoring.',
-    },
-    { value: '1.5 Lakh', unit: '+', label: 'Citizens Secured with early warnings and organized evacuation protocols.' },
-    { value: '95', unit: '%', label: 'Faster Emergency Response' },
+    { value: '3', label: 'Regions monitored from one place: Bharuch, Silvassa and Daman' },
+    { value: '1.5 lakh+', label: 'Citizens protected by early warnings and organized evacuation' },
+    { value: '95%', label: 'Faster emergency response' },
     { value: '24x7', label: 'For functional release of OBT, RTS and OGS' },
   ];
 
@@ -53,52 +49,40 @@ export class DisasterManagementPost extends ElementorPage {
     'This system not only saves lives but also establishes a culture of preparedness and resilience in these cities.',
   ];
 
-  protected readonly photos: SliderImage[] = [
-    {
-      src: '/wp-content/uploads/2025/07/image-3.png',
-      width: 708,
-      height: 987,
-      alt: 'A bridge pier with a water-level sensor mounted on top',
-    },
+  // Shown as a two-by-two grid beside "What Responscity did"; `position` keeps
+  // each square crop on the hardware (and the camera watermark out of frame).
+  protected readonly photos = [
     {
       src: '/wp-content/uploads/2025/07/image-2.png',
-      width: 708,
-      height: 987,
       alt: 'A Responscity alarm panel with a flashing beacon and hooter',
+      position: '50% 50%',
     },
+    { src: '/wp-content/uploads/2025/07/image-1-3.png', alt: 'A caged Responscity siren on a rooftop', position: '50% 55%' },
+    { src: '/wp-content/uploads/2025/07/image.png', alt: 'A water-level sensor on an arm above a river', position: '50% 50%' },
     {
-      src: '/wp-content/uploads/2025/07/image-1-3.png',
-      width: 708,
-      height: 987,
-      alt: 'A caged Responscity siren on a rooftop',
-    },
-    {
-      src: '/wp-content/uploads/2025/07/image.png',
-      width: 708,
-      height: 987,
-      alt: 'A water-level sensor on an arm above a river',
+      src: '/wp-content/uploads/2025/07/image-3.png',
+      alt: 'A bridge pier with a water-level sensor mounted on top',
+      position: '50% 0%',
     },
   ];
 
   protected readonly impacts = [
     {
       icon: 'real-time-alerts',
-      title: 'Multiple Real-Time Alerts.',
-      text:
-        'Alerts can be sent via SMS and pre-recorded phone calls to citizens and rescue teams can be updated in ' +
-        'real-time.',
+      title: 'Multiple real-time alerts',
+      text: 'Alerts go out by SMS and pre-recorded phone calls, and rescue teams are updated in real time.',
     },
     {
       icon: 'targeted-alerts',
-      title: 'Targeted Alerts',
+      title: 'Targeted alerts',
       text:
-        'Alerts can be targeted by area and urgency. For example, A fire alert can be sent to buildings located near ' +
-        'the fire instantly.',
+        'Alerts can be targeted by area and urgency. A fire alert, for example, reaches the buildings near the fire ' +
+        'instantly.',
     },
     {
       icon: 'cloud-power',
-      title: 'Cloud-Power.',
-      text: 'In case the disaster affects the government headquarters, alerts can still be triggered from designated location.',
+      title: 'Cloud-powered',
+      text: 'If a disaster hits the government headquarters, alerts can still be triggered from a designated location.',
     },
   ];
 
@@ -116,10 +100,10 @@ export class DisasterManagementPost extends ElementorPage {
   ];
 
   protected readonly technologies = [
-    'IoT-Based Sensors',
-    'Public Warning Siren Systems',
-    'AI/ML for Early Warning Predictions',
-    'Mobile Alert Applications (SMS & App Notifications)',
-    'GIS-Based Location Mapping',
+    'IoT sensors',
+    'Public warning sirens',
+    'AI/ML early-warning predictions',
+    'Mobile alerts (SMS and app notifications)',
+    'GIS location mapping',
   ];
 }

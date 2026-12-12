@@ -11,114 +11,126 @@
       <article class="dmp-page">
         <app-case-study-layout heading="Disaster Management System" [tags]="tags"
           photo="/wp-content/uploads/2023/03/kelly-sikkema-_whs7FPfkwQ-unsplash.jpg" url="/disaster_management/">
-          <div class="cs-body">
-            <!-- Intro -->
-            <section class="cs-intro">
-              <div class="cs-badge">Disaster Management System for Bharuch, Silvassa &amp; Daman</div>
-              <p>
-                To strengthen emergency response capabilities across the regions of Bharuch, Silvassa, and Daman,
-                Responscity deployed an advanced, integrated Disaster Management System. This system provides real-time
-                alerts, coordinated communication, and seamless crisis management tools for district authorities to act
-                swiftly during natural or man-made disasters. The goal: Minimize loss, maximize preparedness, and ensure
-                citizen safety.
+          <div class="dmp-body">
+            <!-- Overview -->
+            <section class="sol-pair" aria-labelledby="dmp-overview-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">Overview</p>
+                <h2 id="dmp-overview-title" class="sol-heading">One alert system for Bharuch, Silvassa and Daman</h2>
+              </div>
+              <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
+                To strengthen emergency response across Bharuch, Silvassa and Daman, Responscity deployed an advanced,
+                integrated Disaster Management System. It gives district authorities real-time alerts, coordinated
+                communication and crisis-management tools, so they can act swiftly during natural or man-made
+                disasters. The goal: minimize loss, maximize preparedness and keep citizens safe.
               </p>
             </section>
 
-            <div class="cs-rule" role="presentation"></div>
-
             <!-- Clutch rating and key numbers -->
-            <section class="cs-stats d-flex flex-wrap">
-              <app-clutch-rating class="cs-clutch" />
-
-              @for (stat of stats; track stat.value) {
-                <div class="cs-stat">
-                  <div class="d-flex">
-                    <div class="cs-stat__value"><span>{{ stat.value }}</span></div>
-                    @if (stat.unit) {
-                      <div class="cs-stat__unit"><span>{{ stat.unit }}</span></div>
-                    }
+            <section class="sol-section sol-figures dmp-figures" appReveal="fadeInUp" aria-label="Key figures">
+              <app-clutch-rating />
+              <dl class="sol-stats">
+                @for (stat of stats; track stat.label) {
+                  <div class="sol-stat">
+                    <dt>{{ stat.label }}</dt>
+                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
                   </div>
-                  <p class="cs-stat__label">{{ stat.label }}</p>
-                </div>
-              }
+                }
+              </dl>
             </section>
 
-            <!-- The challenge and what we did -->
-            <section class="cs-work d-flex flex-wrap">
-              <div class="cs-work__copy">
-                <h2 class="cs-work__title">The Challange</h2>
-                <div class="cs-work__text">
-                  @for (paragraph of challenge; track $index) {
-                    <p>{{ paragraph }}</p>
-                  }
-                </div>
-
-                <h2 class="cs-work__title cs-work__title--second">What did Responscity do</h2>
-                <div class="cs-work__text">
-                  @for (paragraph of solution; track $index) {
-                    <p>{{ paragraph }}</p>
-                  }
-                </div>
+            <!-- The challenge -->
+            <section class="sol-section sol-pair" aria-labelledby="dmp-challenge-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">The challenge</p>
+                <h2 id="dmp-challenge-title" class="sol-heading">Emergencies outran the old way of responding</h2>
               </div>
+              <div appReveal="fadeInUp" [revealDelay]="150">
+                @for (paragraph of challenge; track $index) {
+                  <p class="sol-text">{{ paragraph }}</p>
+                }
+              </div>
+            </section>
 
-              <div class="cs-work__media">
-                <app-image-slider [images]="photos" />
+            <!-- What we did, beside the hardware on site -->
+            <section class="sol-section sol-split" aria-labelledby="dmp-work-title">
+              <ul class="dmp-mosaic" appReveal="fadeInUp" aria-label="The system on site">
+                @for (photo of photos; track photo.src) {
+                  <li>
+                    <img [src]="photo.src" width="708" height="987" loading="lazy" decoding="async"
+                      [style.object-position]="photo.position" [alt]="photo.alt">
+                  </li>
+                }
+              </ul>
+              <div appReveal="fadeInUp" [revealDelay]="150">
+                <p class="sol-eyebrow">Our solution</p>
+                <h2 id="dmp-work-title" class="sol-heading">What Responscity did</h2>
+                @for (paragraph of solution; track $index) {
+                  <p class="sol-text">{{ paragraph }}</p>
+                }
               </div>
             </section>
 
             <!-- Impact -->
-            <section class="cs-impact d-flex flex-wrap justify-content-center">
-              @for (impact of impacts; track impact.title) {
-                <div class="cs-impact__item d-flex flex-column text-center">
-                  <img class="cs-impact__icon" [src]="'/images/disaster-management-post/' + impact.icon + '.svg'"
-                    width="80" height="80" alt="">
-                  <h4 class="cs-impact__title">{{ impact.title }}</h4>
-                  <p class="cs-impact__text">{{ impact.text }}</p>
-                </div>
-              }
+            <section class="sol-section" aria-labelledby="dmp-impact-title">
+              <header class="sol-section__head" appReveal="fadeInUp">
+                <p class="sol-eyebrow">Impact</p>
+                <h2 id="dmp-impact-title" class="sol-heading">Faster alerts that reach the right people</h2>
+              </header>
+              <ul class="sol-impacts">
+                @for (impact of impacts; track impact.title; let i = $index) {
+                  <li class="sol-impact" appReveal="fadeInUp" [revealDelay]="i * 100">
+                    <img class="sol-impact__icon" [src]="'/images/disaster-management-post/' + impact.icon + '.svg'"
+                      width="56" height="56" alt="">
+                    <h3 class="sol-impact__title">{{ impact.title }}</h3>
+                    <p class="sol-impact__text">{{ impact.text }}</p>
+                  </li>
+                }
+              </ul>
             </section>
 
-            <!-- Results: a summary beside the checked list -->
-            <section class="cs-results">
-              <div class="cs-results__shape" [appScrollMotion]="-2">
-                <img src="/wp-content/uploads/2023/03/shape-down-purple.svg" width="291" height="294" alt="">
+            <!-- Results -->
+            <section class="sol-section sol-panel sol-panel--split" aria-labelledby="dmp-results-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow sol-eyebrow--light">The result</p>
+                <h2 id="dmp-results-title" class="sol-panel__title">A safer, smarter region</h2>
+                <p class="sol-panel__text">{{ summary }}</p>
               </div>
-              <h2 class="cs-results__title">RESULT - A SAFER, SMARTER REGION</h2>
-              <div class="d-flex flex-wrap">
-                <ul class="cs-results__list dmp-summary">
-                  <li class="d-flex align-items-center"><span class="cs-results__text">{{ summary }}</span></li>
-                </ul>
-                <ul class="cs-results__list">
-                  @for (result of results; track result) {
-                    <li class="d-flex align-items-center">
-                      <span class="cs-results__check" aria-hidden="true"><i class="fas fa-check"></i></span>
-                      <span class="cs-results__text">{{ result }}</span>
-                    </li>
-                  }
-                </ul>
-              </div>
+              <ul class="sol-results">
+                @for (result of results; track result; let i = $index) {
+                  <li class="sol-result" appReveal="fadeInUp" [revealDelay]="i * 100">
+                    <span class="sol-result__check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                    {{ result }}
+                  </li>
+                }
+              </ul>
             </section>
 
             <!-- Technology and call to action -->
-            <section class="cs-cta d-flex flex-wrap">
-              <div class="cs-card cs-card--tech d-flex flex-column justify-content-between">
-                <h2 class="cs-card__title">The technology that we use to support this project.</h2>
-                <ul class="cs-card__techs d-flex flex-wrap">
+            <section class="sol-section sol-end" aria-label="Technology and contact">
+              <div class="sol-tech" appReveal="fadeInUp">
+                <div>
+                  <p class="sol-eyebrow">Technology</p>
+                  <h2 class="sol-tech__title">The technology behind the system</h2>
+                </div>
+                <ul class="sol-tech__list">
                   @for (technology of technologies; track technology) {
                     <li>{{ technology }}</li>
                   }
                 </ul>
               </div>
 
-              <div class="cs-card cs-card--talk d-flex flex-column justify-content-between">
-                <h2 class="cs-card__title">Ready to Safeguard Your City with Smart Disaster Management?</h2>
-                <div class="d-flex justify-content-between align-items-end">
-                  <div class="cs-card__action"><a class="btn btn-pale" href="#form">Let’s Talk</a></div>
-                  <div class="cs-card__photo">
-                    <img src="/wp-content/uploads/2023/03/pexels-djordje-petrovic-2102416.jpg" width="550" height="467"
-                      alt="" loading="lazy">
-                  </div>
+              <div class="sol-talk" appReveal="fadeInUp" [revealDelay]="100">
+                <div>
+                  <h2 class="sol-talk__title">Ready to safeguard your city?</h2>
+                  <p class="sol-talk__text">Tell us about your region and we’ll show you how the system would work there.</p>
                 </div>
+                <a class="sol-talk__button" href="/#contact">Let’s talk</a>
               </div>
             </section>
           </div>

@@ -1,8 +1,26 @@
 @use '../page-theme' as *;
 
-:host {
+$muted: rgba(255, 255, 255, 0.6);
+$rule: rgba(255, 255, 255, 0.12);
+$tint: $theme-accent-light;
+
+// Doubled-up selector: outranks a leftover theme rule that paints .elementor-1273 lavender.
+:host,
+:host(.elementor-1273.elementor-location-footer) {
   display: block;
-  background-image: linear-gradient(180deg, #f4f4ff 0%, #f6f6ff 100%);
+  padding: 56px 30px 0;
+  background:
+    radial-gradient(circle at 85% 0%, tint-of($theme-accent, 0.35) 0%, transparent 40%),
+    $theme-navy;
+  color: $muted;
+
+  @include tablet {
+    padding-top: 48px;
+  }
+
+  @include mobile {
+    padding: 44px $phone-gutter 0;
+  }
 }
 
 *,
@@ -25,15 +43,10 @@ li {
   list-style: none;
 }
 
-// Each band: content up to 1280px, 30px gutters (20px on phones).
-.footer-links,
-.footer-rule,
-.footer-bottom {
-  padding-inline: 30px;
-
-  @include mobile {
-    padding-inline: 20px;
-  }
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .footer-inner {
@@ -41,280 +54,323 @@ li {
   margin-inline: auto;
 }
 
-/* ---- Company details and link columns --------------------------------------------- */
-.footer-links {
-  padding-block: 20px 50px;
+// Brand plus three link columns; the contact strip below shares the same four tracks.
+.footer-top,
+.footer-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  column-gap: 40px;
+}
+
+.footer-top {
+  row-gap: 32px;
+  padding-bottom: 36px;
 
   @include tablet {
-    padding-bottom: 0;
-  }
-}
-
-// Desktop: one row of five columns. Tablet: details and Solutions on their own
-// rows, then three columns. Phone: Company and Resources share a row.
-.footer-col--about {
-  width: 35%;
-  margin: 0;
-  padding-right: 15px;
-  font-style: normal;
-}
-
-.footer-col--solutions {
-  width: 21%;
-  padding-right: 15px;
-}
-
-.footer-col--company,
-.footer-col--resources {
-  width: 14%;
-  padding-inline: 15px;
-}
-
-.footer-col--join {
-  width: 16%;
-  padding-left: 15px;
-}
-
-@include tablet {
-  .footer-col--about,
-  .footer-col--solutions {
-    width: 100%;
-    margin-bottom: 40px;
-    padding: 0;
-  }
-
-  .footer-col--company,
-  .footer-col--resources,
-  .footer-col--join {
-    width: 33.333%;
-    padding: 0 15px 0 0;
-  }
-}
-
-@include mobile {
-  .footer-col--about,
-  .footer-col--solutions,
-  .footer-col--company,
-  .footer-col--resources {
-    margin-bottom: 45px;
-  }
-
-  .footer-col--company {
-    width: 50%;
-    padding-right: 20px;
-  }
-
-  .footer-col--resources {
-    width: 50%;
-  }
-
-  .footer-col--join {
-    width: 100%;
-    padding: 0;
-  }
-}
-
-.footer-about {
-  padding: 5px 0 10px 15%;
-
-  @include tablet {
-    padding: 5px 0 0;
-  }
-}
-
-.footer-about__name {
-  margin: 0 0 4px;
-  font-family: var(--rc-font-heading);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: $heading;
-
-  @include tablet {
-    font-size: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 24px;
+    padding-bottom: 32px;
   }
 
   @include mobile {
-    font-size: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+    column-gap: 20px;
+    padding-bottom: 28px;
   }
 }
 
-.footer-about__address {
-  max-width: 337px;
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.4;
-  color: $muted;
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 340px;
 
-  @include mobile {
+  @include tablet {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
     max-width: none;
-    line-height: 1.5;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
   }
 }
 
-.footer-about__contacts {
-  margin-top: 15px;
-
-  // The mobile number sits a little further down than the landline.
-  li + li {
-    margin-top: 5px;
-
-    &:last-child {
-      margin-top: 15px;
-    }
-  }
-}
-
-.footer-about__contact {
+.footer-logo {
   display: inline-block;
-  font-family: var(--rc-font-heading);
-  font-size: 16px;
-  line-height: 1.4;
-  color: $ink;
-  transition: all 0.3s;
 
-  &:hover {
-    color: $accent;
+  img {
+    display: block;
+    width: 140px;
+    height: auto;
+  }
+}
+
+.footer-tagline {
+  max-width: 340px;
+  margin: 14px 0 0;
+  font-family: var(--rc-font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-social {
+  display: flex;
+  gap: 8px;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    color: #fff;
+    fill: currentColor;
+    transition: background-color 0.25s, border-color 0.25s;
+
+    &:hover {
+      border-color: $theme-accent;
+      background: $theme-accent;
+      color: #fff;
+    }
   }
 }
 
 .footer-heading {
-  margin: 0 0 15px;
+  margin: 0 0 14px;
   font-family: var(--rc-font-heading);
-  font-size: 24px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
-  color: $heading;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
 
-  @include tablet {
-    font-size: 22px;
-  }
+.footer-menu {
+  display: grid;
+  gap: 8px;
 
-  @include mobile {
-    font-size: 18px;
+  a {
+    font-family: var(--rc-font-body);
+    font-size: 14px;
     line-height: 1.4;
-  }
-}
+    color: rgba(255, 255, 255, 0.65);
+    transition: color 0.25s;
 
-.footer-menu__link {
-  padding-block: 5px;
-  font-size: 16px;
-  line-height: 20px;
-  color: $badge-text;
-  transition: all 0.4s;
-
-  &:hover {
-    color: $accent;
-  }
-}
-
-.footer-col--solutions .footer-menu {
-  width: 50%;
-}
-
-.footer-col--join {
-  .footer-heading,
-  .footer-menu {
-    margin-bottom: 20px;
-
-    @include mobile {
-      margin-bottom: 15px;
+    &:hover,
+    &[aria-current='page'] {
+      color: #fff;
     }
   }
 
-  .footer-menu__link {
-    color: $ink;
-
-    &:hover {
-      color: $accent;
+  @include mobile {
+    a {
+      font-size: 13.5px;
     }
   }
 }
 
-// Pale blue, turning white on hover; the text stays blue.
-.footer-hire {
-  --bs-btn-hover-color: #{$accent};
-  --bs-btn-active-color: #{$accent};
+// On phones Solutions gets the full width, its links in two columns.
+.footer-col:first-of-type {
+  @include mobile {
+    grid-column: 1 / -1;
+
+    .footer-menu {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 20px;
+    }
+  }
 }
 
-/* ---- Rule --------------------------------------------------------------------------- */
-.footer-rule .footer-inner {
-  padding-block: 35px;
+.footer-contact {
+  row-gap: 20px;
+  padding-block: 24px;
+  border-top: 1px solid $rule;
 
   @include tablet {
-    padding-block: 40px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
   }
-
-  &::before {
-    content: '';
-    display: block;
-    border-top: 1px solid $border;
-  }
-}
-
-/* ---- Copyright, privacy and social links -------------------------------------------- */
-.footer-bottom {
-  padding-bottom: 35px;
-}
-
-.footer-bottom__legal,
-.footer-social {
-  width: 50%;
 
   @include mobile {
-    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    padding-block: 22px;
   }
 }
 
-.footer-bottom__copyright {
-  margin: 0 20px 0 0;
-  font-size: 14px;
-  line-height: 1.4;
-  color: $ink;
-}
+.contact-item {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
 
-.footer-bottom__privacy {
-  font-size: 14px;
-  line-height: 1.4;
-  color: $ink;
-  transition: all 0.4s;
+  &__icon {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    color: $tint;
 
-  &:hover {
-    color: $muted;
-  }
-}
-
-// 25px between icons, and after the last one on wider screens.
-.footer-social {
-  gap: 25px;
-  padding-right: 25px;
-
-  @include mobile {
-    margin-bottom: 30px;
-    padding-right: 0;
-  }
-}
-
-.footer-social__link {
-  width: 40px;
-  height: 40px;
-  background: $accent-soft;
-  transition: all 0.3s;
-
-  i {
-    width: 1em;
-    font-size: 20px;
-    line-height: 1;
-    text-align: center;
-    color: $accent;
-  }
-
-  &:hover {
-    background: $accent;
-    opacity: 0.9;
-
-    i {
-      color: $accent-soft;
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
+  }
+
+  &__label {
+    margin: 0 0 4px;
+    font-family: var(--rc-font-heading);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  &__text {
+    margin: 0;
+    font-family: var(--rc-font-body);
+    font-size: 13px;
+    font-style: normal;
+    line-height: 1.55;
+    color: $muted;
+
+    strong {
+      display: block;
+      font-weight: 600;
+      color: #fff;
+    }
+  }
+
+  &__link {
+    display: block;
+    width: fit-content;
+    font-family: var(--rc-font-body);
+    font-size: 14px;
+    line-height: 1.55;
+    color: #fff;
+    overflow-wrap: anywhere;
+    transition: color 0.25s;
+
+    &:hover,
+    &[aria-current='page'] {
+      color: $tint;
+    }
+
+    &[target='_blank']::after {
+      content: ' \2197';
+      color: $tint;
+    }
+  }
+}
+
+// The company name set across the full width of the footer, in faint white that fades
+// out towards the bottom rule. Sized in container units, so the word always fills the
+// content column, whatever the screen width.
+.footer-wordmark {
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.footer-wordmark__text {
+  display: block;
+  font-family: var(--rc-font-heading);
+  font-size: 18.6cqi;
+  font-weight: 800;
+  // Tall enough for the tails of the "p" and "y", which the fade then carries to nothing.
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 15%, rgba(255, 255, 255, 0.07) 55%, transparent 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-block: 24px;
+  border-top: 1px solid $rule;
+}
+
+.footer-legal {
+  margin: 0;
+  font-family: var(--rc-font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer-totop {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--rc-font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  cursor: pointer;
+
+  // The theme gives every button a pink hover.
+  &:hover,
+  &:focus {
+    background: none;
+    color: #fff;
+  }
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    padding: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transition: background-color 0.25s, border-color 0.25s, transform 0.25s $ease;
+
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &:hover &__icon {
+    border-color: $theme-accent;
+    background: $theme-accent;
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $tint;
+    outline-offset: 4px;
+    border-radius: 999px;
   }
 }

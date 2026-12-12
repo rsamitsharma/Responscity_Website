@@ -1,171 +1,165 @@
-@use '../../../shared/page-theme' as *;
+@use '../home-theme' as *;
 
 @include border-box;
-@include section(140px, 40px, 20px);
+@include rc-section;
 
-/* ---- Heading row ------------------------------------------------------------ */
-.top {
-  margin-bottom: 55px;
-
-  @include tablet {
-    margin-bottom: 20px;
-  }
+:host {
+  background: $surface;
 }
 
-.intro {
-  width: 45%;
-
-  @include tablet {
-    width: 33.333%;
-  }
+.head {
+  gap: 24px 40px;
+  margin-bottom: 48px;
 
   @include mobile {
-    width: 100%;
+    margin-bottom: 32px;
   }
 }
 
-.heading {
-  @include section-heading;
+.eyebrow {
+  @include eyebrow;
 }
 
-// The gap under the heading plus the link's own top margin (they must not collapse).
-.all {
-  margin: calc(0.6em + 10px) 0 0.3em;
-
-  @include tablet {
-    margin-top: calc(0.6em + 15px);
-  }
-
-  font-family: var(--rc-font-heading);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.6;
-
-  @include tablet {
-    font-size: 15px;
-    line-height: 1;
-  }
-
-  @include mobile {
-    font-size: 14px;
-  }
-
-  a {
-    color: #00f;
-    text-decoration: underline;
-  }
+.title {
+  @include title;
 }
 
-.hiring {
-  width: 54.665%;
-  padding-right: 45px;
-
-  @include tablet {
-    padding-right: 0;
-  }
-
-  @include mobile {
-    width: 100%;
-    margin-top: 2px;
-  }
+.link {
+  @include arrow-link;
 }
 
-// A pale-blue speech bubble (the shape comes from the mask image).
-.bubble {
-  padding-bottom: 5px;
-  background-color: $accent-soft;
-  mask: url('/wp-content/uploads/2023/03/bubble.svg') center / contain no-repeat;
-  transition: background-color 0.3s;
-
-  &:hover {
-    background-color: $ink;
-  }
-}
-
-.bubble-link {
-  display: inline-block;
-  padding: 14px 24px;
-  border-radius: 30px;
-  font-family: var(--rc-font-heading);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.6;
-  color: $accent;
-  transition: color 0.3s;
-
-  .bubble:hover & {
-    color: #fff;
-  }
-
-  @include tablet {
-    padding: 13px 22px;
-    font-size: 15px;
-    line-height: 1;
-  }
-
-  @include mobile {
-    padding: 12px 20px;
-    font-size: 14px;
-  }
-}
-
-/* ---- People: 4 across on desktop, 2 on tablet, 1 on phones; the rest scroll */
-.people {
-  --cols: 4;
-  --gap: 30px;
-  --hint: -30px; // how much of the next card peeks in
-
+.grid {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc(100% / var(--cols) - var(--gap) - var(--hint) / var(--cols));
-  column-gap: var(--gap);
-  padding-bottom: 20px;
-  overflow-x: auto;
-  scroll-behavior: smooth;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 
   @include tablet {
-    --cols: 2;
-    --gap: 20px;
-    --hint: 10%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
 
   @include mobile {
-    --cols: 1;
-    --hint: 40px;
+    gap: 16px 12px;
+  }
+}
+
+.person {
+  display: block;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 4px;
+    border-radius: $radius;
   }
 }
 
 .photo {
-  margin-bottom: 10px;
-  border-radius: 40px;
+  margin-bottom: 18px;
+  border-radius: $radius;
+  background: #ededed;
   overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s $ease;
+  }
+
+  .person:hover & img {
+    transform: scale(1.04);
+  }
+
+  @include mobile {
+    margin-bottom: 12px;
+  }
 }
 
 .name {
-  margin: 0 0 5px;
+  display: block;
   font-family: var(--rc-font-heading);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.3;
-  text-align: center;
+  color: $navy;
+  transition: color 0.25s;
 
-  @include tablet {
-    font-size: 18px;
+  .person:hover & {
+    color: $accent;
   }
 
   @include mobile {
     font-size: 16px;
   }
-
-  a {
-    color: $ink;
-  }
 }
 
 .role {
-  margin: 0 0 10px;
+  display: block;
+  margin-top: 4px;
+  font-family: var(--rc-font-body);
   font-size: 14px;
   line-height: 1.4;
-  text-align: center;
-  color: #777;
+  color: $copy;
+
+  @include mobile {
+    font-size: 13px;
+  }
+}
+
+// Stretches to the row, so it is as tall as a portrait with its caption.
+.hiring {
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  border-radius: $radius;
+  background:
+    radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.18) 0%, transparent 55%),
+    $accent;
+  text-decoration: none;
+  transition: transform 0.3s $ease, box-shadow 0.3s;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+    transform: translateY(-4px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $navy;
+    outline-offset: 4px;
+  }
+
+  @include mobile {
+    padding: 20px;
+  }
+}
+
+.hiring-tag {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-family: var(--rc-font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.hiring-title {
+  font-family: var(--rc-font-heading);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #fff;
+
+  @include mobile {
+    font-size: 17px;
+  }
+}
+
+.hiring-more {
+  @include arrow-link(#fff);
+  font-size: 14px;
 }

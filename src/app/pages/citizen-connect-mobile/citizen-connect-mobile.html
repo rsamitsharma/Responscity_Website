@@ -1,97 +1,141 @@
 <div id="top"></div>
-<div
-  data-elementor-type="header"
-  data-elementor-id="171"
-  class="elementor elementor-171 elementor-location-header"
-  data-elementor-post-type="elementor_library"
-></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
 <div id="page" class="main-container">
-  <div id="main-content">
-    <div id="sub-header" class="layout-full elementor-page-title"><div class="meta-header"></div></div>
-    <div id="main" role="main" class="vamtam-main layout-full">
-      <article class="cm-page">
-        <!-- Intro -->
-        <section class="svc-intro">
-          <h1 class="cm-badge">Citizen Connect Mobile App</h1>
-          <p>
-            To strengthen direct communication between local government and the public, Responscity developed the
-            Citizen Connect Mobile App — a unified, multilingual platform that puts key municipal services in the hands
-            of every resident. Designed for simplicity, accessibility, and impact, the app ensures citizens can raise
-            issues, provide feedback, access civic records, and participate in governance — all from their smartphones.
-          </p>
-        </section>
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
+        </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
+            <article class="cm-page">
+                <div class="sol-inner">
+                    <!-- Intro beside the app's screens -->
+                    <header class="sol-hero">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Citizen Connect</p>
+                            <h1 class="sol-title">Citizen Connect Mobile App</h1>
+                            <p class="sol-lead">
+                                To strengthen direct communication between local government and the public, Responscity
+                                developed the Citizen Connect Mobile App—a unified, multilingual platform that puts key
+                                municipal services in the hands of every resident. Designed for simplicity,
+                                accessibility, and impact, the app ensures citizens can raise issues, provide feedback,
+                                access civic records, and participate in governance—all from their smartphones.
+                            </p>
+                            <div class="sol-actions">
+                                <a class="sol-button" href="/#contact">Get a free consultation</a>
+                                <a class="sol-button sol-button--outline"
+                                    href="/industries__trashed/citizen_connect_portal/">See the web portal</a>
+                            </div>
+                        </div>
+                        <figure class="sol-hero__photo" appReveal="fadeInUp" [revealDelay]="150">
+                            <img src="/wp-content/uploads/2023/03/Mockup-7.png" width="2077" height="1200"
+                                fetchpriority="high" decoding="async"
+                                alt="Citizen Connect app screens: the home screen, complaint tracking, government schemes and service requests">
+                        </figure>
+                    </header>
 
-        <!-- The challenge -->
-        <section class="svc-split svc-split--photo-first d-flex flex-wrap">
-          <div class="svc-split__photo" role="presentation"></div>
-          <div class="svc-split__copy d-flex flex-column">
-            <h2 class="svc-split__title"><span class="cm-title-large">The Challange</span></h2>
-            <p>
-              Previously, citizens had to visit municipal offices or rely on verbal communication for even the smallest
-              service request. Complaints went untracked, service delivery was inconsistent, and public participation in
-              governance was minimal.
-            </p>
-            <p>
-              There was a clear need for a platform that could bridge this digital divide — one that was accessible,
-              accountable, and aligned with smart governance goals.
-            </p>
-          </div>
-        </section>
+                    <!-- The challenge -->
+                    <section class="sol-section sol-split" aria-labelledby="cm-challenge-title">
+                        <figure class="sol-split__photo" appReveal="fadeInUp">
+                            <img src="/wp-content/uploads/2025/07/2151823063.jpg" width="1500" height="1000"
+                                loading="lazy" decoding="async" alt="">
+                        </figure>
+                        <div appReveal="fadeInUp" [revealDelay]="150">
+                            <p class="sol-eyebrow">The challenge</p>
+                            <h2 id="cm-challenge-title" class="sol-heading">
+                                Every request meant a trip to the municipal office
+                            </h2>
+                            <p class="sol-text">
+                                Previously, citizens had to visit municipal offices or rely on verbal communication for
+                                even the smallest service request. Complaints went untracked, service delivery was
+                                inconsistent, and public participation in governance was minimal.
+                            </p>
+                            <p class="sol-text">
+                                There was a clear need for a platform that could bridge this digital divide—one that was
+                                accessible, accountable, and aligned with smart governance goals.
+                            </p>
+                        </div>
+                    </section>
 
-        <!-- What we did -->
-        <section class="svc-heading">
-          <h2 class="svc-heading__title">What did<br>Responscity do</h2>
-        </section>
+                    <!-- What we did -->
+                    <section class="sol-section" aria-labelledby="cm-solution-title">
+                        <header class="sol-section__head sol-pair">
+                            <div appReveal="fadeInUp">
+                                <p class="sol-eyebrow">Our solution</p>
+                                <h2 id="cm-solution-title" class="sol-heading">What Responscity did</h2>
+                            </div>
+                            <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
+                                Responscity launched a citizen-first mobile application that connects people with their
+                                municipality using their Digital House Identification (DHI). The platform was built with
+                                simplicity and scale in mind, offering:
+                            </p>
+                        </header>
 
-        <section class="cm-offer d-flex flex-wrap">
-          <p class="cm-offer__text">
-            Responscity launched a citizen-first mobile application that connects people with their municipality using
-            their Digital House Identification (DHI). The platform was built with simplicity and scale in mind, offering:
-          </p>
-          <ul class="cm-offer__list">
-            @for (feature of features; track feature) {
-              <li>{{ feature }}</li>
-            }
-          </ul>
-        </section>
+                        <ul class="sol-benefits sol-benefits--compact">
+                            @for (feature of features; track feature.title; let i = $index) {
+                                <li class="sol-benefit" appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <span class="sol-benefit__icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of feature.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <h3 class="sol-benefit__title">{{ feature.title }}</h3>
+                                </li>
+                            }
+                        </ul>
+                    </section>
 
-        <!-- Results -->
-        <section class="svc-results">
-          <div class="svc-results__inner d-flex flex-wrap">
-            <h2 class="svc-results__title">The Results</h2>
-            @for (column of results; track $index) {
-              <ul class="svc-results__list">
-                @for (result of column; track result) {
-                  <li>{{ result }}</li>
-                }
-              </ul>
-            }
-          </div>
-        </section>
+                    <!-- Results: the key numbers, then what changed -->
+                    <section class="sol-section sol-panel" aria-labelledby="cm-results-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow sol-eyebrow--light">Impact</p>
+                            <h2 id="cm-results-title" class="sol-panel__title">The results</h2>
+                        </div>
 
-        <!-- Key numbers -->
-        <section class="cm-stats d-flex flex-wrap">
-          @for (stat of stats; track stat.value) {
-            <div class="cm-stat">
-              <div class="cm-stat__value"><span>{{ stat.value }}</span></div>
-              <p class="cm-stat__label">{{ stat.label }}</p>
-            </div>
-          }
-        </section>
+                        <dl class="sol-stats" appReveal="fadeInUp" [revealDelay]="100">
+                            @for (stat of stats; track stat.label) {
+                                <div class="sol-stat">
+                                    <dt>{{ stat.label }}</dt>
+                                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                                </div>
+                            }
+                        </dl>
 
-        <div class="svc-spacer" role="presentation"></div>
-      </article>
+                        <ul class="sol-results">
+                            @for (result of results; track result; let i = $index) {
+                                <li class="sol-result" appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <span class="sol-result__check" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M5 12.5l4.5 4.5L19 7.5" />
+                                        </svg>
+                                    </span>
+                                    {{ result }}
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <app-cta-band class="sol-cta" appReveal="fadeInUp"
+                        heading="Put City Hall in every resident’s pocket"
+                        text="Tell us about your city and we’ll walk you through the app." />
+                </div>
+            </article>
+        </div>
     </div>
-  </div>
-  <div class="footer-wrapper" style="">
-    <footer id="main-footer" class="main-footer">
-      <div
-        data-elementor-type="footer"
-        data-elementor-id="1273"
-        class="elementor elementor-1273 elementor-location-footer"
-        data-elementor-post-type="elementor_library"
-      ></div>
-    </footer>
-  </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
 </div>
-<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

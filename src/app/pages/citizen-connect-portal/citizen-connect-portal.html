@@ -1,105 +1,143 @@
 <div id="top"></div>
-<div
-  data-elementor-type="header"
-  data-elementor-id="171"
-  class="elementor elementor-171 elementor-location-header"
-  data-elementor-post-type="elementor_library"
-></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
 <div id="page" class="main-container">
-  <div id="main-content">
-    <div id="sub-header" class="layout-full elementor-page-title"><div class="meta-header"></div></div>
-    <div id="main" role="main" class="vamtam-main layout-full">
-      <article class="cp-page">
-        <!-- Intro -->
-        <section class="svc-intro">
-          <h1 class="svc-intro__title">Citizen Connect Web Portal</h1>
-          <p>
-            The Citizen Connect Web Portal by Responscity is a comprehensive online platform that enables residents to
-            interact with their local government anytime, from anywhere. Built with accessibility, transparency, and
-            accountability at its core, the portal simplifies everything from lodging complaints and paying taxes to
-            participating in civic decisions. It’s the digital front desk of your city.
-          </p>
-        </section>
-
-        <!-- Digitizing public service access -->
-        <section class="svc-split svc-split--photo-first d-flex flex-wrap">
-          <div class="svc-split__photo" role="presentation"></div>
-          <div class="svc-split__copy d-flex flex-column">
-            <h2 class="svc-split__title">How the Citizen Web Portal is Digitizing Public Service Access</h2>
-            <p>
-              As cities grow, so does the demand for faster, more transparent governance. The Citizen Connect Web Portal
-              addresses this demand by bringing critical civic services online—making it easier for citizens to report
-              issues, track progress, and contribute feedback without visiting municipal offices. Built with integration
-              to our DHI (Digital House Identification) system, the platform brings structure, trust, and speed to
-              public administration.
-            </p>
-          </div>
-        </section>
-
-        <!-- Key modules -->
-        <section class="svc-heading">
-          <h2 class="svc-heading__title">Key Modules in the Citizen Connect Web Portal</h2>
-        </section>
-
-        <div class="svc-accordion">
-          @for (module of modules; track module.title; let first = $first) {
-            <details class="svc-accordion__item" [open]="first">
-              <summary class="svc-accordion__title d-flex align-items-center">
-                <span class="svc-accordion__icon" aria-hidden="true">
-                  <i class="fas fa-minus"></i><i class="fas fa-plus"></i>
-                </span>
-                {{ module.title }}
-              </summary>
-              <div class="svc-accordion__body">
-                <p [class.svc-accordion__text--gap]="module.gap">{{ module.text }}</p>
-              </div>
-            </details>
-          }
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
         </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
+            <article class="cp-page">
+                <div class="sol-inner">
+                    <!-- Intro, then the portal on a laptop -->
+                    <header class="sol-intro" appReveal="fadeInUp">
+                        <p class="sol-eyebrow">Citizen Connect</p>
+                        <h1 class="sol-title">Citizen Connect Web Portal</h1>
+                        <p class="sol-lead">
+                            The Citizen Connect Web Portal by Responscity is a comprehensive online platform that
+                            enables residents to interact with their local government anytime, from anywhere. Built
+                            with accessibility, transparency, and accountability at its core, the portal simplifies
+                            everything from lodging complaints and paying taxes to participating in civic decisions.
+                            It’s the digital front desk of your city.
+                        </p>
+                        <div class="sol-actions">
+                            <a class="sol-button" href="/#contact">Get a free consultation</a>
+                            <a class="sol-button sol-button--outline"
+                                href="/industries__trashed/citizen_connect_mobile/">See the mobile app</a>
+                        </div>
+                    </header>
 
-        <div class="svc-spacer" role="presentation"></div>
+                    <figure class="sol-showcase" appReveal="fadeInUp" [revealDelay]="100">
+                        <img src="/wp-content/uploads/2025/07/laptop.png" width="2548" height="1421"
+                            fetchpriority="high" decoding="async"
+                            alt="The Citizen Connect Web Portal home page on a laptop">
+                    </figure>
 
-        <!-- Results -->
-        <section class="svc-results">
-          <div class="svc-results__inner d-flex flex-wrap">
-            <h2 class="svc-results__title">Results Achieved</h2>
-            @for (column of results; track $index) {
-              <ul class="svc-results__list">
-                @for (result of column; track result) {
-                  <li>{{ result }}</li>
-                }
-              </ul>
-            }
-          </div>
-        </section>
+                    <!-- Digitizing public service access -->
+                    <section class="sol-section sol-pair" aria-labelledby="cp-access-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Digital access</p>
+                            <h2 id="cp-access-title" class="sol-heading">
+                                How the Citizen Web Portal is digitizing public service access
+                            </h2>
+                        </div>
+                        <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
+                            As cities grow, so does the demand for faster, more transparent governance. The Citizen
+                            Connect Web Portal addresses this demand by bringing critical civic services online—making it
+                            easier for citizens to report issues, track progress, and contribute feedback without
+                            visiting municipal offices. Built with integration to our DHI (Digital House
+                            Identification) system, the platform brings structure, trust, and speed to public
+                            administration.
+                        </p>
+                    </section>
 
-        <!-- Closing call to action -->
-        <section class="svc-split svc-split--photo-last d-flex flex-wrap">
-          <div class="svc-split__copy d-flex flex-column align-items-start">
-            <h2 class="svc-split__title">Bringing City Hall to Every Home</h2>
-            <p>
-              The Citizen Connect Web Portal makes civic access truly inclusive by removing barriers like location, device
-              limitations, or bureaucracy. It empowers residents to take action, stay informed, and trust the system—all
-              while helping city leaders deliver better governance with clear, measurable results.
-            </p>
-            <div><a class="btn btn-primary" href="#form">Get a Free consultation</a></div>
-          </div>
-          <div class="svc-split__photo" role="presentation"></div>
-        </section>
+                    <!-- Key modules: the introduction stays put while the modules scroll past -->
+                    <section class="sol-section sol-suite" aria-labelledby="cp-modules-title">
+                        <div class="sol-suite__intro" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">The portal</p>
+                            <h2 id="cp-modules-title" class="sol-heading">
+                                Key modules in the Citizen Connect Web Portal
+                            </h2>
+                            <p class="sol-text">
+                                Everything residents need from their city in one place—from complaints and tax payments
+                                to polls, service requests and surveys.
+                            </p>
+                        </div>
 
-        <div class="svc-spacer" role="presentation"></div>
-      </article>
+                        <ol class="sol-modules">
+                            @for (module of modules; track module.title; let i = $index) {
+                                <li class="sol-module" appReveal="fadeInUp">
+                                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of module.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h3 class="sol-module__title">{{ module.title }}</h3>
+                                        <p class="sol-module__text">{{ module.text }}</p>
+                                    </div>
+                                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- Results -->
+                    <section class="sol-section sol-panel" aria-labelledby="cp-results-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow sol-eyebrow--light">Impact</p>
+                            <h2 id="cp-results-title" class="sol-panel__title">Results achieved</h2>
+                        </div>
+                        <ul class="sol-results">
+                            @for (result of results; track result; let i = $index) {
+                                <li class="sol-result" appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <span class="sol-result__check" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M5 12.5l4.5 4.5L19 7.5" />
+                                        </svg>
+                                    </span>
+                                    {{ result }}
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- Closing call to action -->
+                    <section class="sol-section sol-closing" appReveal="fadeInUp" aria-labelledby="cp-closing-title">
+                        <div class="sol-closing__copy">
+                            <p class="sol-eyebrow">For every resident</p>
+                            <h2 id="cp-closing-title" class="sol-heading">Bringing City Hall to every home</h2>
+                            <p class="sol-text">
+                                The Citizen Connect Web Portal makes civic access truly inclusive by removing barriers
+                                like location, device limitations, or bureaucracy. It empowers residents to take action,
+                                stay informed, and trust the system—all while helping city leaders deliver better
+                                governance with clear, measurable results.
+                            </p>
+                            <a class="sol-button" href="/#contact">Get a free consultation</a>
+                        </div>
+                        <div class="sol-closing__media">
+                            <img src="/wp-content/uploads/2025/07/7773489_1867-1536x768.jpg" width="1536"
+                                height="768" loading="lazy" decoding="async" alt="">
+                        </div>
+                    </section>
+                </div>
+            </article>
+        </div>
     </div>
-  </div>
-  <div class="footer-wrapper" style="">
-    <footer id="main-footer" class="main-footer">
-      <div
-        data-elementor-type="footer"
-        data-elementor-id="1273"
-        class="elementor elementor-1273 elementor-location-footer"
-        data-elementor-post-type="elementor_library"
-      ></div>
-    </footer>
-  </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
 </div>
-<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

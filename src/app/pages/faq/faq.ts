@@ -2,23 +2,26 @@ import { Component, ViewEncapsulation } from '@angular/core';
 import { ElementorPage } from '../../shared/elementor-page';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageFooter } from '../../shared/page-footer/page-footer';
+import { Reveal } from '../../shared/reveal';
 
 interface FaqItem {
   question: string;
   answer: string;
 }
 
-/** The FAQ page: an intro and a list of expandable questions. */
+/** The FAQ page: a sticky intro and help card beside a list of expandable questions. */
 @Component({
   selector: 'app-faq',
   templateUrl: './faq.html',
   styleUrl: './faq.scss',
   encapsulation: ViewEncapsulation.None,
   preserveWhitespaces: true,
-  imports: [PageHeader, PageFooter],
+  imports: [PageHeader, PageFooter, Reveal],
 })
 export class Faq extends ElementorPage {
   protected readonly themeId = 'faq';
+
+  protected readonly phone = { label: '+91 992 532 2426', href: 'tel:+919925322426' };
 
   protected readonly items: FaqItem[] = [
     {

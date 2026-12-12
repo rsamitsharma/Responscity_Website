@@ -1,0 +1,73 @@
+<!-- A tall track; the stage stays pinned in the window while it scrolls past. -->
+<div #track class="fb-track">
+    <div class="fb-stage">
+        <div #area class="fb-area">
+            <!-- Touch screens: sits in the room above the book, when there is some -->
+            <p class="fb-swipe" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+                Swipe up to turn the pages
+            </p>
+
+            <div class="fb-book">
+                <!-- The page blocks under the leaves: their shadow and edges -->
+                <div class="fb-base fb-base--left" aria-hidden="true"></div>
+                <div class="fb-base fb-base--right" aria-hidden="true"></div>
+
+                @if (single()) {
+                    <div class="fb-under">
+                        @if (reach() >= leaves().length - 3) {
+                            <img [src]="lastPage()" width="849" height="1200" decoding="async"
+                                [alt]="'Page ' + pages().length + ' of ' + pages().length">
+                        }
+                    </div>
+                }
+
+                @for (leaf of leaves(); track leaf.front; let k = $index, first = $first, last = $last) {
+                    <div #leaf class="fb-leaf" [class.fb-leaf--first]="first" [class.fb-leaf--last]="last">
+                        <div class="fb-face fb-face--front">
+                            @if (k <= reach()) {
+                                <img [src]="leaf.front" width="849" height="1200" decoding="async"
+                                    [attr.fetchpriority]="first ? 'high' : null" [alt]="leaf.frontLabel">
+                            }
+                        </div>
+                        <div class="fb-face fb-face--back">
+                            @if (leaf.back && k <= reach()) {
+                                <img [src]="leaf.back" width="849" height="1200" decoding="async"
+                                    [alt]="leaf.backLabel">
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="fb-bar">
+            <div class="fb-progress" aria-hidden="true"><span></span></div>
+
+            <p class="fb-hint" aria-hidden="true">
+                <span class="fb-hint__mouse"><span></span></span>
+                Scroll to turn the pages
+            </p>
+
+            <div class="fb-nav">
+                <button class="fb-arrow" type="button" aria-label="Previous page" [disabled]="turned() === 0"
+                    (click)="goTo(turned() - 1)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                </button>
+                <span class="fb-status" aria-live="polite">{{ status() }}</span>
+                <button class="fb-arrow" type="button" aria-label="Next page"
+                    [disabled]="turned() === leaves().length" (click)="goTo(turned() + 1)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+                </button>
+            </div>
+
+            <a class="fb-download" [href]="pdf()" [attr.download]="fileName()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+                <span class="fb-download__label"><span class="fb-download__verb">Download </span>PDF</span>
+                @if (pdfSize()) {
+                    <span class="fb-download__size">{{ pdfSize() }}</span>
+                }
+            </a>
+        </div>
+    </div>
+</div>

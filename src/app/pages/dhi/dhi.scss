@@ -1,11 +1,40 @@
 /* Digital House Identification case study (route /dhi/).
-   The header and "See More" row come from the shared case-study layout, and the
-   body from the shared case-study body (shared/_case-study-body.scss).
+   The header and "More case studies" row come from the shared case-study
+   layout, and the body from the shared solution-page blocks
+   (shared/_solution-page.scss).
    Everything is nested under `.dhi-page` so it outranks the theme's global
-   `.elementor-kit-5 h1 / h2 / h4 / a` rules that still apply to every page. */
+   `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
 
-@use '../../shared/case-study-body' as *;
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
 
 .dhi-page {
-  @include case-study-body;
+  @include solution-blocks;
+
+  .dhi-body {
+    max-width: 1280px;
+    margin: 96px auto 0;
+
+    @include tablet {
+      margin-top: 72px;
+    }
+
+    @include mobile {
+      margin-top: 56px;
+    }
+  }
+
+  // Closer to the overview than a new section would be.
+  .dhi-figures {
+    margin-top: 64px;
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
+
+  // The tall night shot, cropped to the roads and their light trails.
+  .dhi-photo img {
+    object-position: 50% 62%;
+  }
 }

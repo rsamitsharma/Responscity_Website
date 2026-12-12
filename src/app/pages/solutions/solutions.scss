@@ -1,442 +1,507 @@
-/* Solutions page (route /solutions/).
-   Layout comes from Bootstrap classes in the template; this file holds only the
-   values Bootstrap has no utility for. The closing "Why choose" block is the
-   shared service-page split (shared/_service-page.scss).
-   Everything is nested under `.sol-page` so it outranks the theme's global
-   `.elementor-kit-5 h1 / h2 / h3 / h4 / a` rules that still apply to every page. */
+/* Solutions page (route /solutions/): the index of every service.
+   The intro, figures, module cards, split and closing band are the shared blocks
+   (shared/_solution-page.scss); this file holds the banner, the service cards
+   grouped by sector and the suite tabs. Everything is nested under `.sols-page`
+   so it outranks the theme's global `.elementor-kit-5 h1 / h2 / h3 / a` rules. */
 
 @use '../../shared/page-theme' as *;
-@use '../../shared/service-page' as *;
-@use '../../shared/page-title' as *;
+@use '../../shared/solution-page' as *;
 
-.sol-page {
-  @include service-page;
-  @include page-title;
+.sols-page {
+  @include solution-page;
 
-  /* ---- Page title (badge and heading: shared/_page-title.scss) ---------------------- */
-  .sol-intro {
-    @include block(800px);
-
-    padding-block: 10px calc(1vh + 10px);
-
-    @include mobile {
-      padding-block: 0 1vh;
-    }
-
-    > * {
-      padding-inline: 10px;
-
-      @include mobile {
-        padding-inline: 0;
-      }
-    }
-  }
-
-  .sol-intro__title {
-    margin-bottom: 20px;
-
-    @include mobile {
-      margin-bottom: 15px;
-    }
-  }
-
-  .sol-intro__lead {
-    margin: 0 0 20px;
-    font-size: 18px;
-    line-height: 1.5;
-    color: $muted;
-
-    @include mobile {
-      margin-bottom: 15px;
-      font-size: 14px;
-    }
-  }
-
-  // Full bleed on tablet, 15px in on phones.
-  .sol-image {
-    max-width: 1280px;
-    height: calc(36vh + 20px);
-    margin-inline: auto;
-    border-radius: 4px;
-    background: url('/wp-content/uploads/2025/07/Home-Page.png') center / cover no-repeat;
-
-    @include tablet {
-      border-radius: 0;
-    }
-
-    @include mobile {
-      height: calc(25vh + 20px);
-      margin-inline: $phone-gutter;
-    }
-  }
-
-  /* ---- Headings --------------------------------------------------------------------- */
-  // Below the image: 80px, an empty 1px row, then 80px (50px tablet, 0 phones).
-  .sol-heading {
-    @include block(1280px);
-
-    margin-top: 161px;
-
-    @include tablet {
-      margin-top: 131px;
-    }
-
-    @include mobile {
-      margin-top: 31px;
-    }
-  }
-
-  // A third of the row on tablet, as on the live site.
-  .sol-heading__title {
-    @include section-heading;
-
-    width: 45%;
-
-    @include tablet {
-      width: calc(100% / 3);
-    }
-
-    @include mobile {
-      width: 100%;
-      margin-bottom: 0;
-    }
-  }
-
-  // Includes the 100px under the service cards and a 7px spacer row.
-  .sol-heading--modules {
-    margin-top: 207px;
-
-    @include tablet {
-      margin-top: 87px;
-    }
-  }
-
-  .sol-heading__text {
-    width: 45%;
-    margin: 40px 0 16px 9.332%;
-    font-size: 16px;
-    line-height: 1.4;
-    color: $muted;
-
-    @include tablet {
-      display: none;
-    }
-  }
-
-  /* ---- Two lines of introduction (tablet and up) ------------------------------------ */
-  // Both lines keep the 567px width they have on desktop. On tablet (where the
-  // live site lets them run off the screen) they stack instead.
-  .sol-lead {
-    @include block(1280px);
-
-    position: relative;
-    margin-block: 40px 80px;
-    padding-block: 40px 80px;
-
-    @include tablet {
-      margin-bottom: 40px;
-      padding-bottom: 40px;
-    }
-
-    p {
-      width: 567px;
-      margin: 0 0 20px;
-      font-size: 20px;
-      line-height: 1.5;
-      color: $muted;
-
-      @include tablet {
-        width: auto;
-        max-width: 567px;
-      }
-    }
-  }
-
-  // Starts 30px into the third column (54.332% of the row; two thirds on tablet).
-  .sol-lead__second {
-    position: absolute;
-    top: 40px;
-    left: calc(60px + (100% - 60px) * 0.54332);
-
-    @include tablet {
-      position: static;
-    }
-  }
-
-  /* ---- Service cards ---------------------------------------------------------------- */
-  // The bottom padding adds to the last row's 30px.
-  .sol-services {
-    padding: 100px 30px;
-    background-image: linear-gradient(180deg, #afc6e6 0%, #e9e6ef 100%);
-
-    @include tablet {
-      padding-block: 30px 40px;
-    }
-
-    @include mobile {
-      padding: 40px $phone-gutter 30px;
-    }
-  }
-
-  .sol-services__row {
-    gap: 30px;
-    max-width: 1280px;
-    min-height: 290px;
-    margin: 0 auto 30px;
-
-    @include mobile {
-      flex-direction: column;
-      gap: 0;
-    }
-  }
-
-  .sol-card {
-    flex: 0 0 calc((100% - 60px) / 3);
-    padding-bottom: 15px;
-    border-radius: 4px;
-    background-color: #fff;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: 4px 4px 14px 1px rgb(0 0 0 / 15%);
-    }
-
-    // Stacked on phones, 30px apart; the third card has no gap of its own.
-    @include mobile {
-      flex-basis: auto;
-      margin-bottom: 30px;
-
-      &:nth-child(3) {
-        margin-bottom: 0;
-      }
-    }
-  }
-
-  .sol-card__body {
-    margin-bottom: 15px;
-    padding: 20px 30px 10px;
-    color: inherit;
-
-    @include mobile {
-      padding-inline: 20px;
-    }
-
-    &:hover .sol-card__title {
-      color: $accent;
-    }
-  }
-
-  // Icons sit on a text line, as the live icons did.
-  .sol-card__icon {
-    margin-bottom: 15px;
-
-    i {
-      display: inline-block;
-      width: 65px;
-      height: 65px;
-      overflow: hidden;
-      font-size: 65px;
-      line-height: 65px;
-      text-align: center;
-      color: $accent;
-    }
-  }
-
-  .sol-card__title {
-    margin: 0 0 15px;
-    font-family: var(--rc-font-heading);
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: $ink;
-    transition: color 0.3s;
-
-    @include tablet {
-      font-size: 22px;
-    }
-
-    @include mobile {
-      font-size: 18px;
-      line-height: 1.4;
-    }
-  }
-
-  .sol-card__text {
-    font-size: 14px;
-    line-height: 1.4;
-    color: #3f444b;
-  }
-
-  .sol-card__footer {
-    padding: 15px 30px 0;
-    border-top: 1px solid $border;
-
-    @include mobile {
-      padding-inline: 20px;
-    }
-  }
-
-  .sol-card__more {
-    @include text-link;
-  }
-
-  /* ---- Module groups ---------------------------------------------------------------- */
-  .sol-group {
-    max-width: 1300px;
-    margin: 70px auto 0;
-    padding-inline: 10px;
-
-    @include mobile {
-      margin-top: 40px;
-    }
-  }
-
-  .sol-heading--modules + .sol-group {
-    margin-top: 138px;
-
-    @include mobile {
-      margin-top: 20px;
-    }
-  }
-
-  .sol-group + .sol-group + .sol-group {
-    margin-top: 105px;
-
-    @include mobile {
-      margin-top: 40px;
-    }
-  }
-
-  .sol-group__title {
+  /* ---- The city picture, with the figures card over its lower edge ------------------ */
+  .sols-banner {
     margin: 0;
-    padding: 10px 0 25px;
-    font-family: var(--rc-font-heading);
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: #919191;
+    aspect-ratio: 16 / 5;
+    border-radius: $radius-lg;
+    background-color: $navy;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 40%;
+    }
 
     @include tablet {
-      font-size: 22px;
+      aspect-ratio: 16 / 7;
     }
 
     @include mobile {
-      font-size: 18px;
-      line-height: 1.4;
-      text-align: center;
+      aspect-ratio: 4 / 3;
+      border-radius: $radius;
     }
   }
 
-  .sol-group__grid {
-    padding-block: 10px;
+  .sols-figures {
+    position: relative;
+    margin: -64px 32px 0;
+
+    // "1.5 lakh+" stays on one line.
+    .sol-stat dd {
+      font-size: clamp(32px, 3vw, 44px);
+      white-space: nowrap;
+    }
+
+    @include tablet {
+      margin: 20px 0 0;
+    }
   }
 
-  .sol-module {
-    width: calc(100% / 3);
-    padding: 10px;
+  /* ---- Services, by sector ---------------------------------------------------------- */
+  .sols-services {
+    scroll-margin-top: 120px;
+  }
+
+  .sols-services__head {
+    margin-bottom: 16px;
+  }
+
+  .sols-sector {
+    margin-top: 56px;
 
     @include mobile {
-      width: 100%;
+      margin-top: 44px;
     }
   }
 
-  .sol-module__body {
-    gap: 15px;
+  // A hairline, then the number and name, with a line on what the sector covers in
+  // the same columns as the section's heading and text above.
+  .sols-sector__head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: baseline;
+    gap: 8px 80px;
+    margin-bottom: 24px;
+    padding-top: 24px;
+    border-top: 1px solid $line;
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @include mobile {
+      margin-bottom: 20px;
+      padding-top: 20px;
+    }
   }
 
-  .sol-module__icon {
-    display: block;
-    align-self: center;
+  .sols-sector__name {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
   }
 
-  .sol-module__title {
-    margin: 0.6em 0 0.3em;
+  .sols-sector__index {
+    flex: none;
     font-family: var(--rc-font-heading);
-    font-size: 24px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.2;
-    color: $heading;
-
-    @include tablet {
-      line-height: 1.1;
-    }
-
-    &--flush {
-      margin-bottom: 0;
-    }
+    font-variant-numeric: tabular-nums;
+    color: rgba($navy, 0.35);
   }
 
-  // 14px text on the 16px text's line height; keeps its forced line breaks.
-  .sol-module__text {
+  .sols-sector__title {
     margin: 0;
-    white-space: pre-line;
-    font-size: 14px;
-    line-height: 22.4px;
-    color: $muted;
+    font-family: var(--rc-font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: $navy;
 
     @include mobile {
-      line-height: 24px;
+      font-size: 21px;
     }
   }
 
-  /* ---- Why choose us ---------------------------------------------------------------- */
-  // Follows a 141px spacer row.
-  .sol-why {
-    margin-top: 141px;
-
-    @include tablet {
-      margin-top: 201px;
-    }
+  .sols-sector__text {
+    margin: 0;
+    font-family: var(--rc-font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: $copy;
 
     @include mobile {
-      margin-top: 60px;
+      font-size: 15px;
     }
+  }
 
-    .svc-split__copy {
-      width: 47%;
-      padding-right: 50px;
+  .sols-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
-      @include tablet {
-        width: 50%;
-        padding-right: 30px;
-      }
+    // A sector of four: one row of four on desktop, two by two on tablet.
+    &--4 {
+      @include desktop {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
 
-      @include mobile {
-        width: 100%;
-        padding-right: 0;
-      }
-
-      // The copy ends with an empty line.
-      p {
-        margin-bottom: calc(1lh + 47px);
-
-        @include tablet {
-          margin-bottom: calc(1lh + 37px);
+        .sols-card {
+          padding: 24px;
         }
       }
     }
 
-    .svc-split__photo {
-      width: 53%;
-      background: url('/wp-content/uploads/2025/07/71994a_8e7fc45fdf524b28b1b0126bf05c68c9mv2.png') center / cover
-        no-repeat;
+    // Two across, the odd one out the full width of the row.
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
 
-      @include tablet {
-        width: 50%;
+      > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
       }
+    }
 
-      @include mobile {
-        width: 100%;
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+
+  // The title's link covers the whole card; the case-study link sits above it.
+  .sols-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 28px;
+    border: 1px solid $line;
+    border-radius: 20px;
+    background-color: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s $ease;
+
+    &:hover {
+      border-color: transparent;
+      box-shadow: $shadow-hover;
+      transform: translateY(-4px);
+    }
+
+    &:has(.sols-card__link:focus-visible) {
+      outline: 2px solid $accent;
+      outline-offset: 3px;
+    }
+
+    @include mobile {
+      padding: 22px 20px;
+      border-radius: $radius;
+    }
+  }
+
+  .sols-card__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 28px;
+    border-radius: 14px;
+    background-color: $accent-soft;
+    transition: background-color 0.3s;
+
+    span {
+      width: 30px;
+      height: 30px;
+      background-color: $accent;
+      mask: var(--icon) center / contain no-repeat;
+      transition: background-color 0.3s;
+    }
+
+    @include mobile {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+
+      span {
+        width: 26px;
+        height: 26px;
       }
     }
   }
 
-  .sol-end {
-    height: 1px;
-    margin-block: 100px;
+  .sols-card:hover .sols-card__icon {
+    background-color: $navy;
+
+    span {
+      background-color: #fff;
+    }
+  }
+
+  .sols-card__title {
+    margin: 0 0 10px;
+    font-family: var(--rc-font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: $navy;
+
+    @include mobile {
+      font-size: 18px;
+    }
+  }
+
+  .sols-card__link {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    &:hover {
+      color: inherit;
+    }
+  }
+
+  .sols-card__text {
+    margin: 0;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: $copy;
+  }
+
+  // Pinned to the bottom so the cards in a row line up.
+  .sols-card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  // As tall as the case-study pill, so it sits at the same height with or without one.
+  .sols-card__more {
+    @include arrow-link;
+    min-height: 32px;
+  }
+
+  .sols-card:hover .sols-card__more::after {
+    transform: translateX(4px);
+  }
+
+  .sols-card__case {
+    position: relative;
+    z-index: 1;
+    padding: 7px 14px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background-color: $surface;
+    font-family: var(--rc-font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $navy;
+    text-decoration: none;
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+
+    &:hover {
+      border-color: $navy;
+      background-color: $navy;
+      color: #fff;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: 2px;
+    }
+  }
+
+  /* ---- The suites' modules, one suite at a time ------------------------------------ */
+  // The heading on the left, the suite tabs level with its last line.
+  .sols-suites__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px 48px;
+
+    > div:first-child {
+      max-width: 620px;
+    }
+
+    .sol-heading {
+      margin-bottom: 16px;
+    }
+  }
+
+  .sols-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background-color: #fff;
+    box-shadow: $shadow;
+
+    @include mobile {
+      display: flex;
+      gap: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  .sols-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-family: var(--rc-font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $copy;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s;
+
+    &:hover {
+      color: $navy;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: 2px;
+    }
+
+    &[aria-selected='true'] {
+      background-color: $navy;
+      color: #fff;
+    }
+
+    @include mobile {
+      padding: 10px 14px;
+      border: 1px solid $line;
+      background-color: #fff;
+      font-size: 14px;
+
+      &[aria-selected='true'] {
+        border-color: $navy;
+      }
+    }
+  }
+
+  .sols-tab__count {
+    display: grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding-inline: 6px;
+    border-radius: 999px;
+    background-color: $accent-soft;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: $navy;
+  }
+
+  .sols-tab[aria-selected='true'] .sols-tab__count {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  .sols-panel {
+    border-radius: 20px;
+
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: 6px;
+    }
+
+    &:not([hidden]) {
+      animation: sols-panel-in 0.4s $ease;
+    }
+  }
+
+  .sols-modules {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    .sol-module {
+      grid-template-columns: 64px minmax(0, 1fr);
+      height: 100%;
+    }
+
+    .sol-module__title {
+      font-size: 18px;
+    }
 
     @include tablet {
-      margin-block: 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
     }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+
+      .sol-module {
+        grid-template-columns: 52px minmax(0, 1fr);
+      }
+    }
+  }
+
+  /* ---- Why Responscity --------------------------------------------------------------- */
+  .sols-why {
+    .sol-actions {
+      margin-top: 32px;
+    }
+  }
+
+  .sols-reasons {
+    margin-top: 28px;
+
+    strong {
+      font-weight: 600;
+      color: $navy;
+    }
+
+    .sol-checklist__item {
+      font-family: var(--rc-font-body);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: $copy;
+    }
+  }
+}
+
+@keyframes sols-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sols-page .sols-panel:not([hidden]) {
+    animation: none;
   }
 }

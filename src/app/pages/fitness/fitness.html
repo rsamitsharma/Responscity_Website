@@ -1,0 +1,252 @@
+<div id="top"></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
+<div id="page" class="main-container">
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
+        </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
+            <article class="fit-page">
+                <div class="sol-inner">
+                    <!-- Intro, then the club's website on a desktop with its member app beside it -->
+                    <header class="sol-intro" appReveal="fadeInUp">
+                        <p class="sol-eyebrow">Sports &amp; fitness</p>
+                        <h1 class="sol-title">Gym &amp; Fitness Club Management</h1>
+                        <p class="sol-lead">
+                            Responscity builds the digital side of gyms, sports clubs and academies: the system that
+                            runs the club, the app its members carry and the website they find it on. For Athletica
+                            Fitness, a multi-sport club in Surat, we built a personalised gym management system and a
+                            member app for Android and iOS, and we designed and developed its website,
+                            athletica.fitness.
+                        </p>
+                        <div class="sol-actions">
+                            <a class="sol-button" href="/#contact">Get a free consultation</a>
+                            <a class="sol-button sol-button--outline" href="https://www.athletica.fitness/"
+                                target="_blank" rel="noopener">
+                                Visit athletica.fitness
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M7 17 17 7M8 7h9v9" />
+                                </svg>
+                                <span class="fit-sr">(opens in a new tab)</span>
+                            </a>
+                        </div>
+                    </header>
+
+                    <figure class="sol-showcase fit-showcase" appReveal="fadeInUp" [revealDelay]="100">
+                        <div class="fit-screens">
+                            <img class="fit-screens__desktop" src="/images/athletica/website.jpg" width="1440"
+                                height="900" fetchpriority="high" decoding="async"
+                                alt="The home page of athletica.fitness: the club’s outdoor pool under the line “Work pays off, feel proud”">
+                            <img class="fit-screens__phone" src="/images/athletica/app-home.jpg" width="366"
+                                height="800" loading="lazy" decoding="async"
+                                alt="The home screen of the Athletica member app: the member’s package and gym streak">
+                        </div>
+                    </figure>
+
+                    <!-- Why a club needs it -->
+                    <section class="sol-section sol-pair" aria-labelledby="fit-why-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Why it matters</p>
+                            <h2 id="fit-why-title" class="sol-heading">One club, fifteen ways to train</h2>
+                        </div>
+                        <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
+                            Athletica runs a gym floor, a swimming pool, badminton, squash and table tennis, group
+                            classes from HIIT and CrossFit to Zumba, Pilates and aqua aerobics, martial arts including
+                            Karate, MMA and Kudo, and a sauna, ice bath and jacuzzi for recovery. Each has its own
+                            timings, batches, coaches and plans. The website puts all of it in one clear place, so a
+                            member can find what they need in a few taps and a visitor can go from curious to
+                            enquiring without picking up the phone.
+                        </p>
+                    </section>
+
+                    <!-- What the website does: the introduction stays put while the list scrolls past -->
+                    <section class="sol-section sol-suite" aria-labelledby="fit-modules-title">
+                        <div class="sol-suite__intro" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">The website</p>
+                            <h2 id="fit-modules-title" class="sol-heading">What the website does</h2>
+                            <p class="sol-text">
+                                Everything a member looks for, and everything that turns a visitor into a member.
+                            </p>
+                        </div>
+
+                        <ol class="sol-modules">
+                            @for (module of modules; track module.title; let i = $index) {
+                                <li class="sol-module" appReveal="fadeInUp">
+                                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of module.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h3 class="sol-module__title">{{ module.title }}</h3>
+                                        <p class="sol-module__text">{{ module.text }}</p>
+                                    </div>
+                                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- Joining: the visitor's path beside the membership plans -->
+                    <section class="sol-section sol-split fit-join" aria-labelledby="fit-join-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Joining</p>
+                            <h2 id="fit-join-title" class="sol-heading">From first look to first session</h2>
+                            <p class="sol-text">
+                                The site is laid out around the questions a new member asks, in the order they ask
+                                them, and ends each one with a way to join.
+                            </p>
+                            <ol class="sol-checklist fit-steps">
+                                @for (step of steps; track step; let i = $index) {
+                                    <li class="sol-checklist__item">
+                                        <span class="sol-checklist__check" aria-hidden="true">{{ i + 1 }}</span>
+                                        {{ step }}
+                                    </li>
+                                }
+                            </ol>
+                        </div>
+
+                        <figure class="fit-plans" appReveal="fadeInUp" [revealDelay]="150">
+                            <img src="/images/athletica/membership.jpg" width="1260" height="640" loading="lazy"
+                                decoding="async"
+                                alt="Athletica’s membership plans for gym, swimming and MMA sessions, from a one-day pass to a full year, each with a Join now button">
+                        </figure>
+                    </section>
+
+                    <!-- The member app: the store links, four screens on a soft panel, then what it does -->
+                    <section class="sol-section fit-app" aria-labelledby="fit-app-title">
+                        <div class="sol-pair">
+                            <div appReveal="fadeInUp">
+                                <p class="sol-eyebrow">The member app</p>
+                                <h2 id="fit-app-title" class="sol-heading">The club in every member’s pocket</h2>
+                            </div>
+                            <div appReveal="fadeInUp" [revealDelay]="150">
+                                <p class="sol-text">
+                                    Members carry the club with them in Athletica’s own app, which we built for Android
+                                    and iOS. They sign in with a code sent on WhatsApp and find their package, attendance,
+                                    bookings and progress in one place, and the club’s staff run events from the same
+                                    app.
+                                </p>
+                                <div class="fit-stores">
+                                    <a class="fit-store" [href]="playStoreUrl" target="_blank" rel="noopener">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"
+                                            aria-hidden="true">
+                                            <path
+                                                d="M5 3.4v17.2a.9.9 0 0 0 1.36.78l14.86-8.6a.9.9 0 0 0 0-1.56L6.36 2.62A.9.9 0 0 0 5 3.4z" />
+                                        </svg>
+                                        <span class="fit-store__label">
+                                            <span class="fit-store__small">Get it on</span>
+                                            Google Play
+                                        </span>
+                                        <span class="fit-sr">(opens in a new tab)</span>
+                                    </a>
+                                    <a class="fit-store" [href]="appStoreUrl" target="_blank" rel="noopener">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"
+                                            aria-hidden="true">
+                                            <path
+                                                d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
+                                        </svg>
+                                        <span class="fit-store__label">
+                                            <span class="fit-store__small">Download on the</span>
+                                            App Store
+                                        </span>
+                                        <span class="fit-sr">(opens in a new tab)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul class="fit-phones" aria-label="Screens from the Athletica member app">
+                            @for (screen of screens; track screen.src; let i = $index) {
+                                <li class="fit-phone" appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <img [src]="screen.src" width="366" height="800" loading="lazy" decoding="async"
+                                        [alt]="screen.alt">
+                                    <p class="fit-phone__caption">{{ screen.caption }}</p>
+                                </li>
+                            }
+                        </ul>
+
+                        <ul class="fit-features">
+                            @for (feature of appFeatures; track feature.title; let i = $index) {
+                                <li class="fit-feature" appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <span class="fit-feature__icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of feature.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <h3 class="fit-feature__title">{{ feature.title }}</h3>
+                                    <p class="fit-feature__text">{{ feature.text }}</p>
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- At a glance: the key numbers, then what the club gets -->
+                    <section class="sol-section sol-panel" aria-labelledby="fit-results-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow sol-eyebrow--light">At a glance</p>
+                            <h2 id="fit-results-title" class="sol-panel__title">What the club gets</h2>
+                        </div>
+
+                        <dl class="sol-stats" appReveal="fadeInUp" [revealDelay]="100">
+                            @for (stat of stats; track stat.label) {
+                                <div class="sol-stat">
+                                    <dt>{{ stat.label }}</dt>
+                                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                                </div>
+                            }
+                        </dl>
+
+                        <ul class="sol-results">
+                            @for (result of results; track result; let i = $index) {
+                                <li class="sol-result" appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <span class="sol-result__check" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M5 12.5l4.5 4.5L19 7.5" />
+                                        </svg>
+                                    </span>
+                                    {{ result }}
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- Contact -->
+                    <section class="sol-section sol-talk sol-talk--wide" appReveal="fadeInUp"
+                        aria-labelledby="fit-talk-title">
+                        <div>
+                            <h2 id="fit-talk-title" class="sol-talk__title">Running a gym, sports club or academy?</h2>
+                            <p class="sol-talk__text">
+                                Tell us how your club runs, and we’ll show you what we would build for it.
+                            </p>
+                        </div>
+                        <a class="sol-talk__button" href="/#contact">Let’s talk</a>
+                    </section>
+                </div>
+            </article>
+        </div>
+    </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
+</div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

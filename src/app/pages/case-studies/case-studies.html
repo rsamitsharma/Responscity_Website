@@ -8,48 +8,49 @@
         </div>
         <div id="main" role="main" class="vamtam-main layout-full">
             <article class="cs-page">
-                <!-- Page intro -->
-                <header class="cs-intro text-center">
-                    <div class="cs-intro__badge d-table mx-auto rounded">
-                        <span class="text-uppercase fw-semibold">Case studies</span>
-                    </div>
-                    <h1 class="cs-intro__title fw-semibold">Featured case studies</h1>
-                </header>
-
-                <!-- Case studies grid -->
-                <section class="cs-grid">
-                    <div class="cs-grid__inner">
-                        <div class="row row-cols-1 row-cols-md-3" role="list">
-                            @for (study of studies; track study.url) {
-                                <div class="col" role="listitem">
-                                    <article class="cs-card d-flex flex-column h-100">
-                                        <a class="cs-card__image d-block" [href]="study.url" tabindex="-1">
-                                            <img class="w-100 h-auto object-fit-cover" [src]="study.image.src"
-                                                [width]="study.image.width" [height]="study.image.height"
-                                                [attr.srcset]="study.image.srcset ?? null"
-                                                [attr.sizes]="study.image.sizes ?? null"
-                                                [attr.loading]="study.image.lazy ? 'lazy' : null"
-                                                [attr.fetchpriority]="study.image.priority ? 'high' : null"
-                                                decoding="async" alt="">
-                                        </a>
-                                        <div class="cs-card__category d-flex text-uppercase fw-semibold">
-                                            <a href="/category/uncategorized/" rel="category tag">{{ study.category }}</a>
-                                        </div>
-                                        <div class="cs-card__text d-flex flex-column flex-grow-1">
-                                            <h3 class="cs-card__title fw-semibold"><a [href]="study.url">{{ study.title }}</a></h3>
-                                            <p class="cs-card__excerpt flex-grow-1">{{ study.excerpt }}</p>
-                                            <div>
-                                                <a class="cs-card__more fw-semibold" [href]="study.url"
-                                                    [attr.aria-label]="'Read more about ' + study.title"
-                                                    tabindex="-1">Learn more</a>
-                                            </div>
-                                        </div>
-                                    </article>
+                <div class="cs-inner">
+                    <!-- Page intro beside the key figures -->
+                    <header class="cs-intro">
+                        <div appReveal="fadeInUp">
+                            <p class="cs-eyebrow">Case studies</p>
+                            <h1 class="cs-title">Solutions that deliver. Results that matter.</h1>
+                            <p class="cs-lead">
+                                How cities, industrial hubs, sports federations and clubs use our platforms for
+                                disaster response, digital governance, tournaments and member services.
+                            </p>
+                        </div>
+                        <dl class="cs-stats" appReveal="fadeInUp" [revealDelay]="150">
+                            @for (stat of stats; track stat.label) {
+                                <div class="cs-stat">
+                                    <dt>{{ stat.label }}</dt>
+                                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
                                 </div>
                             }
-                        </div>
-                    </div>
-                </section>
+                        </dl>
+                    </header>
+
+                    <!-- Photo cards: one large story, two stacked beside it, the rest in pairs -->
+                    <ul class="cs-grid">
+                        @for (study of studies; track study.url; let i = $index; let first = $first) {
+                            <li appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                <a class="cs-card" [class.cs-card--feature]="first" [href]="study.url">
+                                    <img class="cs-card__photo" [src]="study.image.src" [width]="study.image.width"
+                                        [height]="study.image.height" [attr.srcset]="study.image.srcset ?? null"
+                                        [attr.sizes]="study.image.srcset ? '(max-width: 767px) 100vw, 640px' : null"
+                                        [attr.loading]="study.image.lazy ? 'lazy' : null"
+                                        [attr.fetchpriority]="study.image.priority ? 'high' : null" decoding="async"
+                                        [style.object-position]="study.image.position ?? null" alt="">
+                                    <span class="cs-card__body">
+                                        <span class="cs-card__topic">{{ study.topic }}</span>
+                                        <h2 class="cs-card__title">{{ study.title }}</h2>
+                                        <span class="cs-card__excerpt">{{ study.excerpt }}</span>
+                                        <span class="cs-card__more">Read case study</span>
+                                    </span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
             </article>
         </div>
     </div>

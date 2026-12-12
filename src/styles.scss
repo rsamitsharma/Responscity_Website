@@ -48,7 +48,7 @@ $container-max-widths: (
   xxl: 1280px,
 );
 
-$primary: #010ed0; // --e-global-color-vamtam_accent_1
+$primary: #23262d; // $accent in shared/_page-theme.scss (also --e-global-color-vamtam_accent_1)
 $border-radius: 4px;
 $border-radius-sm: 4px;
 
@@ -106,26 +106,13 @@ $utilities: map-merge(
 @import 'bootstrap/scss/dropdown';
 @import 'bootstrap/scss/utilities/api';
 
-/* ---------------------------------------------------------------------------
-   Brand values as Bootstrap variables.
 
-   Every number here was read off the rendered header before it was converted
-   (getComputedStyle, so the --e-global-color-vamtam_* chain is already
-   resolved). Setting Bootstrap's own custom properties means the navbar and
-   buttons below carry the Responscity look without a single new CSS class.
-
-   The site declares Inter / Inter Tight but deliberately never loads them (they
-   404 on live), so both resolve to the system sans-serif. Declared the same way
-   here so the fallback matches.
---------------------------------------------------------------------------- */
 :root {
   --rc-ink: #242627;
   --rc-font-heading: 'Inter Tight', sans-serif;
   --rc-font-body: 'Inter', sans-serif;
 
-  /* Navbar: 70px tall, white, items in Inter Tight 16/1.2 500 with the theme's
-     20px/5px padding and 11px gap either side (--e-nav-menu-horizontal-menu-item-margin
-     was calc(22px / 2)). */
+
   --bs-navbar-padding-y: 0;
   --bs-navbar-padding-x: 0;
   --bs-navbar-color: var(--rc-ink);
@@ -151,11 +138,7 @@ $utilities: map-merge(
   --bs-dropdown-spacer: 6px;
 }
 
-/* ---------------------------------------------------------------------------
-   Elementor Responsive Grid Fallbacks
-   Since Elementor's core frontend CSS is absent, these rules ensure that the
-   Elementor columns wrap and stack correctly on tablet and mobile screens.
---------------------------------------------------------------------------- */
+
 .elementor-container {
   display: flex;
   flex-wrap: wrap;
@@ -208,11 +191,7 @@ $utilities: map-merge(
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Buttons: the theme's button, expressed through Bootstrap's own .btn variables.
-   14px Inter Tight on a 4px-radius block; padding steps down on tablet and
-   phone exactly as the theme's did.
---------------------------------------------------------------------------- */
+
 .btn {
   --bs-btn-font-family: var(--rc-font-heading);
   --bs-btn-font-size: 14px;
@@ -262,9 +241,9 @@ $utilities: map-merge(
   --bs-btn-active-color: #fff;
 }
 
-/* Pale blue, turning solid blue on hover ("Why to choose us"). */
+/* Pale grey, turning solid charcoal on hover ("Why to choose us"). */
 .btn-soft {
-  --bs-btn-bg: #dee0ff;
+  --bs-btn-bg: #eef0f2;
   --bs-btn-color: #{$primary};
   --bs-btn-hover-bg: #{$primary};
   --bs-btn-hover-color: #fff;
@@ -272,9 +251,9 @@ $utilities: map-merge(
   --bs-btn-active-color: #fff;
 }
 
-/* Pale blue on dark cards, turning white on hover ("Partners & Clients"). */
+/* Pale grey on dark cards, turning white on hover ("Partners & Clients"). */
 .btn-pale {
-  --bs-btn-bg: #dee0ff;
+  --bs-btn-bg: #eef0f2;
   --bs-btn-color: #{$primary};
   --bs-btn-hover-bg: #fff;
   --bs-btn-hover-color: #242627;
@@ -282,15 +261,32 @@ $utilities: map-merge(
   --bs-btn-active-color: #242627;
 }
 
-/* Grey pill, turning pale blue on hover. */
+/* Grey pill, turning a shade darker on hover. */
 .btn-pill {
   --bs-btn-bg: #f5f5f5;
   --bs-btn-color: #242627;
-  --bs-btn-hover-bg: #dee0ff;
+  --bs-btn-hover-bg: #e7e8ea;
   --bs-btn-hover-color: #242627;
-  --bs-btn-active-bg: #dee0ff;
+  --bs-btn-active-bg: #e7e8ea;
   --bs-btn-active-color: #242627;
   --bs-btn-border-radius: 100px;
+}
+
+/* ---------------------------------------------------------------------------
+   The site's charcoal palette (shared/_page-theme.scss) in place of the old
+   theme's blue and navy, for the vendor styles that still read the theme's
+   colour variables (links, buttons, Elementor globals). `body.elementor-kit-5`
+   outranks the bundles' `.elementor-kit-5` and `body` rules.
+--------------------------------------------------------------------------- */
+body.elementor-kit-5 {
+  --e-global-color-vamtam_accent_1: #23262d;
+  --e-global-color-vamtam_accent_4: #eef0f2;
+  --e-global-color-vamtam_sticky_header_bg_color: #23262d;
+  --e-global-color-a9cf77f: #0f1115;
+  --vamtam-body-link-hover: #4b4e55;
+  --vamtam-body-link-active: #4b4e55;
+  --vamtam-btn-bg-color: #23262d;
+  --vamtam-btn-hover-bg-color: #0f1115;
 }
 
 /* ---------------------------------------------------------------------------

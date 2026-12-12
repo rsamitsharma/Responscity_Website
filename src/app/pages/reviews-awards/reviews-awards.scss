@@ -1,12 +1,17 @@
-/* Partners & Clients page (route /reviews-awards/).
-   Layout comes from Bootstrap classes in reviews-awards.html; this file holds
-   only the values Bootstrap has no utility for (brand colours, exact sizes,
-   breakpoints). Everything is nested under `.ra-page` so it outranks the
-   theme's global `.elementor-kit-5 h1 / h2 / h6` rules that still apply. */
+/* Partners & Clients page (route /reviews-awards/): intro over the office photo,
+   client logos on a soft panel, partner logos, then testimonials. Everything is
+   nested under `.ra-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
 
 @use '../../shared/page-theme' as *;
 
+$logo-gap: 16px;
+
 .ra-page {
+  @include soft-page(120px);
+
+  // Bootstrap assumes border-box sizing, which normally comes from its
+  // Reboot — left out of this project (see styles.scss).
   &,
   *,
   *::before,
@@ -14,408 +19,396 @@
     box-sizing: border-box;
   }
 
-  // Standard block: content up to $width wide, 30px gutters ($phone-gutter on phones).
-  @mixin block($width) {
-    display: flow-root;
-    max-width: calc(#{$width} + 60px);
+  .ra-inner {
+    position: relative;
+    max-width: 1280px;
     margin-inline: auto;
-    padding-inline: 30px;
-
-    @include mobile {
-      max-width: none;
-      padding-inline: $phone-gutter;
-    }
   }
 
-  .ra-badge {
-    @include badge;
-
-    display: table;
-    margin-bottom: 20px;
-
-    @include mobile {
-      margin-bottom: 15px;
-    }
+  /* ---- Shared ----------------------------------------------------------------------- */
+  .ra-eyebrow {
+    @include eyebrow;
   }
 
   .ra-heading {
-    @include section-heading;
+    @include title;
+    max-width: 720px;
+    text-transform: none;
   }
 
-  /* ---- Intro: badge, headline and banner image -------------------------------- */
-  .ra-intro {
-    padding: calc(5vh + 30px) 40px 10px;
+  .ra-text {
+    max-width: 560px;
+    margin: 14px 0 0;
+    font-family: var(--rc-font-body);
+    font-size: 17px;
+    line-height: 1.65;
+    color: $copy;
 
     @include mobile {
-      padding: 30px $phone-gutter 10px;
+      font-size: 16px;
     }
   }
 
-  .ra-intro__badge {
-    padding: 4px 9px 6px;
-    background-color: $panel;
+  .ra-section {
+    margin-top: 128px;
 
-    span {
-      font-family: var(--rc-font-heading);
-      font-size: 10px;
-      line-height: 17px;
-      letter-spacing: 1px;
-      color: $badge-text;
+    @include tablet {
+      margin-top: 96px;
     }
+
+    @include mobile {
+      margin-top: 72px;
+    }
+  }
+
+  // Heading on the left; a count or the Clutch badge on the right.
+  .ra-section__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 32px;
+    margin-bottom: 40px;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+  }
+
+  .ra-count {
+    flex: none;
+    padding: 7px 14px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background-color: #fff;
+    font-family: var(--rc-font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $navy;
+  }
+
+  /* ---- Intro ------------------------------------------------------------------------ */
+  .ra-intro {
+    max-width: 900px;
+    margin-bottom: 48px;
+
+    @include mobile {
+      margin-bottom: 32px;
+    }
+  }
+
+  .ra-title {
+    @include title;
+    font-size: clamp(36px, 4.2vw, 56px);
+    line-height: 1.08;
+    text-transform: none;
+  }
+
+  .ra-lead {
+    @include lead;
+    max-width: 720px;
+    margin-top: 20px;
   }
 
   .ra-hero {
-    @include block(800px);
+    margin: 0;
+    aspect-ratio: 21 / 9;
+    border-radius: $radius-lg;
+    background-color: $surface;
+    box-shadow: $shadow;
+    overflow: hidden;
 
-    padding-block: 10px calc(1vh + 10px);
-
-    @include mobile {
-      padding-block: 0 1vh;
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
-  }
-
-  .ra-hero__title {
-    margin: 0 10px 20px;
-    font-family: var(--rc-font-heading);
-    font-size: 60px;
-    line-height: 1;
-    letter-spacing: -1px;
-    color: $heading;
 
     @include tablet {
-      font-size: 35px;
+      aspect-ratio: 16 / 9;
     }
 
     @include mobile {
-      margin: 0 0 15px;
-      font-size: 30px;
+      aspect-ratio: 4 / 3;
+      border-radius: $radius;
     }
   }
 
-  .ra-band {
-    max-width: 1280px;
-    height: calc(36vh + 20px);
-    margin-inline: auto;
-    border-radius: 4px;
-    background: url('/wp-content/uploads/2025/07/71994a_bfc7609cfa0f40bbb248ee5d2d8e7e51mv2.png') center / cover
-      no-repeat;
-
-    @include tablet {
-      border-radius: 0;
-    }
-
-    @include mobile {
-      height: calc(25vh + 20px);
-      margin-inline: $phone-gutter;
-    }
-  }
-
-  .ra-statement {
-    @include block(800px);
-
-    margin-block: 80px 60px;
-
-    @include mobile {
-      margin-block: 30px 15px;
-    }
-
-    p {
-      margin: 0 0 20px;
-      font-size: 20px;
-      line-height: 1.5;
-      color: $ink;
-    }
-  }
-
-  /* ---- Clients and partners ----------------------------------------------------------- */
+  /* ---- Logo tiles (clients and partners) -------------------------------------------- */
   .ra-clients {
-    padding: 60px 30px;
-    background-image: linear-gradient(240deg, #afc6e6 0%, #e9e6ef 100%);
+    position: relative;
+    padding: 64px;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background:
+      radial-gradient(60% 70% at 100% 0%, rgba($accent, 0.1), transparent 70%),
+      $surface;
+    overflow: hidden;
+    isolation: isolate;
+
+    // Faint grid lines in the top-right corner.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba($navy, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba($navy, 0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 50% 70% at 100% 0%, #000 10%, transparent 70%);
+    }
 
     @include tablet {
-      padding-block: 30px;
+      padding: 48px 40px;
     }
 
     @include mobile {
-      padding: 40px 20px 20px;
+      padding: 36px 16px 16px;
+      border-radius: $radius;
     }
   }
 
-  .ra-clients__inner {
-    max-width: 1280px;
-    margin-inline: auto;
-
-  }
-
-  .ra-partners {
-    @include block(1280px);
-
-    margin-block: 100px 40px;
-
-    @include tablet {
-      margin-top: 60px;
-    }
-
-    @include mobile {
-      margin-block: 40px 30px;
-    }
-  }
-
-  // Rows of four on desktop, two on tablet. On phones the rows dissolve into one
-  // continuous two-column grid, and the placeholder cells are dropped.
+  // A wrapping row with `--cols` tiles per line; a short last line is centred.
   .ra-logos {
-    display: flex;
-    flex-direction: column;
-    margin-top: 20px;
-
-    @include mobile {
-      flex-flow: row wrap;
-      gap: 15px;
-    }
-  }
-
-  .ra-logos__row {
+    --cols: 4;
     display: flex;
     flex-wrap: wrap;
-    margin-block: 20px;
+    justify-content: center;
+    gap: $logo-gap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &--partners {
+      --cols: 5;
+    }
 
     @include tablet {
-      margin-block: 10px 0;
+      --cols: 3;
+
+      // 10 partners in rows of 4 + 4 + 2 rather than leaving one on its own.
+      &--partners {
+        --cols: 4;
+      }
     }
 
     @include mobile {
-      display: contents;
-    }
-  }
+      --cols: 2;
+      gap: 12px;
 
-  // Padding is a share of the column.
-  .ra-logo {
-    width: 25%;
-
-    @include tablet {
-      width: 50%;
-    }
-
-    @include mobile {
-      width: calc(50% - 7.5px);
-    }
-
-    &--empty {
-      min-height: 1px;
-
-      @include mobile {
-        display: none;
+      &--partners {
+        --cols: 2;
       }
     }
   }
 
-  .ra-logo__tile {
-    flex: 1;
-    margin-right: 20px;
-    padding: 28% 10% 15%;
-    border-radius: 4px;
+  .ra-logo {
+    display: flex;
+    flex: 0 0 calc((100% - (var(--cols) - 1) * #{$logo-gap}) / var(--cols));
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 28px 20px 22px;
+    border: 1px solid $line;
+    border-radius: $radius;
     background-color: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s $ease;
 
-    @include tablet {
-      margin: 0 15px 30px 0;
+    &:hover {
+      border-color: transparent;
+      box-shadow: $shadow-hover;
+      transform: translateY(-3px);
     }
 
     @include mobile {
-      margin: 0;
+      flex-basis: calc((100% - 12px) / 2);
+      gap: 12px;
+      padding: 20px 12px 16px;
     }
+  }
 
+  .ra-logo__media {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 96px;
+
+    // Height comes from the template, per logo; contain keeps the shape if the
+    // tile is narrower than the logo.
     img {
+      display: block;
+      width: auto;
       max-width: 100%;
-      height: 125px;
-      margin-bottom: 20px;
+      max-height: 100%;
       object-fit: contain;
     }
 
-    &--tall {
-      padding-top: 20%;
+    @include mobile {
+      height: 76px;
 
       img {
-        height: 172px;
-      }
-    }
-
-    @include mobile {
-      &,
-      &--tall {
-        padding: 15px 10px;
-      }
-
-      img,
-      &--tall img {
-        height: 70px;
-        margin-bottom: 10px;
+        max-height: 76px;
       }
     }
   }
 
   .ra-logo__name {
-    margin: 0;
     font-family: var(--rc-font-heading);
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 600;
-    line-height: 1.6;
+    line-height: 1.35;
     text-align: center;
-    white-space: pre-line;
-    color: $heading;
-
-    @include tablet {
-      font-size: 15px;
-      line-height: 1;
-    }
+    color: rgba($navy, 0.7);
 
     @include mobile {
       font-size: 12px;
-      line-height: 1.3;
     }
   }
 
-  /* ---- Testimonials -------------------------------------------------------------------- */
-  .ra-reviews-head {
-    @include block(1280px);
-
-    margin-block: 100px 40px;
-
-    @include tablet {
-      margin-top: 60px;
-    }
-
-    @include mobile {
-      margin-block: 40px 30px;
-    }
-  }
-
-  // Heading and rating side by side; padding is a share of each half-column.
-  .ra-reviews-head__title {
-    width: 50%;
-    padding-right: 2.5%;
-
-    @include mobile {
-      width: 100%;
-      padding-right: 0;
-    }
-  }
-
-  .ra-reviews-head__rating {
-    justify-content: flex-end;
-    width: 50%;
-    padding-left: 3.5%;
-
-    @include mobile {
-      justify-content: flex-start;
-      width: 100%;
-      padding: 0 0 7%;
-    }
-  }
-
+  /* ---- Testimonials ----------------------------------------------------------------- */
   .ra-clutch {
-    width: 180px;
+    flex: none;
+    padding: 14px 16px 12px 18px;
+    border: 1px solid $line;
+    border-radius: 14px;
+    background-color: #fff;
+    box-shadow: $shadow;
+
+    // The badge wraps to two lines at this width.
+    app-clutch-rating {
+      width: 176px;
+    }
   }
 
   .ra-reviews {
-    @include block(1280px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      margin: 0;
+      padding: 0;
+    }
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
   }
 
   .ra-review {
-    width: 33.333%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 32px;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background-color: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
 
-    @include mobile {
-      width: 100%;
-    }
-
-    &:nth-child(1) .ra-review__card {
-      margin-right: 20px;
-    }
-
-    &:nth-child(2) .ra-review__card {
-      margin-inline: 10px;
-    }
-
-    &:nth-child(3) .ra-review__card {
-      margin-left: 20px;
+    &:hover {
+      border-color: transparent;
+      box-shadow: $shadow-hover;
     }
 
     @include mobile {
-      &:nth-child(n) .ra-review__card {
-        margin: 0 0 20px;
-      }
+      padding: 24px 20px;
+      border-radius: $radius;
     }
   }
 
-  // On phones the very last card sits flush on the divider.
-  .ra-reviews:last-of-type .ra-review:last-child .ra-review__card {
-    @include mobile {
-      margin-bottom: 0;
-    }
+  .ra-review__top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
-  // Content sits at the bottom of each equal-height card.
-  .ra-review__card {
-    flex: 1;
-    margin: 0 0 30px;
-    padding-top: 30px;
-    border: 1px solid $border;
-    border-radius: 4px;
+  .ra-review__stars {
+    display: inline-flex;
+    gap: 2px;
+    color: #f5a524;
+
+    svg {
+      display: block;
+    }
   }
 
   .ra-review__score {
-    padding-left: 30px;
-    font-size: 20px;
-    line-height: 1.5;
-    color: $muted;
+    font-family: var(--rc-font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    color: $navy;
   }
 
   .ra-review__quote {
-    margin: 0;
-    padding: 30px;
+    margin: 20px 0 28px;
+    padding: 0;
+    border: 0;
 
     p {
-      margin: 0 0 16px;
-      font-size: 16px;
-      line-height: 1.4;
-      color: $muted;
-
-      @include mobile {
-        line-height: 1.5;
-      }
+      margin: 0;
+      font-family: var(--rc-font-heading);
+      font-size: 17px;
+      font-weight: 500;
+      font-style: normal;
+      line-height: 1.6;
+      letter-spacing: -0.005em;
+      color: $navy;
     }
   }
 
+  // Pinned to the bottom so the cards in a row line up.
   .ra-review__author {
-    padding: 40px 30px 25px;
-    border-radius: 0 0 4px 4px;
-    background-color: $panel;
-
-    @include mobile {
-      padding: 20px 20px 5px;
-    }
-
-    p {
-      margin: 0 0 14px;
-      font-size: 14px;
-      line-height: 1.4;
-      color: $muted;
-    }
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid $line;
   }
 
-  .ra-rule {
-    @include block(1280px);
+  .ra-review__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: $accent-soft;
+    font-family: var(--rc-font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    color: $accent;
+  }
 
-    margin-bottom: 201px;
-    padding-block: 40px;
+  .ra-review__name {
+    display: block;
+    font-family: var(--rc-font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $navy;
+  }
 
-    @include tablet {
-      margin-bottom: 1px;
-    }
-
-    &::before {
-      content: '';
-      display: block;
-      border-top: 1px solid $border;
-    }
+  .ra-review__role {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--rc-font-body);
+    font-size: 13px;
+    line-height: 1.4;
+    color: $copy;
   }
 }

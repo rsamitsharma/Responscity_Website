@@ -1,17 +1,14 @@
-/* Header mega menus.
-   Layout comes from Bootstrap classes in mega-menu.html; this file holds only
-   the values Bootstrap has no utility for (brand colours, exact sizes). */
+// Header mega menus: a white card that drops from the floating header bar, in the
+// redesign's language (soft surfaces, icon tiles, pill buttons).
 
-$heading: #0a0d31;
-$ink: #242627;
-$accent: #010ed0;
-$accent-soft: #dee0ff;
-$panel: #f5f5f5;
-$divider: rgba(0, 0, 0, 0.15);
-$scrim: rgba(0, 0, 0, 0.6);
-$header-height: 69px;
+@use '../page-theme' as *;
+
+// Header bar: 16px from the top, 64px tall, plus an 8px gap.
+$panel-top: 88px;
 
 .mega-menu {
+  position: fixed;
+  inset: 0;
   z-index: 9999;
   // The scrim only dims the page; clicks and hovers pass through it.
   pointer-events: none;
@@ -21,212 +18,533 @@ $header-height: 69px;
   *::after {
     box-sizing: border-box;
   }
-}
 
-.mega-menu__scrim {
-  top: $header-height;
-  bottom: 0;
-  background-color: $scrim;
-}
-
-.mega-menu__panel {
-  top: $header-height;
-  padding-inline: 30px;
-  border-top: 1px solid $divider;
-  // White for two thirds, grey behind the right-hand column, edge to edge.
-  background-image: linear-gradient(90deg, #fff 66%, $panel 66%);
-  pointer-events: auto;
-}
-
-.mega-menu__inner {
-  max-width: 1280px;
-  min-height: 390px;
-}
-
-/* ---- Columns: 27% / 46% / 27% from tablet up, stacked on phones ---------- */
-.mega-menu__col {
-  width: 100%;
-  background-color: #fff;
-
-  @media (min-width: 768px) {
-    width: 27%;
-
-    &--middle {
-      width: 46%;
-    }
-  }
-
-  &--start,
-  &--middle {
-    padding-block: 50px;
-  }
-
-  &--end {
-    background-color: $panel;
+  a,
+  a:hover {
+    text-decoration: none;
   }
 }
 
-.mega-menu__company {
-  padding: 0 0 0 9em;
-
-  .mega-menu__list {
-    width: 50%;
-    padding-block: 50px;
-  }
-}
-
-.mega-menu__aside {
-  padding-left: 25%;
-}
-
-.mega-menu__col--end > .mega-menu__aside:first-child {
-  padding-top: 50px;
-}
-
-/* ---- Type ---------------------------------------------------------------- */
-.mega-menu__headline {
-  font-family: var(--rc-font-heading);
-  font-size: 30px;
-  line-height: 1.2;
-  color: $heading;
-
-  @media (max-width: 1024px) {
-    font-size: 24px;
-    line-height: 1.1;
-  }
-
-  @media (max-width: 767px) {
-    font-size: 20px;
-  }
-}
-
-.mega-menu__heading {
-  margin: 0 0 15px;
-  font-family: var(--rc-font-heading);
-  font-size: 20px;
-  line-height: 26px;
-  color: $heading;
-
-  &--cards {
-    margin-bottom: 20px;
-  }
-}
-
-.mega-menu__label {
-  margin: 0 0 15px;
-  font-family: var(--rc-font-body);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 21px;
-  color: $heading;
-}
-
-.mega-menu__list {
+// The site's global stylesheets give lists and paragraphs margins and padding.
+// Each list and paragraph here resets them under its own class, which outranks
+// those element rules.
+@mixin bare {
   margin: 0;
   padding: 0;
   list-style: none;
+
+  > li {
+    margin: 0;
+    padding: 0;
+  }
 }
 
-.mega-menu__link {
-  padding-block: 8px;
-  font-family: var(--rc-font-body);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 21px;
-  color: $ink;
-  transition: color 0.4s;
+.mega-menu__scrim {
+  position: absolute;
+  inset: 0;
+  background-color: tint-of($theme-navy, 0.4);
+  animation: mega-fade 0.25s ease both;
+}
+
+.mega-menu__panel {
+  position: absolute;
+  top: $panel-top;
+  right: 30px;
+  left: 30px;
+  max-width: 1280px;
+  max-height: calc(100vh - #{$panel-top} - 16px);
+  margin-inline: auto;
+  border: 1px solid tint-of($theme-navy, 0.08);
+  border-radius: $radius-lg;
+  background-color: #fff;
+  box-shadow: 0 2px 6px tint-of($theme-navy, 0.06), 0 30px 70px tint-of($theme-navy, 0.2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  animation: mega-drop 0.3s $ease both;
+}
+
+@keyframes mega-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mega-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ---- Layout ------------------------------------------------------------------------ */
+.mm-grid {
+  display: grid;
+  // Replays when switching between Solutions and Company, so the swap fades.
+  animation: mega-fade 0.3s ease both;
+
+  &--solutions {
+    grid-template-columns: minmax(0, 2.6fr) minmax(280px, 1fr);
+  }
+
+  &--company {
+    grid-template-columns: minmax(270px, 0.9fr) minmax(0, 2fr) minmax(240px, 0.8fr);
+  }
+}
+
+.mm-main {
+  padding: 28px 24px;
+
+  @media (max-width: 1200px) {
+    padding-inline: 16px;
+  }
+}
+
+.mm-aside {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-left: 1px solid $theme-line;
+  background-color: $theme-surface;
+
+  @media (max-width: 1200px) {
+    padding-inline: 22px;
+  }
+}
+
+.mm-eyebrow {
+  @include bare;
+  margin-bottom: 12px;
+  padding-left: 12px;
+  font-family: var(--rc-font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: tint-of($theme-navy, 0.5);
+
+  .mm-aside &,
+  .mm-challenges &,
+  &--light {
+    padding-left: 0;
+  }
+
+  &--light {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+// Slides in beside a label on hover.
+.mm-arrow {
+  flex: none;
+  color: $theme-accent;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.25s, transform 0.25s $ease;
+}
+
+/* ---- Icon + label + description items ---------------------------------------------- */
+.mm-items {
+  @include bare;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 12px;
+
+  // An odd last item (the "All solutions" link) takes the whole row rather than half of it.
+  > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.mm-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  height: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  transition: background-color 0.25s;
 
   &:hover {
-    color: $accent;
+    background-color: $theme-surface;
+
+    .mm-arrow {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $theme-accent;
+    outline-offset: -2px;
   }
 }
 
-/* ---- Company: platform partners ----------------------------------------- */
-.mega-menu__partners {
-  margin-bottom: 50px;
+.mm-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: tint-of($theme-accent, 0.07);
+  color: $theme-accent;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
 
-  li + li {
-    margin-top: 6px;
+  .mm-item:hover &,
+  .mm-chip:hover & {
+    background-color: $theme-accent;
+    color: #fff;
   }
 
-  li:not(:last-child) {
-    padding-bottom: 6px;
-  }
+  &--sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
 
-  img {
-    margin-right: 6.25px;
-  }
-
-  span {
-    padding-left: 5px;
-    font-family: var(--rc-font-body);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 21px;
-    color: $ink;
-  }
-}
-
-/* ---- Solutions: business-challenge cards --------------------------------- */
-.mega-menu__card {
-  width: 200px;
-  margin: 0 15px 15px 0;
-  padding: 20px;
-  border: 1px solid $divider;
-  border-radius: 6px;
-  color: $ink;
-  transition: border-color 0.3s;
-
-  i {
-    display: block;
-    height: 35px;
-    margin-bottom: 15px;
-    font-size: 35px;
-    line-height: 35px;
-    color: $accent;
-  }
-
-  h3 {
-    font-family: var(--rc-font-body);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 21px;
-    color: $ink;
-    transition: color 0.5s;
-  }
-
-  &:hover {
-    border-color: $accent;
-
-    h3 {
-      color: $accent;
+    svg {
+      width: 18px;
+      height: 18px;
     }
   }
 }
 
-/* ---- Solutions: target badge overlapping the grey column ----------------- */
-.mega-menu__target {
-  width: max-content;
-  margin: 0 0 -70px -59px;
-  padding: 25px 24px 25px 26px;
-  border-radius: 100px;
+.mm-item__body {
+  min-width: 0;
+  padding-top: 1px;
+}
 
-  img {
-    display: block;
-    margin-bottom: 7px;
+.mm-item__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--rc-font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: $theme-navy;
+}
+
+.mm-item__text {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--rc-font-body);
+  font-size: 13px;
+  line-height: 1.45;
+  color: $theme-copy;
+}
+
+// "All solutions": an outlined tile in place of a filled one.
+.mm-item--all {
+  .mm-icon {
+    border: 1px dashed tint-of($theme-accent, 0.4);
+    background-color: transparent;
+  }
+
+  .mm-item__title {
+    color: $theme-accent;
   }
 }
 
-.mega-menu__view-all {
-  margin-top: 15px;
-  border-bottom: 3px solid $accent-soft;
+/* ---- Solutions: business challenges ------------------------------------------------ */
+.mm-challenges {
+  margin: 16px 12px 0;
+  padding-top: 20px;
+  border-top: 1px solid $theme-line;
+}
+
+.mm-chips {
+  @include bare;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mm-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid $theme-line;
+  border-radius: 14px;
   font-family: var(--rc-font-heading);
-  font-size: 12px;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.3;
-  color: $accent;
-  transition: color 0.3s;
+  color: $theme-navy;
+  transition: border-color 0.25s, color 0.25s, box-shadow 0.25s;
 
   &:hover {
-    color: $ink;
+    border-color: tint-of($theme-accent, 0.35);
+    color: $theme-accent;
+    box-shadow: $shadow;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $theme-accent;
+    outline-offset: 2px;
+  }
+}
+
+/* ---- Solutions: industry focus ----------------------------------------------------- */
+.mm-feature {
+  display: block;
+  border: 1px solid $theme-line;
+  border-radius: $radius;
+  background-color: #fff;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    border-color: transparent;
+    box-shadow: $shadow-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $theme-accent;
+    outline-offset: 2px;
+  }
+}
+
+.mm-feature__media {
+  display: block;
+  aspect-ratio: 2 / 1;
+  background-color: $theme-line;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s $ease;
+
+    .mm-feature:hover & {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.mm-feature__body {
+  display: block;
+  padding: 14px 16px 16px;
+}
+
+.mm-feature__tag {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--rc-font-heading);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $theme-accent;
+}
+
+.mm-feature__title {
+  display: block;
+  font-family: var(--rc-font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: $theme-navy;
+  transition: color 0.25s;
+
+  .mm-feature:hover & {
+    color: $theme-accent;
+  }
+}
+
+.mm-rows {
+  @include bare;
+  margin-top: 12px;
+}
+
+.mm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 2px;
+  border-top: 1px solid $theme-line;
+  font-family: var(--rc-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: $theme-navy;
+  transition: color 0.25s;
+
+  .mm-arrow {
+    opacity: 0.4;
+    transform: none;
+  }
+
+  &:hover {
+    color: $theme-accent;
+
+    .mm-arrow {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+  }
+}
+
+// "View all …" link pinned to the bottom of the grey column.
+.mm-more {
+  @include arrow-link($theme-accent);
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 14px;
+}
+
+/* ---- Company: intro card ----------------------------------------------------------- */
+.mm-intro {
+  padding: 12px;
+}
+
+.mm-intro__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 80% at 100% 0%, tint-of($theme-accent, 0.55), transparent 60%),
+    linear-gradient(160deg, $theme-navy-2, $theme-navy);
+  color: #fff;
+}
+
+.mm-intro__title {
+  @include bare;
+  font-family: var(--rc-font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #fff;
+
+  @media (max-width: 1200px) {
+    font-size: 21px;
+  }
+}
+
+.mm-intro__text {
+  @include bare;
+  margin: 10px 0 22px;
+  font-family: var(--rc-font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.mm-stats {
+  @include bare;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  dt {
+    font-family: var(--rc-font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+}
+
+.mm-intro__cta {
+  @include button(light);
+  align-self: flex-start;
+  color: $theme-navy;
+
+  &:hover {
+    background: $theme-accent-soft;
+    color: $theme-navy;
+  }
+
+  gap: 8px;
+  margin-top: 20px;
+  padding: 10px 18px;
+  font-size: 14px;
+
+  .mm-arrow {
+    color: currentColor;
+    opacity: 1;
+    transform: none;
+    transition: transform 0.25s $ease;
+  }
+
+  &:hover .mm-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* ---- Company: platform partners ---------------------------------------------------- */
+// A logo wall that fills the grey column.
+.mm-partners {
+  @include bare;
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(84px, 1fr);
+  gap: 10px;
+}
+
+.mm-partner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 14px;
+  border: 1px solid $theme-line;
+  border-radius: 14px;
+  background-color: #fff;
+
+  img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  span {
+    font-family: var(--rc-font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $theme-navy;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega-menu__scrim,
+  .mega-menu__panel,
+  .mm-grid {
+    animation: none;
   }
 }

@@ -1,0 +1,148 @@
+// DCC service page (route /solutions/dcc/), built from the shared solution-page blocks
+// (shared/_solution-page.scss). Nested under `.dcc-page` so it outranks the theme's global
+// `.elementor-kit-5` heading rules.
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
+
+.dcc-page {
+  @include solution-page;
+
+  // A raw screenshot, not a device mock-up: framed so its edges read on the soft panel.
+  .dcc-showcase img {
+    max-width: 920px;
+    border: 1px solid $line;
+    border-radius: 12px;
+
+    @include mobile {
+      border-radius: 8px;
+    }
+  }
+
+  // Clears the fixed header when "See the modules" scrolls here.
+  .dcc-modules {
+    scroll-margin-top: 120px;
+  }
+
+  /* ---- Escalation: L0 to L4, each step set a little further in --------------------- */
+  .dcc-levels {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dcc-level {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    margin: 0;
+    padding: 18px 22px;
+    border: 1px solid $line;
+    border-left: 4px solid var(--tone);
+    border-radius: $radius;
+    background-color: #fff;
+    box-shadow: $shadow;
+
+    @include desktop {
+      @for $i from 2 through 5 {
+        &:nth-child(#{$i}) {
+          margin-left: ($i - 1) * 18px;
+        }
+      }
+    }
+
+    @include mobile {
+      gap: 14px;
+      padding: 16px 16px 16px 14px;
+    }
+  }
+
+  .dcc-level__code {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--tone);
+    font-family: var(--rc-font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .dcc-level__title {
+    margin: 0 0 4px;
+    font-family: var(--rc-font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+    color: $navy;
+
+    @include mobile {
+      font-size: 17px;
+    }
+  }
+
+  .dcc-level__text {
+    margin: 0;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    color: $copy;
+  }
+
+  /* ---- Reporting: numbered steps beside the alert form ----------------------------- */
+  .dcc-steps {
+    margin-bottom: 24px;
+
+    .sol-checklist__check {
+      font-family: var(--rc-font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+  }
+
+  .dcc-report__qr {
+    margin: 0;
+  }
+
+  // The form on the soft surface, kept narrow so the screenshot stays at reading size.
+  .dcc-form {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 40px;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background: linear-gradient(180deg, $surface, $surface-deep);
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: $shadow-hover;
+    }
+
+    // Form first on desktop, so it sits on the opposite side to the escalation steps above.
+    @include desktop {
+      order: -1;
+    }
+
+    @include tablet {
+      padding: 32px;
+    }
+
+    @include mobile {
+      padding: 20px 16px;
+      border-radius: $radius;
+    }
+  }
+}

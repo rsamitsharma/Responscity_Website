@@ -29,7 +29,7 @@ export class DhiPost extends ElementorPage {
     'how-startups-are-cutting-cloud-costs-renegotiating-deals-with-service-providers';
 
   protected readonly quote =
-    '"A city isn\'t truly smart until every home has a digital identity and every citizen has a voice."';
+    'A city isn’t truly smart until every home has a digital identity and every citizen has a voice.';
 
   protected readonly tweetUrl =
     'https://twitter.com/intent/tweet?text=%22A+city+isn%27t+truly+smart+until+every+home+has+a+digital+identity+and+every+citizen+has+a+voice.%22' +

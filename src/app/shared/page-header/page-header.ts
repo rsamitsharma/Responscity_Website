@@ -14,23 +14,29 @@ interface NavLink {
 }
 
 
+// Site header: a floating glass bar. On the home page it starts see-through over the dark hero and
+// turns white once the page scrolls; it slides away while scrolling down and returns on the way up.
 @Component({
   selector: 'div[data-elementor-id="171"]',
   templateUrl: './page-header.html',
   styleUrl: './page-header.scss',
   imports: [NgTemplateOutlet],
+  host: { '(window:scroll)': 'onScroll()' },
 })
 export class PageHeader {
   private readonly url = inject(Router).url;
   protected readonly megaMenu = inject(MegaMenuService);
+
+  protected readonly overHero = ['/', '/home'].includes(this.url.split(/[?#]/)[0].replace(/(.)\/$/, '$1'));
+  protected readonly scrolled = signal(typeof window !== 'undefined' && window.scrollY > 8);
+  protected readonly hidden = signal(false);
+  private lastY = 0;
 
   protected readonly logo = {
     src: '/wp-content/uploads/2025/07/cropped-Layer_x0020_1-Copy.png',
     srcset:
       '/wp-content/uploads/2025/07/cropped-Layer_x0020_1-Copy.png 470w, /wp-content/uploads/2025/07/cropped-Layer_x0020_1-Copy-300x62.png 300w',
   };
-
-  protected readonly phone = { label: '+91 992 532 2426', href: 'tel:+919925322426' };
 
   protected readonly desktopLinks: NavLink[] = [
     { label: 'Home', url: '/' },
@@ -39,6 +45,7 @@ export class PageHeader {
     { label: 'Case studies', url: '/case-studies/' },
     { label: 'Blog', url: '/blog/' },
     { label: 'FAQ', url: '/faq/' },
+    { label: 'Brochure', url: '/brochure/' },
   ];
 
   protected readonly drawerLinks: NavLink[] = [
@@ -70,12 +77,27 @@ export class PageHeader {
     { label: 'Case studies', url: '/case-studies/' },
     { label: 'Blog', url: '/blog/' },
     { label: 'FAQ', url: '/faq/' },
-    { label: 'Contact', url: '/contact/' },
+    { label: 'Brochure', url: '/brochure/' },
+    { label: 'Contact', url: '/#contact' },
   ];
 
   protected readonly drawerOpen = signal(false);
   /** Labels of the drawer items whose sub-menu is expanded. */
   protected readonly expanded = signal<readonly string[]>([]);
+
+  protected onScroll(): void {
+    const y = Math.max(window.scrollY, 0);
+    this.scrolled.set(y > 8);
+    if (Math.abs(y - this.lastY) < 6) return;
+    const menuOpen = this.megaMenu.active() !== null || this.drawerOpen();
+    this.hidden.set(y > this.lastY && y > 240 && !menuOpen);
+    this.lastY = y;
+  }
+
+  // See-through look: only at the top of the home page with nothing open.
+  protected glass(): boolean {
+    return this.overHero && !this.scrolled() && !this.megaMenu.active() && !this.drawerOpen();
+  }
 
   protected isCurrent(link: NavLink): boolean {
     return isCurrentPage(link.url, this.url);

@@ -1,49 +1,14 @@
-/* Case studies listing page.
-   Layout comes from Bootstrap classes in case-studies.html; this file holds
-   only the values Bootstrap has no utility for (brand colours, exact sizes,
-   breakpoints). Everything is nested under `.cs-page` so it outranks the
-   theme's global `.elementor-kit-5 h1 / h3` rules that still apply to every page. */
+/* Case studies listing page: intro beside the key figures, a grid of photo
+   cards with the title over the image. Everything is nested
+   under `.cs-page` so it outranks the theme's global `.elementor-kit-5 h1 / h2 / a`
+   rules that still apply to every page. */
 
-@use '../../shared/page-theme' as theme;
-
-$ink: #242627;
-$heading: #0a0d31;
-$badge-text: #5f6567;
-$panel: #f5f5f5;
-$border: rgba(0, 0, 0, 0.15);
-$category: #adadad;
-$accent: #010ed0;
-
-// The theme's breakpoints: tablet is <= 1024px, mobile is <= 767px,
-// so desktop starts at 1025px.
-$tablet: 1024px;
-$mobile: 767px;
-$desktop: 1025px;
-
-@mixin tablet {
-  @media (max-width: $tablet) {
-    @content;
-  }
-}
-
-@mixin mobile {
-  @media (max-width: $mobile) {
-    @content;
-  }
-}
-
-@keyframes cs-fade-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
+@use '../../shared/page-theme' as *;
 
 .cs-page {
-  // Bootstrap's grid assumes border-box sizing, which normally comes from its
+  @include soft-page(96px);
+
+  // Bootstrap assumes border-box sizing, which normally comes from its
   // Reboot — left out of this project (see styles.scss).
   &,
   *,
@@ -52,170 +17,308 @@ $desktop: 1025px;
     box-sizing: border-box;
   }
 
-  /* ---- Intro: badge and title -------------------------------------------- */
-  .cs-intro {
-    max-width: 860px;
-    margin-inline: auto;
-    padding: calc(5vh + 30px) 40px calc(2vh + 10px);
-
-    @include mobile {
-      padding: 30px theme.$phone-gutter 2vh;
-    }
-  }
-
-  .cs-intro__badge {
-    margin-bottom: 20px;
-    padding: 4px 9px 6px;
-    background-color: $panel;
-
-    span {
-      font-family: var(--rc-font-heading);
-      font-size: 10px;
-      line-height: 17px;
-      letter-spacing: 1px;
-      color: $badge-text;
-    }
-
-    @include mobile {
-      margin-bottom: 10px;
-    }
-  }
-
-  .cs-intro__title {
-    margin: 0 0 20px;
-    font-family: var(--rc-font-heading);
-    font-size: 60px;
-    line-height: 1;
-    letter-spacing: -1px;
-    color: $heading;
-
-    @include tablet {
-      font-size: 35px;
-    }
-
-    @include mobile {
-      margin-bottom: 15px;
-      font-size: 30px;
-    }
-
-    // Desktop only: the title fades in on load.
-    @media (min-width: $desktop) {
-      animation: cs-fade-in 2s both;
-    }
-  }
-
-  /* ---- Grid: 3 columns from 768px, 1 below -------------------------------- */
-  .cs-grid {
-    padding: 0 30px 201px;
-
-    .row {
-      --bs-gutter-x: 30px;
-      --bs-gutter-y: 40px;
-
-      @include tablet {
-        --bs-gutter-x: 20px;
-        --bs-gutter-y: 30px;
-      }
-    }
-
-    @include tablet {
-      padding-bottom: 81px;
-    }
-
-    @include mobile {
-      padding: 0 theme.$phone-gutter 61px;
-    }
-  }
-
-  .cs-grid__inner {
+  .cs-inner {
+    position: relative;
     max-width: 1280px;
     margin-inline: auto;
   }
 
-  /* ---- Card ---------------------------------------------------------------- */
-  .cs-card {
-    padding: 18px 20px 30px;
-    border: 1px solid $border;
-    border-radius: 10px;
+  /* ---- Intro and key figures ------------------------------------------------------ */
+  .cs-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 40px 80px;
+    margin-bottom: 56px;
+
+    @media (max-width: 1200px) {
+      gap: 40px 48px;
+    }
 
     @include tablet {
-      padding: 10px 15px 15px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+  }
+
+  .cs-eyebrow {
+    @include eyebrow;
+  }
+
+  .cs-title {
+    @include title;
+    max-width: 640px;
+    font-size: clamp(36px, 4.2vw, 56px);
+    line-height: 1.08;
+    text-transform: none;
+  }
+
+  .cs-lead {
+    @include lead;
+    max-width: 560px;
+    margin-top: 20px;
+  }
+
+  // Four figures in a white card; the 1px gaps over a grey ground draw the dividers.
+  .cs-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background-color: $line;
+    box-shadow: $shadow;
+    overflow: hidden;
+
+    @include tablet {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     @include mobile {
-      padding: 10px 10px 15px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-radius: $radius;
     }
   }
 
-  .cs-card__image {
-    margin-bottom: 20px;
+  .cs-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 24px 28px;
+    background-color: #fff;
 
-    img {
-      display: block;
-      aspect-ratio: 100 / 55;
-      border-radius: 10px;
+    dt {
+      font-family: var(--rc-font-body);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: rgba($navy, 0.6);
+    }
+
+    dd {
+      margin: 0;
+      font-family: var(--rc-font-heading);
+      font-size: clamp(28px, 2.6vw, 38px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: $navy;
+    }
+
+    @include mobile {
+      padding: 18px 20px;
+
+      dt {
+        font-size: 13px;
+      }
     }
   }
 
-  .cs-card__category {
-    margin-bottom: 13px;
-    padding-inline: 15px;
-    font-family: var(--rc-font-heading);
-    font-size: 10px;
-    line-height: 17px;
-    letter-spacing: 1px;
-    color: $category;
+  /* ---- Grid ------------------------------------------------------------------------ */
+  // Desktop: the first story spans two rows on the left, the next two stack beside
+  // it, and the rest run in pairs.
+  .cs-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 320px;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
-    a {
-      color: inherit;
+    > li {
+      grid-column: span 6;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+    }
 
-      &:hover {
-        color: $accent;
+    > li:first-child {
+      grid-column: span 7;
+      grid-row: span 2;
+    }
+
+    > li:nth-child(2),
+    > li:nth-child(3) {
+      grid-column: span 5;
+    }
+
+    // A story left without a partner in the last row takes the full width.
+    > li:nth-child(n + 4):nth-child(even):last-child {
+      grid-column: 1 / -1;
+    }
+
+    // Tablet: the first story across the top, the rest two to a row.
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 400px;
+      grid-auto-rows: 320px;
+
+      > li,
+      > li:nth-child(2),
+      > li:nth-child(3) {
+        grid-column: auto;
+      }
+
+      > li:first-child {
+        grid-column: 1 / -1;
+        grid-row: auto;
       }
     }
 
-    @include tablet {
-      padding-inline: 10px;
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-auto-rows: 340px;
+      gap: 16px;
     }
   }
 
-  .cs-card__text {
-    padding-inline: 15px;
+  /* ---- Photo card ------------------------------------------------------------------ */
+  .cs-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+    border-radius: $radius-lg;
+    background-color: $navy;
+    overflow: hidden;
+    isolation: isolate;
+    transition: box-shadow 0.3s;
 
-    @include tablet {
-      padding-inline: 10px;
+    // Darkens the lower part of the photo so the text reads.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba($navy, 0.1) 0%,
+        rgba($navy, 0.7) 45%,
+        rgba($navy, 0.96) 100%
+      );
     }
+
+    &:hover {
+      box-shadow: $shadow-hover;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: 3px;
+    }
+
+    @include mobile {
+      border-radius: $radius;
+    }
+  }
+
+  .cs-card__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s $ease;
+  }
+
+  .cs-card:hover .cs-card__photo {
+    transform: scale(1.05);
+  }
+
+  .cs-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 32px;
+
+    @include mobile {
+      padding: 24px;
+    }
+  }
+
+  .cs-card--feature .cs-card__body {
+    padding: 44px;
+
+    @include mobile {
+      padding: 24px;
+    }
+  }
+
+  .cs-card__topic {
+    margin-bottom: 14px;
+    padding: 5px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(6px);
+    font-family: var(--rc-font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff;
   }
 
   .cs-card__title {
-    margin: 0 0 20px;
+    max-width: 560px;
+    margin: 0;
     font-family: var(--rc-font-heading);
-    font-size: 20px;
-    line-height: 1.3;
-    color: $heading;
-
-    @include tablet {
-      font-size: 18px;
-    }
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: #fff;
 
     @include mobile {
-      font-size: 16px;
+      font-size: 20px;
     }
   }
 
-  .cs-card__excerpt {
-    margin: 0 0 20px;
-    line-height: 1.4;
-    color: $ink;
+  .cs-card--feature .cs-card__title {
+    font-size: clamp(26px, 2.6vw, 36px);
+    line-height: 1.2;
 
     @include mobile {
-      line-height: 1.5;
+      font-size: 22px;
     }
+  }
+
+  // Two lines on the smaller cards, three on the large one.
+  .cs-card__excerpt {
+    display: -webkit-box;
+    max-width: 520px;
+    margin-top: 10px;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.78);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .cs-card--feature .cs-card__excerpt {
+    font-size: 16px;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
   }
 
   .cs-card__more {
-    font-family: var(--rc-font-heading);
-    font-size: 12px;
-    line-height: 1.3;
+    @include arrow-link(#fff);
+    margin-top: 18px;
+    font-size: 14px;
+  }
+
+  .cs-card:hover .cs-card__more::after {
+    transform: translateX(4px);
   }
 }

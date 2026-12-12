@@ -1,107 +1,162 @@
 <div id="top"></div>
-<div
-  data-elementor-type="header"
-  data-elementor-id="171"
-  class="elementor elementor-171 elementor-location-header"
-  data-elementor-post-type="elementor_library"
-></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
 <div id="page" class="main-container">
-  <div id="main-content">
-    <div id="sub-header" class="layout-full elementor-page-title"><div class="meta-header"></div></div>
-    <div id="main" role="main" class="vamtam-main layout-full">
-      <article class="dm-page">
-        <!-- Intro -->
-        <section class="svc-intro">
-          <h1 class="svc-intro__title">Stay Ahead of Disasters with Live Intelligence</h1>
-          <p>
-            Floods are among the most common and devastating natural disasters—but with the right systems in place,
-            their impact can be minimized. Responscity’s IoT-powered&nbsp;<strong>Flood Disaster Management
-            Solution</strong>&nbsp;helps governments anticipate risks, activate emergency protocols, and keep citizens safe
-            using real-time intelligence and automated alerts.
-          </p>
-          <p>
-            Deployed successfully across Bharuch, Silvassa, and Daman, our system has proven effective in preventing loss
-            of life, reducing damage, and improving inter-agency coordination during critical events.
-          </p>
-        </section>
-
-        <!-- Flood-resilient cities -->
-        <section class="svc-split svc-split--photo-first d-flex flex-wrap">
-          <div class="svc-split__photo" role="presentation"></div>
-          <div class="svc-split__copy d-flex flex-column">
-            <h2 class="svc-split__title">Building Flood-Resilient Cities Through Real-Time Intelligence</h2>
-            <p>
-              Floods used to mean uncertainty, panic, and delayed response. Responscity changed that by creating an
-              IoT-based flood management ecosystem that monitors river levels
-            </p>
-            <p>
-              activates sirens, lowers smart barriers, and coordinates with emergency teams—automatically. With this
-              system in place, cities have gained critical lead time to evacuate, prepare resources, and protect their
-              people.
-            </p>
-          </div>
-        </section>
-
-        <div class="svc-spacer" role="presentation"></div>
-
-        <!-- System components -->
-        <div class="svc-accordion">
-          @for (item of components; track item.title; let first = $first) {
-            <details class="svc-accordion__item" [open]="first">
-              <summary class="svc-accordion__title d-flex align-items-center">
-                <span class="svc-accordion__icon" aria-hidden="true">
-                  <i class="fas fa-minus"></i><i class="fas fa-plus"></i>
-                </span>
-                {{ item.title }}
-              </summary>
-              <div class="svc-accordion__body">
-                <p [class.svc-accordion__text--gap]="item.gap">{{ item.text }}</p>
-              </div>
-            </details>
-          }
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
         </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
+            <article class="dm-page">
+                <div class="sol-inner">
+                    <!-- Intro beside a Responscity siren in the field -->
+                    <header class="sol-hero">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Flood disaster management</p>
+                            <h1 class="sol-title">Stay ahead of disasters with live intelligence</h1>
+                            <p class="sol-lead">
+                                Floods are among the most common and devastating natural disasters—but with the right
+                                systems in place, their impact can be minimized. Responscity’s IoT-powered
+                                <strong>Flood Disaster Management Solution</strong> helps governments anticipate risks,
+                                activate emergency protocols, and keep citizens safe using real-time intelligence and
+                                automated alerts.
+                            </p>
+                            <p class="sol-lead">
+                                Deployed successfully across Bharuch, Silvassa, and Daman, our system has proven
+                                effective in preventing loss of life, reducing damage, and improving inter-agency
+                                coordination during critical events.
+                            </p>
+                            <div class="sol-actions">
+                                <a class="sol-button" href="/#contact">Get a free consultation</a>
+                                <button class="sol-button sol-button--outline" type="button"
+                                    (click)="scrollTo(systemList)">See how it works</button>
+                            </div>
+                        </div>
+                        <figure class="sol-hero__photo dm-siren" appReveal="fadeInUp" [revealDelay]="150">
+                            <img src="/wp-content/uploads/2025/07/image-1-3.png" width="708" height="987"
+                                fetchpriority="high" decoding="async" alt="A caged Responscity siren on a rooftop">
+                        </figure>
+                    </header>
 
-        <div class="svc-spacer" role="presentation"></div>
+                    <!-- Flood-resilient cities -->
+                    <section class="sol-section sol-split" aria-labelledby="dm-resilient-title">
+                        <figure class="sol-split__photo" appReveal="fadeInUp">
+                            <img src="/wp-content/uploads/2025/07/image.png" width="708" height="987" loading="lazy"
+                                decoding="async" alt="A water-level sensor on an arm above a river">
+                        </figure>
+                        <div appReveal="fadeInUp" [revealDelay]="150">
+                            <p class="sol-eyebrow">In the field</p>
+                            <h2 id="dm-resilient-title" class="sol-heading">
+                                Building flood-resilient cities through real-time intelligence
+                            </h2>
+                            <p class="sol-text">
+                                Floods used to mean uncertainty, panic, and delayed response. Responscity changed that
+                                by creating an IoT-based flood management ecosystem that monitors river levels, activates
+                                sirens, lowers smart barriers, and coordinates with emergency teams—automatically.
+                            </p>
+                            <p class="sol-text">
+                                With this system in place, cities have gained critical lead time to evacuate, prepare
+                                resources, and protect their people.
+                            </p>
+                        </div>
+                    </section>
 
-        <!-- Results -->
-        <section class="svc-results">
-          <div class="svc-results__inner d-flex flex-wrap">
-            <h2 class="svc-results__title">Results Achieved</h2>
-            @for (column of results; track $index) {
-              <ul class="svc-results__list">
-                @for (result of column; track result) {
-                  <li>{{ result }}</li>
-                }
-              </ul>
-            }
-          </div>
-        </section>
+                    <!-- System components: the introduction stays put while the parts scroll past -->
+                    <section #systemList class="sol-section sol-suite dm-system" aria-labelledby="dm-system-title">
+                        <div class="sol-suite__intro" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">The system</p>
+                            <h2 id="dm-system-title" class="sol-heading">Inside the flood management system</h2>
+                            <p class="sol-text">
+                                Six connected parts that sense rising water, warn citizens and keep emergency teams
+                                working from the same picture.
+                            </p>
+                        </div>
 
-        <!-- Closing call to action -->
-        <section class="svc-split svc-split--photo-last d-flex flex-wrap">
-          <div class="svc-split__copy d-flex flex-column align-items-start">
-            <h2 class="svc-split__title">Don’t React—Respond Proactively</h2>
-            <p>
-              With Responscity’s Flood Disaster Management System, cities move from reactive crisis handling to
-              proactive preparedness. It’s not just about water levels—it’s about saving lives, preserving trust, and
-              building resilient communities that are ready for whatever nature brings.
-            </p>
-            <div><a class="btn btn-primary" href="#form">Get a Free consultation</a></div>
-          </div>
-          <div class="svc-split__photo" role="presentation"></div>
-        </section>
-      </article>
+                        <ol class="sol-modules">
+                            @for (item of components; track item.title; let i = $index) {
+                                <li class="sol-module" appReveal="fadeInUp">
+                                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of item.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h3 class="sol-module__title">{{ item.title }}</h3>
+                                        <p class="sol-module__text">{{ item.text }}</p>
+                                    </div>
+                                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- Results: the key numbers, then what changed -->
+                    <section class="sol-section sol-panel" aria-labelledby="dm-results-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow sol-eyebrow--light">Impact</p>
+                            <h2 id="dm-results-title" class="sol-panel__title">Results achieved</h2>
+                        </div>
+
+                        <dl class="sol-stats" appReveal="fadeInUp" [revealDelay]="100">
+                            @for (stat of stats; track stat.label) {
+                                <div class="sol-stat">
+                                    <dt>{{ stat.label }}</dt>
+                                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                                </div>
+                            }
+                        </dl>
+
+                        <ul class="sol-results">
+                            @for (result of results; track result; let i = $index) {
+                                <li class="sol-result" appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <span class="sol-result__check" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M5 12.5l4.5 4.5L19 7.5" />
+                                        </svg>
+                                    </span>
+                                    {{ result }}
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- Closing call to action, beside a sensor on a bridge pier -->
+                    <section class="sol-section sol-closing" appReveal="fadeInUp" aria-labelledby="dm-closing-title">
+                        <div class="sol-closing__copy">
+                            <p class="sol-eyebrow">Be ready</p>
+                            <h2 id="dm-closing-title" class="sol-heading">Don’t react—respond proactively</h2>
+                            <p class="sol-text">
+                                With Responscity’s Flood Disaster Management System, cities move from reactive crisis
+                                handling to proactive preparedness. It’s not just about water levels—it’s about saving
+                                lives, preserving trust, and building resilient communities that are ready for whatever
+                                nature brings.
+                            </p>
+                            <a class="sol-button" href="/#contact">Get a free consultation</a>
+                        </div>
+                        <div class="sol-closing__media sol-closing__media--photo dm-photo-top">
+                            <img src="/wp-content/uploads/2025/07/image-3.png" width="708" height="987"
+                                loading="lazy" decoding="async"
+                                alt="A bridge pier with a water-level sensor mounted on top">
+                        </div>
+                    </section>
+                </div>
+            </article>
+        </div>
     </div>
-  </div>
-  <div class="footer-wrapper" style="">
-    <footer id="main-footer" class="main-footer">
-      <div
-        data-elementor-type="footer"
-        data-elementor-id="1273"
-        class="elementor elementor-1273 elementor-location-footer"
-        data-elementor-post-type="elementor_library"
-      ></div>
-    </footer>
-  </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
 </div>
-<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

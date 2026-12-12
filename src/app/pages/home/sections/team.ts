@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Reveal } from '../../../shared/reveal';
 
-/** "Meet some of our team members": heading, hiring bubble and a scrollable row of people. */
+// "Our team": the leadership, plus a card that points to open positions.
 @Component({
   selector: 'app-home-team',
   templateUrl: './team.html',

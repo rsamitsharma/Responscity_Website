@@ -1,32 +1,35 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { Component, ViewEncapsulation } from '@angular/core';
 import { ElementorPage } from '../../shared/elementor-page';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageFooter } from '../../shared/page-footer/page-footer';
+import { Reveal } from '../../shared/reveal';
+import { CtaBand } from '../../shared/cta-band/cta-band';
 
 interface BlogPost {
   url: string;
   title: string;
   excerpt: string;
-  category: string;
+  /** Short topic label shown as a chip on the card. */
+  topic: string;
   image: {
     src: string;
     width: number;
     height: number;
     srcset?: string;
-    sizes?: string;
     lazy?: boolean;
+    /** Which part of the image the card keeps when it crops it (CSS object-position); centred if left out. */
+    position?: string;
   };
 }
 
-/** The Blog listing page: a featured post followed by a grid of the rest. */
+/** The Blog listing page: a featured story, a grid of the other posts and a contact card. */
 @Component({
   selector: 'app-blog',
   templateUrl: './blog.html',
   styleUrl: './blog.scss',
   encapsulation: ViewEncapsulation.None,
   preserveWhitespaces: true,
-  imports: [NgTemplateOutlet, PageHeader, PageFooter],
+  imports: [PageHeader, PageFooter, Reveal, CtaBand],
 })
 export class Blog extends ElementorPage {
   protected readonly themeId = 'blog';
@@ -37,7 +40,7 @@ export class Blog extends ElementorPage {
     excerpt:
       'Traditional municipal records have long suffered from outdated, fragmented, or manual ' +
       'processes—making it difficult for governments to efficiently manage services.',
-    category: 'Uncategorized',
+    topic: 'Smart governance',
     image: {
       src: '/wp-content/uploads/2023/04/ibrahim-rifath-9yQuAQkTgHE-unsplash.jpg',
       width: 1920,
@@ -46,17 +49,64 @@ export class Blog extends ElementorPage {
   };
 
   protected readonly posts: BlogPost[] = [
+    // The case studies, newest first, as on the Case studies page.
+    {
+      url: '/case-studies/spartan-martial-arts/',
+      title: 'Spartan: One System for a Martial Arts Academy Across Eight Centres',
+      excerpt:
+        'Spartan runs a Kudo and MMA academy with eight centres in Gujarat and Mumbai: admissions, classes, ' +
+        'face-scan attendance, belts and fees, on the web and in an app for Android and iOS.',
+      topic: 'Martial arts',
+      image: { src: '/images/martial-arts/case-hero.jpg', width: 1600, height: 1200 },
+    },
+    {
+      url: '/case-studies/iwaste-waste-to-energy/',
+      title: 'iWaste: Tracking Industrial Waste from Pickup to Power',
+      excerpt:
+        'An ERP for a waste-to-energy company: customers, pickups and GPS-tracked trucks, the weighbridge and lab, ' +
+        'fuel, steam and power, and billing, in one system.',
+      topic: 'Waste to energy',
+      image: { src: '/images/iwaste/modules-crop.jpg', width: 960, height: 720, position: '0 0' },
+    },
+    {
+      url: '/case-studies/kudo-championships/',
+      title: 'Running National Kudo Championships with STRADIA',
+      excerpt:
+        'Responscity built STRADIA for Kudo International Federation India to run championships end to end: ' +
+        'registration, draws, ring schedules, live scoring and results for more than 1,800 players.',
+      topic: 'Sports & events',
+      image: { src: '/images/kudo/kudo-fight.jpg', width: 1536, height: 1024 },
+    },
+    {
+      url: '/case-studies/disaster-command-center/',
+      title: 'Disaster Command Center for Industrial Safety',
+      excerpt:
+        'A command system for industrial emergencies around Ankleshwar: 91 factories, 28 emergency bases and 23 ' +
+        'GPS-tracked vehicles on one live map, with the response raised level by level.',
+      topic: 'Industrial safety',
+      image: { src: '/images/dcc/dashboard.jpg', width: 1440, height: 900, lazy: true },
+    },
+    {
+      url: '/case-studies/athletica-fitness/',
+      title: 'Athletica Fitness: a Multi-Sport Club, Online and in Every Pocket',
+      excerpt:
+        'A gym management system, a website and a member app for Android and iOS for Athletica Fitness, a ' +
+        'multi-sport club in Surat.',
+      topic: 'Sports & fitness',
+      image: { src: '/images/athletica/gym-floor.jpg', width: 1600, height: 1066, lazy: true },
+    },
     {
       url: '/disaster_management/',
       title: 'Disaster Management System',
       excerpt:
         'This system provides real-time alerts, coordinated communication, and seamless crisis ' +
         'management tools for district authorities to act swiftly during natural or man-made disasters.',
-      category: 'Uncategorized',
+      topic: 'Disaster management',
       image: {
         src: '/wp-content/uploads/2023/03/kelly-sikkema-_whs7FPfkwQ-unsplash.jpg',
         width: 1024,
         height: 768,
+        lazy: true,
       },
     },
     {
@@ -65,7 +115,7 @@ export class Blog extends ElementorPage {
       excerpt:
         'To modernize citizen services and reduce resolution delays, Responscity implemented a fully ' +
         'digital grievance redressal system in Silvassa—built on our Digital House Identification (DHI) platform.',
-      category: 'Uncategorized',
+      topic: 'Smart city',
       image: {
         src: '/wp-content/uploads/2023/03/108504.jpg',
         width: 1000,
@@ -73,7 +123,7 @@ export class Blog extends ElementorPage {
         srcset:
           '/wp-content/uploads/2023/03/108504.jpg 1000w, /wp-content/uploads/2023/03/108504-300x200.jpg 300w, ' +
           '/wp-content/uploads/2023/03/108504-768x512.jpg 768w',
-        sizes: '(max-width: 1000px) 100vw, 1000px',
+        lazy: true,
       },
     },
     {
@@ -83,7 +133,7 @@ export class Blog extends ElementorPage {
         'To strengthen direct communication between local government and the public, Responscity ' +
         'developed the Citizen Connect Mobile App — a unified, multilingual platform that puts key ' +
         'municipal services in the hands of every resident.',
-      category: 'Uncategorized',
+      topic: 'Citizen services',
       image: { src: '/wp-content/uploads/2023/03/Mockup-7.png', width: 1024, height: 592, lazy: true },
     },
     {
@@ -91,8 +141,8 @@ export class Blog extends ElementorPage {
       title: 'Why Every City Needs an IoT-Based Flood Management System',
       excerpt:
         'At Responscity, our IoT-based Disaster Management System has already been deployed in ' +
-        'flood-prone zones of Bharuch, Daman, and Silvassa. It uses real-time data from bridge-mounted',
-      category: 'Uncategorized',
+        'flood-prone zones of Bharuch, Daman, and Silvassa. It uses real-time data from bridge-mounted…',
+      topic: 'IoT',
       image: { src: '/wp-content/uploads/2023/03/2151810138.jpg', width: 1000, height: 596, lazy: true },
     },
   ];

@@ -1,0 +1,211 @@
+<div id="top"></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
+<div id="page" class="main-container">
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
+        </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
+            <article class="iw-page">
+                <div class="sol-inner">
+                    <!-- Intro, then the module home full width -->
+                    <header class="sol-intro" appReveal="fadeInUp">
+                        <p class="sol-eyebrow">Industrial waste &amp; waste to energy</p>
+                        <h1 class="sol-title">Industrial Waste Management</h1>
+                        <p class="sol-lead">
+                            iWaste by Responscity is an ERP for industrial waste and waste-to-energy plants. It follows
+                            every kilogram from the factory that produces it, through collection, the plant gate, the
+                            weighbridge and the lab, to the fuel, steam and power it becomes, and bills the work done
+                            along the way.
+                        </p>
+                        <div class="sol-actions">
+                            <a class="sol-button" href="/#contact">Get a free consultation</a>
+                            <button class="sol-button sol-button--outline" type="button"
+                                (click)="scrollTo(journey)">See how it works</button>
+                        </div>
+                    </header>
+
+                    <figure class="sol-showcase iw-showcase" appReveal="fadeInUp" [revealDelay]="100">
+                        <img src="/images/iwaste/modules.jpg" width="1440" height="900" fetchpriority="high"
+                            decoding="async"
+                            alt="The iWaste module home: Overview, CRM, Operations, Fleet, GPS Control, Plant, Finance and Procurement, each with its pages">
+                    </figure>
+
+                    <!-- Why it matters -->
+                    <section class="sol-section sol-pair" aria-labelledby="iw-why-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Why it matters</p>
+                            <h2 id="iw-why-title" class="sol-heading">Every kilogram, accounted for</h2>
+                        </div>
+                        <div appReveal="fadeInUp" [revealDelay]="150">
+                            <p class="sol-text">
+                                Industrial waste passes through many hands before it is burned: the factory, the
+                                collection crew, the truck, the gate, the weighbridge, the lab and the plant. On paper,
+                                every hand-off is a manifest, a spreadsheet or a phone call, and the gaps only show
+                                when a regulator, a customer or the accounts team asks.
+                            </p>
+                            <p class="sol-text">
+                                iWaste replaces them with one system that keeps a record at every step. Each step is a
+                                numbered document with its own status, and the next step can start only when the one
+                                before it is finished, so nothing is skipped and nothing is counted twice.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- The journey, in six phases -->
+                    <section #journey class="sol-section iw-journey" aria-labelledby="iw-journey-title">
+                        <div class="sol-section__head iw-journey__head" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">How it works</p>
+                            <h2 id="iw-journey-title" class="sol-heading">From the first site visit to the last invoice</h2>
+                            <p class="sol-text">
+                                One chain runs through the whole business: a factory becomes a customer, its waste
+                                becomes pickups, the pickups become trips, and the trucks arrive at the plant.
+                            </p>
+                        </div>
+
+                        <ol class="iw-phases">
+                            @for (phase of phases; track phase.title; let i = $index) {
+                                <li class="iw-phase" appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <span class="iw-phase__index" aria-hidden="true">0{{ i + 1 }}</span>
+                                    <h3 class="iw-phase__title">{{ phase.title }}</h3>
+                                    <p class="iw-phase__text">{{ phase.text }}</p>
+                                    <ul class="iw-phase__steps" aria-label="Records in this phase">
+                                        @for (step of phase.steps; track step) {
+                                            <li>{{ step }}</li>
+                                        }
+                                    </ul>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- Key modules: the introduction stays put while the modules scroll past -->
+                    <section class="sol-section sol-suite" aria-labelledby="iw-modules-title">
+                        <div class="sol-suite__intro" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">The platform</p>
+                            <h2 id="iw-modules-title" class="sol-heading">Key modules in iWaste</h2>
+                            <p class="sol-text">
+                                Each module has its own board, dashboard and reports, and every role sees only the pages
+                                it needs.
+                            </p>
+                        </div>
+
+                        <ol class="sol-modules">
+                            @for (module of modules; track module.title; let i = $index) {
+                                <li class="sol-module" appReveal="fadeInUp">
+                                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of module.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h3 class="sol-module__title">{{ module.title }}</h3>
+                                        <p class="sol-module__text">{{ module.text }}</p>
+                                    </div>
+                                    <span class="sol-module__index" aria-hidden="true">{{ i < 9 ? '0' + (i + 1) : i + 1 }}</span>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- The plant gate: the four records a truck passes through -->
+                    <section class="sol-section sol-split iw-gate" aria-labelledby="iw-gate-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">At the plant gate</p>
+                            <h2 id="iw-gate-title" class="sol-heading">Nothing is unloaded on trust</h2>
+                            <p class="sol-text">
+                                A truck reaching the plant goes through four steps before its load becomes stock. Each
+                                one is a numbered record in iWaste, and each hands the truck to the next automatically,
+                                so the yard, the bridge, the lab and the stores always work from the same truck and the
+                                same weights.
+                            </p>
+                            <p class="sol-text">
+                                If the GPS signal is lost, a supervisor registers the arrival by hand, and the truck goes
+                                through the same checks.
+                            </p>
+                        </div>
+
+                        <ol class="iw-gate__steps" appReveal="fadeInUp" [revealDelay]="150">
+                            @for (step of gate; track step.title) {
+                                <li class="iw-gate__step">
+                                    <span class="iw-gate__code">{{ step.code }}</span>
+                                    <div>
+                                        <h3 class="iw-gate__title">{{ step.title }}</h3>
+                                        <p class="iw-gate__text">{{ step.text }}</p>
+                                    </div>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- Results -->
+                    <section class="sol-section sol-panel sol-panel--split" aria-labelledby="iw-results-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow sol-eyebrow--light">What it changes</p>
+                            <h2 id="iw-results-title" class="sol-panel__title">One record from pickup to power</h2>
+                            <p class="sol-panel__text">
+                                The rules are enforced on the server, not just hidden in the screens, so the record holds
+                                up whoever asks for it.
+                            </p>
+                        </div>
+
+                        <ul class="sol-results">
+                            @for (result of results; track result; let i = $index) {
+                                <li class="sol-result" appReveal="fadeInUp" [revealDelay]="i * 80">
+                                    <span class="sol-result__check" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M5 12.5l4.5 4.5L19 7.5" />
+                                        </svg>
+                                    </span>
+                                    {{ result }}
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- Technology and contact -->
+                    <section class="sol-section sol-end" aria-label="Technology and contact">
+                        <div class="sol-tech" appReveal="fadeInUp">
+                            <div>
+                                <p class="sol-eyebrow">Technology</p>
+                                <h2 class="sol-tech__title">The technology behind iWaste</h2>
+                            </div>
+                            <ul class="sol-tech__list">
+                                @for (technology of technologies; track technology) {
+                                    <li>{{ technology }}</li>
+                                }
+                            </ul>
+                        </div>
+
+                        <div class="sol-talk" appReveal="fadeInUp" [revealDelay]="100">
+                            <div>
+                                <h2 class="sol-talk__title">Running waste collection or a waste-to-energy plant?</h2>
+                                <p class="sol-talk__text">
+                                    Tell us how your waste moves today, and we’ll show you how iWaste would track it.
+                                </p>
+                            </div>
+                            <a class="sol-talk__button" href="/#contact">Let’s talk</a>
+                        </div>
+                    </section>
+                </div>
+            </article>
+        </div>
+    </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
+</div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

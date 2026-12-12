@@ -1,10 +1,27 @@
-<div class="inner d-flex align-items-end">
+<div class="inner d-flex flex-column">
     <div class="content">
-        <h1 class="title fw-semibold" appReveal="fadeIn" [revealDelay]="100">
-            Empowering Smarter Cities &amp; Resilient Communities
+        <p class="tagline" appReveal="fadeIn">
+            <span class="pulse" aria-hidden="true"></span>
+            Smart cities · Disaster management · e-Governance
+        </p>
+        <h1 class="title" appReveal="fadeInUp" [revealDelay]="100">
+            Empowering Smarter Cities &amp; <span class="highlight">Resilient Communities</span>
         </h1>
-        <p class="lead" appReveal="fadeInUp" [revealDelay]="400">
+        <p class="lead" appReveal="fadeInUp" [revealDelay]="250">
             Innovative technology solutions for urban development, disaster management, and governance.
         </p>
+        <div class="actions d-flex flex-wrap" appReveal="fadeInUp" [revealDelay]="400">
+            <a class="cta cta--primary" href="/solutions/">Explore our solutions</a>
+            <a class="cta cta--ghost" href="#form-projects">Talk to our team</a>
+        </div>
     </div>
+
+    <dl class="stats" appReveal="fadeIn" [revealDelay]="600">
+        @for (stat of stats; track stat.label) {
+            <div class="stat">
+                <dt class="stat-label">{{ stat.label }}</dt>
+                <dd class="stat-value" [appCountUp]="stat.value">{{ stat.value }}</dd>
+            </div>
+        }
+    </dl>
 </div>

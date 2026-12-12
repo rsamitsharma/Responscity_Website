@@ -1,26 +1,28 @@
 <div class="inner">
-    <header class="top d-flex flex-wrap">
-        <div class="intro">
-            <h2 class="heading" appReveal="fadeInUp" [revealDelay]="100">Meet some of our team members</h2>
-            <h6 class="all"><a href="/team/">view all Team</a></h6>
+    <header class="head d-flex flex-wrap align-items-end justify-content-between">
+        <div appReveal="fadeInUp">
+            <p class="eyebrow">Our team</p>
+            <h2 class="title">Meet the people behind Responscity</h2>
         </div>
-        <div class="hiring d-flex justify-content-end align-items-center">
-            <div class="bubble" appReveal="bounceIn" [revealDelay]="200" [revealSlow]="true">
-                <a class="bubble-link" href="/careers/">👋 We are hiring</a>
-            </div>
-        </div>
+        <a class="link" href="/team/">View the whole team</a>
     </header>
 
-    <div class="people" role="list">
-        @for (person of people; track person.url) {
-            <article class="person" role="listitem">
-                <a class="photo d-block" [href]="person.url" tabindex="-1">
-                    <img class="d-block w-100 h-auto" [src]="'/wp-content/uploads/2025/07/' + person.photo" [width]="person.width"
-                        height="841" alt="" loading="lazy">
-                </a>
-                <h3 class="name"><a [href]="person.url">{{ person.name }}</a></h3>
-                <p class="role">{{ person.role }}</p>
-            </article>
+    <div class="grid">
+        @for (person of people; track person.url; let i = $index) {
+            <a class="person" [href]="person.url" appReveal="fadeInUp" [revealDelay]="i * 100">
+                <span class="photo d-block">
+                    <img [src]="'/wp-content/uploads/2025/07/' + person.photo" [width]="person.width" height="841"
+                        alt="" loading="lazy">
+                </span>
+                <span class="name">{{ person.name }}</span>
+                <span class="role">{{ person.role }}</span>
+            </a>
         }
+
+        <a class="hiring d-flex flex-column" href="/careers/" appReveal="fadeInUp" [revealDelay]="300">
+            <span class="hiring-tag">👋 We're hiring</span>
+            <span class="hiring-title">Create a great career and grow your future with Responscity</span>
+            <span class="hiring-more">Open positions</span>
+        </a>
     </div>
 </div>

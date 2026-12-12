@@ -1,0 +1,160 @@
+<div id="top"></div>
+<div
+  data-elementor-type="header"
+  data-elementor-id="171"
+  class="elementor elementor-171 elementor-location-header"
+  data-elementor-post-type="elementor_library"
+></div>
+<div id="page" class="main-container">
+  <div id="main-content">
+    <div id="main" role="main" class="vamtam-main layout-full">
+      <article class="dccs-page">
+        <app-case-study-layout heading="Disaster Command Center for Industrial Safety" [tags]="tags"
+          photo="/images/dcc/dashboard.jpg" url="/case-studies/disaster-command-center/">
+          <div class="dccs-body">
+            <!-- Overview -->
+            <section class="sol-pair" aria-labelledby="dccs-overview-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">Overview</p>
+                <h2 id="dccs-overview-title" class="sol-heading">One live map for an industrial area’s emergencies</h2>
+              </div>
+              <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
+                Ankleshwar, in Gujarat’s Bharuch district, is one of India’s biggest chemical hubs, where plants
+                storing chemicals, gases and fuels stand side by side. Responscity built the Disaster Command Center
+                (DCC) to bring the area’s factories, emergency bases, vehicles and responders into one command system,
+                so a control room can see an incident the moment it is reported, alert the units nearest to it and
+                raise the response level by level, from the factory gate to the state.
+              </p>
+            </section>
+
+            <!-- Clutch rating and key numbers -->
+            <section class="sol-section sol-figures dccs-figures" appReveal="fadeInUp" aria-label="Key figures">
+              <app-clutch-rating />
+              <dl class="sol-stats">
+                @for (stat of stats; track stat.label) {
+                  <div class="sol-stat">
+                    <dt>{{ stat.label }}</dt>
+                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                  </div>
+                }
+              </dl>
+            </section>
+
+            <!-- The challenge -->
+            <section class="sol-section sol-pair" aria-labelledby="dccs-challenge-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">The challenge</p>
+                <h2 id="dccs-challenge-title" class="sol-heading">When minutes decide the outcome</h2>
+              </div>
+              <div appReveal="fadeInUp" [revealDelay]="150">
+                <p class="sol-text">
+                  When a plant has a fire, a gas leak or an explosion, the people who must act are spread across
+                  different offices and phone lists: the plant’s own safety team, fire stations, hospitals, police and
+                  district officials. Knowing what the plant stores, which ambulance or fire tender is nearest and who
+                  to call next all takes time that an emergency does not give.
+                </p>
+                <p class="sol-text">
+                  The aim was to have all of it known before anything goes wrong, so the response starts the moment the
+                  alarm is raised.
+                </p>
+              </div>
+            </section>
+
+            <!-- What we built -->
+            <section class="sol-section sol-suite" aria-labelledby="dccs-work-title">
+              <div class="sol-suite__intro" appReveal="fadeInUp">
+                <p class="sol-eyebrow">Our solution</p>
+                <h2 id="dccs-work-title" class="sol-heading">What Responscity built</h2>
+                <p class="sol-text">
+                  A command system for the whole area, from the hazard each factory carries to the last vehicle sent to
+                  the scene.
+                </p>
+                <a class="sol-button sol-button--outline dccs-more" href="/solutions/dcc/">See every DCC module</a>
+              </div>
+
+              <ol class="sol-modules">
+                @for (item of work; track item.title; let i = $index) {
+                  <li class="sol-module" appReveal="fadeInUp">
+                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        @for (d of item.icon; track $index) {
+                          <path [attr.d]="d" />
+                        }
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="sol-module__title">{{ item.title }}</h3>
+                      <p class="sol-module__text">{{ item.text }}</p>
+                    </div>
+                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                  </li>
+                }
+              </ol>
+            </section>
+
+            <!-- Results -->
+            <section class="sol-section sol-panel sol-panel--split" aria-labelledby="dccs-results-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow sol-eyebrow--light">Outcomes</p>
+                <h2 id="dccs-results-title" class="sol-panel__title">The results</h2>
+                <p class="sol-panel__text">
+                  Everything a control room needs, from the first alarm to the all-clear, on one screen.
+                </p>
+              </div>
+              <ul class="sol-results">
+                @for (result of results; track result; let i = $index) {
+                  <li class="sol-result" appReveal="fadeInUp" [revealDelay]="i * 100">
+                    <span class="sol-result__check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                    {{ result }}
+                  </li>
+                }
+              </ul>
+            </section>
+
+            <!-- Technology and call to action -->
+            <section class="sol-section sol-end" aria-label="Technology and contact">
+              <div class="sol-tech" appReveal="fadeInUp">
+                <div>
+                  <p class="sol-eyebrow">Technology</p>
+                  <h2 class="sol-tech__title">The technology behind DCC</h2>
+                </div>
+                <ul class="sol-tech__list">
+                  @for (technology of technologies; track technology) {
+                    <li>{{ technology }}</li>
+                  }
+                </ul>
+              </div>
+
+              <div class="sol-talk" appReveal="fadeInUp" [revealDelay]="100">
+                <div>
+                  <h2 class="sol-talk__title">Ready to protect your industrial estate?</h2>
+                  <p class="sol-talk__text">
+                    Tell us about your sites and responders, and we’ll show you how DCC would work for them.
+                  </p>
+                </div>
+                <a class="sol-talk__button" href="/#contact">Let’s talk</a>
+              </div>
+            </section>
+          </div>
+        </app-case-study-layout>
+      </article>
+    </div>
+  </div>
+  <div class="footer-wrapper">
+    <footer id="main-footer" class="main-footer">
+      <div
+        data-elementor-type="footer"
+        data-elementor-id="1273"
+        class="elementor elementor-1273 elementor-location-footer"
+        data-elementor-post-type="elementor_library"
+      ></div>
+    </footer>
+  </div>
+</div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>

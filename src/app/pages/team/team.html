@@ -8,86 +8,87 @@
         </div>
         <div id="main" role="main" class="vamtam-main layout-full">
             <article class="team-page">
-                <!-- Page intro -->
-                <header class="team-intro text-center">
-                    <div class="team-intro__badge d-table mx-auto rounded">
-                        <span class="text-uppercase fw-semibold">Team</span>
-                    </div>
-                </header>
+                <div class="team-inner">
+                    <!-- Page intro beside the office photo -->
+                    <header class="team-intro">
+                        <div class="team-intro__copy" appReveal="fadeInUp">
+                            <p class="team-eyebrow">Team</p>
+                            <h1 class="team-title">Get to know us better</h1>
+                            <p class="team-lead">
+                                Our staff has a variety of industry-recognized certifications and degrees.
+                            </p>
+                            <p class="team-statement">
+                                One of many ways that we aim to keep providing customers with the best possible service
+                                is our continued investment in the education and growth of our people. We only hire the
+                                most highly-skilled professionals, and continually train and keep them updated in the
+                                latest technologies so we can help you win and grow your business.
+                            </p>
+                            <a class="team-careers" href="/careers/">See open positions</a>
+                        </div>
+                        <figure class="team-photo" appReveal="fadeInUp" [revealDelay]="150">
+                            <img src="/wp-content/uploads/2025/07/New2-1.png" width="1663" height="920"
+                                fetchpriority="high" decoding="async" alt="The Responscity team at work in our office">
+                        </figure>
+                    </header>
 
-                <section class="team-hero text-center">
-                    <h1 class="team-hero__title fw-semibold" appReveal="fadeIn" revealSlow>Get to know us better</h1>
-                    <p class="team-hero__lead" appReveal="fadeIn" [revealDelay]="300" revealSlow>
-                        Our staff has a variety of industry-recognized certifications and degrees
-                    </p>
-                </section>
+                    <!-- Leadership -->
+                    <section class="team-section" aria-labelledby="team-leaders-title">
+                        <header class="team-section__head" appReveal="fadeInUp">
+                            <p class="team-eyebrow">Leadership</p>
+                            <h2 id="team-leaders-title" class="team-heading">Meet our leaders</h2>
+                        </header>
 
-                <div class="team-band" role="presentation"></div>
+                        <ul class="team-leaders">
+                            @for (leader of leaders; track leader.name; let i = $index) {
+                                <li appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <a class="team-leader" [href]="leader.href">
+                                        <div class="team-portrait team-portrait--large">
+                                            <img [src]="uploads + leader.photo" [width]="leader.width ?? 709"
+                                                [height]="leader.height ?? 841" decoding="async" alt="">
+                                        </div>
+                                        <div class="team-leader__body">
+                                            <h3 class="team-leader__name">{{ leader.name }}</h3>
+                                            <span class="team-leader__role">{{ leader.role }}</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </section>
 
-                <section class="team-statement">
-                    <p>
-                        One of many ways that we aim to keep providing customers with the best possible service is our
-                        continued investment in the education and growth of our people. We only hire the most
-                        highly-skilled professionals, and continually train and keep them updated in the latest
-                        technologies so we can help you win and grow your business.
-                    </p>
-                </section>
+                    <!-- The wider team, one grid per group -->
+                    <section class="team-section" aria-labelledby="team-members-title">
+                        <header class="team-section__head" appReveal="fadeInUp">
+                            <p class="team-eyebrow">Our people</p>
+                            <h2 id="team-members-title" class="team-heading">Meet some of our team members</h2>
+                        </header>
 
-                <!-- Leadership -->
-                <h2 class="team-leaders__title">Meet Our Leaders</h2>
-
-                <section class="team-leaders d-flex flex-wrap">
-                    @for (leader of leaders; track leader.name) {
-                    <article class="team-leader">
-                        <a class="team-leader__photo" [href]="leader.href" tabindex="-1">
-                            <img [src]="uploads + leader.photo" [width]="leader.width" height="841" [alt]="leader.name">
-                        </a>
-                        <h3 class="team-leader__name"><a [href]="leader.href">{{ leader.name }}</a></h3>
-                        <p class="team-leader__role">{{ leader.role }}</p>
-                    </article>
-                    }
-                </section>
-
-                <!-- The wider team -->
-                <div class="team-members">
-                    <div class="team-members__inner">
-                        <h2 class="team-members__title">Meet some of our Team members</h2>
-                    </div>
-                </div>
-
-                <div class="team-group">
-                    <h2 class="team-group__title team-group__title--heavy">→ Operational Team</h2>
-                </div>
-                <div class="team-group">
-                    <div class="team-grid team-grid--operations">
-                        @for (member of operations; track member.name) {
-                        <ng-container *ngTemplateOutlet="card; context: { $implicit: member }" />
+                        @for (group of groups; track group.title) {
+                            <div class="team-group">
+                                <h3 class="team-group__title" appReveal="fadeInUp">
+                                    {{ group.title }}
+                                    <span class="team-group__count">{{ group.members.length }}</span>
+                                </h3>
+                                <ul class="team-grid">
+                                    @for (member of group.members; track member.name; let i = $index) {
+                                        <li class="team-member" appReveal="fadeInUp" [revealDelay]="(i % 6) * 60">
+                                            <span class="team-portrait">
+                                                <img [src]="uploads + member.photo" [width]="member.width ?? 709"
+                                                    [height]="member.height ?? 841" loading="lazy" decoding="async"
+                                                    alt="">
+                                            </span>
+                                            <span class="team-member__name">{{ member.name }}</span>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
                         }
-                    </div>
+                    </section>
                 </div>
-
-                <div class="team-group team-group--spaced">
-                    <h2 class="team-group__title">→ Software Developer Team</h2>
-                </div>
-                <div class="team-developers">
-                    <div class="team-grid team-grid--developers">
-                        @for (member of developers; track member.name) {
-                        <ng-container *ngTemplateOutlet="card; context: { $implicit: member }" />
-                        }
-                    </div>
-                </div>
-
-                <ng-template #card let-member>
-                    <div class="team-member">
-                        <img class="d-block w-100 h-auto" [src]="uploads + member.photo" [width]="member.width ?? 709"
-                            [height]="member.height ?? 841" [alt]="member.name" loading="lazy">
-                        <h5 class="team-member__name">{{ member.name }}</h5>
-                    </div>
-                </ng-template>
             </article>
         </div>
     </div>
-    <div class="footer-wrapper" style="">
+    <div class="footer-wrapper">
         <footer id="main-footer" class="main-footer">
             <div data-elementor-type="footer" data-elementor-id="1273"
                 class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">

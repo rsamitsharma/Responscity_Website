@@ -11,119 +11,147 @@
       <article class="dhi-page">
         <app-case-study-layout heading="Digital House Identification" [tags]="tags"
           photo="/wp-content/uploads/2023/03/108504.jpg" url="/dhi/">
-          <div class="cs-body">
-            <!-- Intro -->
-            <section class="cs-intro">
-              <div class="cs-badge">Smarter Living in Action: Silvassa’s Digital House ID &amp; Citizen Connect System</div>
-              <p>
+          <div class="dhi-body">
+            <!-- Overview -->
+            <section class="sol-pair" aria-labelledby="dhi-overview-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">Overview</p>
+                <h2 id="dhi-overview-title" class="sol-heading">Smarter living in Silvassa, one house at a time</h2>
+              </div>
+              <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
                 To modernize citizen services and reduce resolution delays, Responscity implemented a fully digital
-                grievance redressal system in Silvassa—built on our Digital House Identification (DHI) platform. By
+                grievance redressal system in Silvassa, built on our Digital House Identification (DHI) platform. By
                 integrating NFC/QR tags with online tools and a mobile app for on-duty officers, we helped the Silvassa
-                Municipal Council deliver smarter, faster, and more transparent civic engagement
+                Municipal Council deliver smarter, faster and more transparent civic engagement.
               </p>
             </section>
 
-            <div class="cs-rule" role="presentation"></div>
-
             <!-- Clutch rating and key numbers -->
-            <section class="cs-stats d-flex flex-wrap">
-              <app-clutch-rating class="cs-clutch" />
-
-              @for (stat of stats; track stat.value) {
-                <div class="cs-stat">
-                  <div class="d-flex">
-                    <div class="cs-stat__value"><span>{{ stat.value }}</span></div>
-                    @if (stat.unit) {
-                      <div class="cs-stat__unit"><span>{{ stat.unit }}</span></div>
-                    }
+            <section class="sol-section sol-figures dhi-figures" appReveal="fadeInUp" aria-label="Key figures">
+              <app-clutch-rating />
+              <dl class="sol-stats">
+                @for (stat of stats; track stat.label) {
+                  <div class="sol-stat">
+                    <dt>{{ stat.label }}</dt>
+                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
                   </div>
-                  <p class="cs-stat__label">{{ stat.label }}</p>
-                </div>
-              }
+                }
+              </dl>
             </section>
 
-            <!-- The challenge and what we did -->
-            <section class="cs-work d-flex flex-wrap">
-              <div class="cs-work__copy">
-                <h2 class="cs-work__title">The Challenge</h2>
-                <div class="cs-work__text">
-                  <p>
-                    Before the solution was implemented, Silvassa struggled with haphazard complaint handling. Offline
-                    processes, lost paperwork, delays, and citizen frustration were common—despite genuine intentions from
-                    the municipality to serve better. There was no structured platform, and citizens had no visibility or
-                    communication channel once a complaint was filed.
-                  </p>
-                </div>
+            <!-- The challenge -->
+            <section class="sol-section sol-split" aria-labelledby="dhi-challenge-title">
+              <figure class="sol-split__photo dhi-photo" appReveal="fadeInUp">
+                <img src="/wp-content/uploads/2025/07/beautiful-bildings-with-lights-hong-kong-2.jpg" width="742"
+                  height="1024" loading="lazy" decoding="async" alt="A city at night, with light trails along its roads">
+              </figure>
+              <div appReveal="fadeInUp" [revealDelay]="150">
+                <p class="sol-eyebrow">The challenge</p>
+                <h2 id="dhi-challenge-title" class="sol-heading">Complaints went in, and nothing came back</h2>
+                <p class="sol-text">
+                  Before the solution, Silvassa struggled with haphazard complaint handling. Offline processes, lost
+                  paperwork, delays and citizen frustration were common, despite the municipality’s genuine wish to
+                  serve better. There was no structured platform, and once a complaint was filed, citizens had no
+                  visibility and no way to follow up.
+                </p>
+              </div>
+            </section>
 
-                <h2 class="cs-work__title cs-work__title--second">What did Responscity do</h2>
-                <div class="cs-work__text">
-                  <p>Responscity delivered a 3-tier digital solution:</p>
-                  <ol>
-                    @for (tier of tiers; track tier.title) {
-                      <li><p><strong>{{ tier.title }}</strong><br>{{ tier.text }}</p></li>
-                    }
-                  </ol>
-                </div>
+            <!-- What we did: the three tiers -->
+            <section class="sol-section sol-suite" aria-labelledby="dhi-work-title">
+              <div class="sol-suite__intro" appReveal="fadeInUp">
+                <p class="sol-eyebrow">Our solution</p>
+                <h2 id="dhi-work-title" class="sol-heading">What Responscity did</h2>
+                <p class="sol-text">
+                  Responscity delivered a three-tier digital solution, from the tag on every front door to the app in
+                  every officer’s pocket.
+                </p>
               </div>
 
-              <div class="cs-work__media">
-                <img class="cs-work__image d-block w-100 h-auto"
-                  src="/wp-content/uploads/2025/07/beautiful-bildings-with-lights-hong-kong-2.jpg" width="742" height="1024"
-                  alt="A city at night, with light trails along its roads">
-              </div>
+              <ol class="sol-modules">
+                @for (tier of tiers; track tier.title; let i = $index) {
+                  <li class="sol-module" appReveal="fadeInUp">
+                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        @for (d of tier.icon; track $index) {
+                          <path [attr.d]="d" />
+                        }
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="sol-module__title">{{ tier.title }}</h3>
+                      <p class="sol-module__text">{{ tier.text }}</p>
+                    </div>
+                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                  </li>
+                }
+              </ol>
             </section>
 
             <!-- Impact -->
-            <section class="cs-impact d-flex flex-wrap justify-content-center">
-              @for (impact of impacts; track impact.title) {
-                <div class="cs-impact__item d-flex flex-column text-center">
-                  <img class="cs-impact__icon" [src]="'/images/dhi/' + impact.icon + '.svg'" width="80" height="80" alt="">
-                  <h4 class="cs-impact__title">{{ impact.title }}</h4>
-                  <p class="cs-impact__text">{{ impact.text }}</p>
-                </div>
-              }
+            <section class="sol-section" aria-labelledby="dhi-impact-title">
+              <header class="sol-section__head" appReveal="fadeInUp">
+                <p class="sol-eyebrow">Impact</p>
+                <h2 id="dhi-impact-title" class="sol-heading">What changed for citizens and officers</h2>
+              </header>
+              <ul class="sol-impacts">
+                @for (impact of impacts; track impact.title; let i = $index) {
+                  <li class="sol-impact" appReveal="fadeInUp" [revealDelay]="i * 100">
+                    <img class="sol-impact__icon" [src]="'/images/dhi/' + impact.icon + '.svg'" width="56" height="56"
+                      alt="">
+                    <h3 class="sol-impact__title">{{ impact.title }}</h3>
+                    <p class="sol-impact__text">{{ impact.text }}</p>
+                  </li>
+                }
+              </ul>
             </section>
 
             <!-- Results -->
-            <section class="cs-results">
-              <div class="cs-results__shape" [appScrollMotion]="-2">
-                <img src="/wp-content/uploads/2023/03/shape-down-purple.svg" width="291" height="294" alt="">
+            <section class="sol-section sol-panel sol-panel--split" aria-labelledby="dhi-results-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow sol-eyebrow--light">Outcomes</p>
+                <h2 id="dhi-results-title" class="sol-panel__title">The results</h2>
+                <p class="sol-panel__text">
+                  Silvassa became India’s first city to put NFC and QR tags on every residential property for civic
+                  services.
+                </p>
               </div>
-              <h2 class="cs-results__title">The Results</h2>
-              <div class="d-flex flex-wrap">
-                @for (column of results; track $index) {
-                  <ul class="cs-results__list">
-                    @for (result of column; track result) {
-                      <li class="d-flex align-items-center">
-                        <span class="cs-results__check" aria-hidden="true"></span>
-                        <span class="cs-results__text">{{ result }}</span>
-                      </li>
-                    }
-                  </ul>
+              <ul class="sol-results">
+                @for (result of results; track result; let i = $index) {
+                  <li class="sol-result" appReveal="fadeInUp" [revealDelay]="i * 100">
+                    <span class="sol-result__check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                    {{ result }}
+                  </li>
                 }
-              </div>
+              </ul>
             </section>
 
             <!-- Technology and call to action -->
-            <section class="cs-cta d-flex flex-wrap">
-              <div class="cs-card cs-card--tech d-flex flex-column justify-content-between">
-                <h2 class="cs-card__title">The technology that we use to support Smart City</h2>
-                <ul class="cs-card__techs d-flex flex-wrap">
+            <section class="sol-section sol-end" aria-label="Technology and contact">
+              <div class="sol-tech" appReveal="fadeInUp">
+                <div>
+                  <p class="sol-eyebrow">Technology</p>
+                  <h2 class="sol-tech__title">The technology behind DHI</h2>
+                </div>
+                <ul class="sol-tech__list">
                   @for (technology of technologies; track technology) {
                     <li>{{ technology }}</li>
                   }
                 </ul>
               </div>
 
-              <div class="cs-card cs-card--talk d-flex flex-column justify-content-between">
-                <h2 class="cs-card__title">Ready to elevate your city with smart solution?</h2>
-                <div class="d-flex justify-content-between align-items-end">
-                  <div class="cs-card__action"><a class="btn btn-pale" href="#form">Let’s Talk</a></div>
-                  <div class="cs-card__photo">
-                    <img src="/wp-content/uploads/2023/03/pexels-djordje-petrovic-2102416.jpg" width="550" height="467"
-                      alt="" loading="lazy">
-                  </div>
+              <div class="sol-talk" appReveal="fadeInUp" [revealDelay]="100">
+                <div>
+                  <h2 class="sol-talk__title">Bring Digital House ID to your city</h2>
+                  <p class="sol-talk__text">Tell us about your city and we’ll show you how DHI would work there.</p>
                 </div>
+                <a class="sol-talk__button" href="/#contact">Let’s talk</a>
               </div>
             </section>
           </div>

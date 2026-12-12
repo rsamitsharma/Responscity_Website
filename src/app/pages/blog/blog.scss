@@ -1,49 +1,14 @@
-/* Blog listing page.
-   Layout comes from Bootstrap classes in blog.html; this file holds only the
-   values Bootstrap has no utility for (brand colours, exact sizes, breakpoints).
-   Everything is nested under `.blog-page` so it outranks the theme's global
-   `.elementor-kit-5 h1 / h3` rules that still apply to every page. */
+/* Blog listing page: intro, a featured story, a grid of the other posts and a
+   contact card. Everything is nested under `.blog-page` so it outranks the
+   theme's global `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to
+   every page. */
 
-@use '../../shared/page-theme' as theme;
-
-$ink: #242627;
-$heading: #0a0d31;
-$muted: rgba(0, 0, 0, 0.6);
-$badge-text: #5f6567;
-$panel: #f5f5f5;
-$border: rgba(0, 0, 0, 0.15);
-$category: #adadad;
-$accent: #010ed0;
-
-// The theme's breakpoints: tablet is <= 1024px, mobile is <= 767px,
-// so desktop starts at 1025px.
-$tablet: 1024px;
-$mobile: 767px;
-$desktop: 1025px;
-
-@mixin tablet {
-  @media (max-width: $tablet) {
-    @content;
-  }
-}
-
-@mixin mobile {
-  @media (max-width: $mobile) {
-    @content;
-  }
-}
-
-@keyframes blog-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+@use '../../shared/page-theme' as *;
 
 .blog-page {
-  // Bootstrap's grid assumes border-box sizing, which normally comes from its
+  @include soft-page(96px);
+
+  // Bootstrap assumes border-box sizing, which normally comes from its
   // Reboot — left out of this project (see styles.scss).
   &,
   *,
@@ -52,269 +17,363 @@ $desktop: 1025px;
     box-sizing: border-box;
   }
 
-  /* ---- Shared section frame: 1280px content, 30px gutters ($phone-gutter on phones) */
-  .blog-section {
-    padding-inline: 30px;
-
-    @include mobile {
-      padding-inline: theme.$phone-gutter;
-    }
-  }
-
-  .blog-section__inner {
+  .blog-inner {
+    position: relative;
     max-width: 1280px;
     margin-inline: auto;
   }
 
-  .blog-featured__image img,
-  .blog-card__image img {
-    display: block;
-    border-radius: 10px;
+  /* ---- Intro ---------------------------------------------------------------------- */
+  .blog-intro {
+    max-width: 720px;
+    margin-bottom: 48px;
+
+    @include mobile {
+      margin-bottom: 32px;
+    }
   }
 
-  .blog-read-more {
+  .blog-eyebrow {
+    @include eyebrow;
+  }
+
+  .blog-title {
+    @include title;
+    font-size: clamp(36px, 4.2vw, 56px);
+    line-height: 1.08;
+    text-transform: none;
+  }
+
+  .blog-lead {
+    @include lead;
+    max-width: 640px;
+    margin-top: 20px;
+  }
+
+  /* ---- Shared: topic chips and the "read" link ------------------------------------ */
+  .blog-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .blog-chip {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background-color: $accent-soft;
     font-family: var(--rc-font-heading);
     font-size: 12px;
-    line-height: 1.3;
-  }
+    font-weight: 600;
+    line-height: 1.2;
+    color: $accent;
 
-  /* ---- Intro: badge, title, lead ------------------------------------------ */
-  .blog-intro {
-    max-width: 860px;
-    margin-inline: auto;
-    padding: calc(5vh + 30px) 40px calc(1vh + 10px);
-
-    @include mobile {
-      padding: 30px theme.$phone-gutter 1vh;
+    &--featured {
+      background-color: $navy;
+      color: #fff;
     }
   }
 
-  .blog-intro__badge {
-    margin-bottom: 20px;
-    padding: 4px 9px 6px;
-    background-color: $panel;
-
-    span {
-      font-family: var(--rc-font-heading);
-      font-size: 10px;
-      line-height: 17px;
-      letter-spacing: 1px;
-      color: $badge-text;
-    }
-
-    @include mobile {
-      margin-bottom: 10px;
-    }
+  // The whole card is the link; this only shows where it goes.
+  .blog-more {
+    @include arrow-link;
+    font-size: 14px;
   }
 
-  .blog-intro__title {
-    margin: 0 0 20px;
-    font-family: var(--rc-font-heading);
-    font-size: 60px;
-    line-height: 1;
-    letter-spacing: -1px;
-    color: $heading;
-
-    @include tablet {
-      font-size: 35px;
-    }
-
-    @include mobile {
-      margin-bottom: 15px;
-      font-size: 30px;
-    }
+  .blog-featured:hover .blog-more::after,
+  .blog-card:hover .blog-more::after {
+    transform: translateX(4px);
   }
 
-  .blog-intro__lead {
-    margin: 0 0 20px;
-    font-size: 20px;
-    line-height: 30px;
-    color: $muted;
-
-    @include mobile {
-      margin-bottom: 15px;
-    }
-  }
-
-  // Desktop only: the title and lead fade in on load.
-  @media (min-width: $desktop) {
-    .blog-intro__title,
-    .blog-intro__lead {
-      animation: blog-fade-in 2s both;
-    }
-
-    .blog-intro__lead {
-      animation-delay: 0.3s;
-    }
-  }
-
-  /* ---- Featured post (tablet + desktop) ----------------------------------- */
+  /* ---- Featured story ------------------------------------------------------------- */
   .blog-featured {
-    margin-bottom: 40px;
-  }
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background-color: #fff;
+    box-shadow: $shadow;
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s $ease;
 
-  .blog-featured__panel {
-    padding-block: 6.5vh;
-    border-radius: 10px;
-    background-color: $panel;
+    &:hover {
+      box-shadow: $shadow-hover;
+      transform: translateY(-4px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: 3px;
+    }
 
     @include tablet {
-      padding-block: 4vh;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      border-radius: $radius;
     }
   }
 
-  .blog-featured__post {
-    width: 88%;
+  .blog-featured__media {
+    display: block;
+    min-height: 360px;
+    overflow: hidden;
 
-    @include tablet {
+    img {
+      display: block;
       width: 100%;
-      padding-inline: 30px;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s $ease;
+    }
+
+    @include tablet {
+      min-height: 340px;
+    }
+
+    @include mobile {
+      min-height: 0;
+      aspect-ratio: 16 / 10;
     }
   }
 
-  .blog-featured__text {
-    padding: 8% 5% 8% 0;
+  .blog-featured:hover .blog-featured__media img {
+    transform: scale(1.04);
+  }
+
+  .blog-featured__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 44px;
 
     @include tablet {
-      padding: 30px 30px 30px 0;
+      padding: 36px;
+    }
+
+    @include mobile {
+      padding: 24px 20px 28px;
     }
   }
 
   .blog-featured__title {
-    margin: 0 0 25px;
+    margin: 0;
     font-family: var(--rc-font-heading);
-    font-size: 30px;
+    font-size: clamp(22px, 2.2vw, 30px);
+    font-weight: 600;
     line-height: 1.2;
-    color: $heading;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: $navy;
+    transition: color 0.25s;
+  }
 
-    @include tablet {
-      margin-bottom: 20px;
-      font-size: 24px;
-      line-height: 1.1;
-    }
+  .blog-featured:hover .blog-featured__title {
+    color: $accent;
   }
 
   .blog-featured__excerpt {
-    margin: 0 0 20px;
-    line-height: 1.4;
-    color: $muted;
+    display: block;
+    margin: 14px 0 24px;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    color: $copy;
   }
 
-  .blog-featured__image {
-    width: 55%;
-
-    img {
-      aspect-ratio: 4 / 3;
-    }
-  }
-
-  /* ---- Mobile featured card and posts grid -------------------------------- */
-  .blog-featured-mobile {
-    margin-bottom: 30px;
-
-    .blog-card {
-      border-width: 0;
-      background-color: $panel;
-    }
-  }
-
-  .blog-grid {
-    padding-bottom: 201px;
-
-    .row {
-      --bs-gutter-x: 30px;
-      --bs-gutter-y: 40px;
-
-      @include tablet {
-        --bs-gutter-x: 20px;
-        --bs-gutter-y: 30px;
-      }
-    }
+  /* ---- All articles --------------------------------------------------------------- */
+  .blog-all {
+    margin-top: 80px;
 
     @include tablet {
-      padding-bottom: 81px;
+      margin-top: 64px;
     }
 
     @include mobile {
-      padding-bottom: 61px;
+      margin-top: 48px;
+    }
+  }
+
+  .blog-all__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid $line;
+  }
+
+  .blog-all__title {
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: $navy;
+  }
+
+  .blog-all__count {
+    font-family: var(--rc-font-heading);
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba($navy, 0.5);
+  }
+
+  // Four across on desktop, two on narrower screens, one on phones.
+  // Three to a row on desktop, two on small laptops and tablets, one on phones.
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    // Two to a row: a last card on its own takes the whole row. The cards are
+    // image-beside-text there, so it stays short.
+    @media (min-width: 768px) and (max-width: 1200px) {
+      > li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
     }
   }
 
   .blog-card {
-    padding: 18px 20px 30px;
-    border: 1px solid $border;
-    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid $line;
+    border-radius: $radius;
+    background-color: #fff;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s $ease;
 
-    @include tablet {
-      padding: 10px 15px 15px;
+    &:hover {
+      border-color: transparent;
+      box-shadow: $shadow-hover;
+      transform: translateY(-4px);
     }
 
-    @include mobile {
-      padding: 10px 10px 15px;
+    &:focus-visible {
+      outline: 2px solid $accent;
+      outline-offset: 3px;
     }
+
   }
 
-  .blog-card__image {
-    margin-bottom: 20px;
+  .blog-card__media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background-color: $surface;
+    overflow: hidden;
 
     img {
-      aspect-ratio: 100 / 55;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s $ease;
     }
   }
 
-  .blog-card__category {
-    margin-bottom: 13px;
-    padding-inline: 15px;
-    font-family: var(--rc-font-heading);
-    font-size: 10px;
-    line-height: 17px;
-    letter-spacing: 1px;
-    color: $category;
+  .blog-card:hover .blog-card__media img {
+    transform: scale(1.04);
+  }
 
-    a {
-      color: inherit;
-
-      &:hover {
-        color: $accent;
-      }
+  // Two to a row (small laptops, tablets): image beside the text keeps the cards short.
+  @media (min-width: 768px) and (max-width: 1200px) {
+    .blog-card {
+      flex-direction: row;
     }
 
-    @include tablet {
-      padding-inline: 10px;
+    .blog-card__media {
+      flex: 0 0 38%;
+      aspect-ratio: auto;
     }
   }
 
-  .blog-card__text {
-    padding-inline: 15px;
+  .blog-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 22px 24px;
 
-    @include tablet {
-      padding-inline: 10px;
+    .blog-meta {
+      margin-bottom: 12px;
     }
   }
 
   .blog-card__title {
-    margin: 0 0 20px;
+    margin: 0;
     font-family: var(--rc-font-heading);
-    font-size: 20px;
-    line-height: 1.3;
-    color: $heading;
-
-    @include tablet {
-      font-size: 18px;
-    }
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: $navy;
+    transition: color 0.25s;
 
     @include mobile {
-      font-size: 16px;
+      font-size: 18px;
     }
   }
 
+  .blog-card:hover .blog-card__title {
+    color: $accent;
+  }
+
+  // Three lines at most, so the cards in a row stay level.
   .blog-card__excerpt {
-    margin: 0 0 20px;
-    line-height: 1.4;
-    color: $ink;
+    display: -webkit-box;
+    margin: 10px 0 18px;
+    font-family: var(--rc-font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: $copy;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+
+  // Pinned to the bottom of the card.
+  .blog-card .blog-more {
+    margin-top: auto;
+  }
+
+  /* ---- Closing contact card (shared app-cta-band) -------------------------------- */
+  .blog-cta {
+    margin-top: 80px;
+
+    @include tablet {
+      margin-top: 64px;
+    }
 
     @include mobile {
-      line-height: 1.5;
+      margin-top: 48px;
     }
   }
 }

@@ -1,0 +1,44 @@
+/* Disaster Command Center case study (route /case-studies/disaster-command-center/).
+   The header and "More case studies" row come from the shared case-study
+   layout, and the body from the shared solution-page blocks
+   (shared/_solution-page.scss).
+   Everything is nested under `.dccs-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
+
+.dccs-page {
+  @include solution-blocks;
+
+  .dccs-body {
+    max-width: 1280px;
+    margin: 96px auto 0;
+
+    @include tablet {
+      margin-top: 72px;
+    }
+
+    @include mobile {
+      margin-top: 56px;
+    }
+  }
+
+  // Closer to the overview than a new section would be.
+  .dccs-figures {
+    margin-top: 64px;
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
+
+  // The dashboard screenshot, cropped from the right so the filter panel on its left stays whole.
+  .cl-hero__photo img {
+    object-position: 0% 50%;
+  }
+
+  .dccs-more {
+    margin-top: 28px;
+  }
+}

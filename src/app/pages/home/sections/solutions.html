@@ -1,16 +1,46 @@
-<div class="inner">
-    <h2 class="heading">Pioneering solutions that set industry standards.</h2>
+<div class="inner layout">
+    <header class="head" appReveal="fadeInUp">
+        <p class="eyebrow">What we do</p>
+        <h2 class="title">Pioneering solutions that set industry standards.</h2>
+        <p class="lead">
+            Our expertise spans smart city management, e-governance platforms, and advanced disaster response
+            systems, all designed to foster sustainable and efficient communities.
+        </p>
+        <div class="head-links d-flex flex-wrap align-items-center">
+            <a class="cta" href="/solutions/">View all services</a>
+            <a class="link" href="/why-us/">Why choose us</a>
+        </div>
 
-    <div class="cards d-flex flex-wrap justify-content-between">
-        @for (card of cards; track card.url) {
-            <a class="card-link d-block" [href]="card.url">
-                <img class="icon" [src]="'/images/home/' + card.icon + '.svg'" [width]="card.iconSize"
-                    [height]="card.iconSize" [style.height.px]="card.iconSize" alt="">
-                <h3 class="title fw-semibold">{{ card.title }}</h3>
-                <div class="text">{{ card.text }}</div>
-            </a>
+        <div class="stack">
+            <span class="stack-label">Built with</span>
+            <ul class="chips d-flex flex-wrap">
+                @for (tech of technologies; track tech) {
+                    <li class="chip">{{ tech }}</li>
+                }
+            </ul>
+        </div>
+    </header>
+
+    <ol class="services">
+        @for (card of cards; track card.url; let i = $index) {
+            <li appReveal="fadeInUp" [revealDelay]="i * 80">
+                <a class="service" [href]="card.url">
+                    <span class="icon" [style.--icon]="'url(/images/home/' + card.icon + '.svg)'" aria-hidden="true"></span>
+                    <span class="service-body">
+                        <span class="service-title">
+                            <span class="service-number">0{{ i + 1 }}</span>
+                            {{ card.title }}
+                        </span>
+                        <span class="service-text">{{ card.text }}</span>
+                    </span>
+                    <span class="go" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                    </span>
+                </a>
+            </li>
         }
-    </div>
-
-    <div><a class="link" href="/solutions/">View all services</a></div>
+    </ol>
 </div>

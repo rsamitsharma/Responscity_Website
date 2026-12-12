@@ -1,0 +1,1398 @@
+/* Building blocks shared by the solution pages (Disaster Management,
+   e-Governance, …) and the case-study bodies, all named `sol-*`. A page
+   includes them inside its own page class, which keeps them above the theme's
+   global `.elementor-kit-5 h1 / h2 / h3 / a` rules:
+
+     .eg-page {
+       @include solution-page;   // the soft page background and every block
+       // page-only layout here
+     }
+
+   A case study's body sits inside the case-study layout, which already draws
+   the page background, so it takes the blocks alone:
+
+     .cc-page {
+       @include solution-blocks;
+     }
+*/
+
+@use 'page-theme' as *;
+
+$light-eyebrow: $accent-light; // as on About and Why us
+$alert: #ff7a7a; // the highlighted words in the fact cards, as in the original charts
+
+@mixin solution-page {
+  @include soft-page(120px);
+  @include solution-blocks;
+}
+
+@mixin solution-blocks {
+  // Bootstrap assumes border-box sizing, which normally comes from its
+  // Reboot — left out of this project (see styles.scss).
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  .sol-inner {
+    position: relative;
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+
+  /* ---- Shared ----------------------------------------------------------------------- */
+  .sol-eyebrow {
+    @include eyebrow;
+
+    &--light {
+      color: $light-eyebrow;
+    }
+  }
+
+  .sol-heading {
+    @include title;
+    max-width: 920px;
+    text-transform: none;
+  }
+
+  .sol-text {
+    max-width: 560px;
+    margin: 0;
+    font-family: var(--rc-font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    color: $copy;
+
+    + .sol-text {
+      margin-top: 16px;
+    }
+
+    @include mobile {
+      font-size: 16px;
+    }
+  }
+
+  // Keeps a hyphenated word such as "e-governance" on one line.
+  .sol-nowrap {
+    white-space: nowrap;
+  }
+
+  .sol-button {
+    @include button;
+
+    &--outline {
+      @include button(outline);
+    }
+  }
+
+  .sol-section {
+    margin-top: 128px;
+
+    @include tablet {
+      margin-top: 96px;
+    }
+
+    @include mobile {
+      margin-top: 72px;
+    }
+  }
+
+  .sol-section__head {
+    margin-bottom: 40px;
+
+    @include mobile {
+      margin-bottom: 28px;
+    }
+  }
+
+  /* ---- Intro: copy beside a photo --------------------------------------------------- */
+  .sol-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 64px;
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    @include mobile {
+      gap: 32px;
+    }
+  }
+
+  .sol-title {
+    @include title;
+    font-size: clamp(36px, 4.2vw, 56px);
+    line-height: 1.08;
+    text-transform: none;
+  }
+
+  .sol-lead {
+    @include lead;
+    max-width: 640px;
+    margin-top: 20px;
+  }
+
+  .sol-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+
+    @include mobile {
+      margin-top: 28px;
+    }
+  }
+
+  // Square beside the copy, wide when stacked.
+  .sol-hero__photo {
+    margin: 0;
+    aspect-ratio: 1;
+    border-radius: $radius-lg;
+    background-color: $surface;
+    box-shadow: $shadow;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include tablet {
+      aspect-ratio: 16 / 9;
+    }
+
+    @include mobile {
+      aspect-ratio: 4 / 3;
+      border-radius: $radius;
+    }
+  }
+
+  // Intro on its own, when the visual is a full-width showcase below it.
+  .sol-intro {
+    max-width: 900px;
+    margin-bottom: 48px;
+
+    @include mobile {
+      margin-bottom: 32px;
+    }
+  }
+
+  // A product screenshot (a laptop or phone mock-up) on a soft panel.
+  .sol-showcase {
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 72px 64px 48px;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background:
+      radial-gradient(50% 60% at 50% 100%, rgba($accent, 0.14), transparent 70%),
+      linear-gradient(180deg, $surface, $surface-deep);
+    overflow: hidden;
+    isolation: isolate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba($navy, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba($navy, 0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, #000 10%, transparent 75%);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 980px;
+      height: auto;
+      filter: drop-shadow(0 30px 40px rgba($navy, 0.18));
+    }
+
+    @include tablet {
+      padding: 48px 32px 32px;
+    }
+
+    @include mobile {
+      padding: 28px 14px 18px;
+      border-radius: $radius;
+    }
+  }
+
+  // A heading on the left and its text on the right.
+  .sol-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 80px;
+
+    .sol-text {
+      max-width: 680px;
+      font-size: 19px;
+    }
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    @include mobile {
+      .sol-text {
+        font-size: 17px;
+      }
+    }
+  }
+
+  // A photo beside a heading and its text. Once stacked, the photo goes under the
+  // text, so it never sits straight after the hero's photo.
+  .sol-split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 72px;
+
+    .sol-heading {
+      margin-bottom: 20px;
+    }
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    @include mobile {
+      gap: 28px;
+    }
+  }
+
+  .sol-split__photo {
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: $radius-lg;
+    background-color: $surface;
+    box-shadow: $shadow;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include tablet {
+      order: 1;
+      aspect-ratio: 16 / 9;
+    }
+
+    @include mobile {
+      aspect-ratio: 4 / 3;
+      border-radius: $radius;
+    }
+  }
+
+  /* ---- Benefits --------------------------------------------------------------------- */
+  .sol-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+
+  .sol-benefit {
+    margin: 0;
+    padding: 28px;
+    border: 1px solid $line;
+    border-radius: $radius;
+    background-color: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s $ease;
+
+    &:hover {
+      border-color: transparent;
+      box-shadow: $shadow-hover;
+      transform: translateY(-4px);
+    }
+
+    @include mobile {
+      padding: 22px 20px;
+    }
+  }
+
+  .sol-benefit__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 32px;
+    border-radius: 12px;
+    background-color: $accent;
+    box-shadow: 0 8px 20px rgba($accent, 0.25);
+    color: #fff;
+
+    @include mobile {
+      margin-bottom: 20px;
+    }
+  }
+
+  // Cards that carry a title only: the icon sits beside it on phones.
+  .sol-benefits--compact {
+    @include mobile {
+      .sol-benefit {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px;
+      }
+
+      .sol-benefit__icon {
+        flex: none;
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .sol-benefit__title {
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+    color: $navy;
+  }
+
+  .sol-benefit__text {
+    margin: 10px 0 0;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: $copy;
+  }
+
+  /* ---- Navy panel and fact cards ---------------------------------------------------- */
+  .sol-panel {
+    position: relative;
+    padding: 72px 64px;
+    border-radius: $radius-lg;
+    background:
+      radial-gradient(55% 80% at 100% 0%, rgba($accent, 0.5), transparent 70%),
+      linear-gradient(160deg, $navy-2 0%, $navy 70%);
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+
+    // Faint grid lines in the top-right corner.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 50% 70% at 100% 0%, #000 10%, transparent 70%);
+    }
+
+    @include tablet {
+      padding: 56px 40px;
+    }
+
+    @include mobile {
+      padding: 40px 20px 20px;
+      border-radius: $radius;
+    }
+  }
+
+  .sol-panel__title {
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: clamp(28px, 3.2vw, 44px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: #fff;
+  }
+
+  .sol-panel__text {
+    max-width: 560px;
+    margin: 20px 0 0;
+    font-family: var(--rc-font-body);
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.72);
+
+    @include mobile {
+      font-size: 16px;
+    }
+  }
+
+  // The heading and its text on the left, the results stacked on the right;
+  // for a short list that would leave a gap in the three-column grid.
+  .sol-panel--split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 64px;
+
+    .sol-results {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 0;
+    }
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+
+      .sol-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @include mobile {
+      gap: 32px;
+
+      .sol-results {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  // A figure on a glassy card: icon, label, the statement and its source.
+  .sol-fact {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(6px);
+
+    @include mobile {
+      padding: 28px 22px;
+      border-radius: 14px;
+    }
+  }
+
+  .sol-fact__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 28px;
+    border-radius: 14px;
+    background-color: rgba($alert, 0.14);
+    color: $alert;
+  }
+
+  .sol-fact__label {
+    margin: 0 0 10px;
+    font-family: var(--rc-font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $alert;
+  }
+
+  .sol-fact__text {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--rc-font-heading);
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: #fff;
+
+    span {
+      color: $alert;
+    }
+  }
+
+  // Pinned to the bottom so cards in a row line up.
+  .sol-fact__source {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--rc-font-body);
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .sol-fact__text + .sol-fact__source {
+    margin-top: 20px;
+  }
+
+  /* ---- The suite: intro stays in view beside the modules ---------------------------- */
+  .sol-suite {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 80px;
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    @include mobile {
+      gap: 28px;
+    }
+  }
+
+  .sol-suite__intro {
+    .sol-heading {
+      margin-bottom: 20px;
+    }
+
+    @include desktop {
+      position: sticky;
+      top: 140px;
+    }
+  }
+
+  .sol-modules {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include mobile {
+      gap: 12px;
+    }
+  }
+
+  .sol-module {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 24px;
+    margin: 0;
+    padding: 28px;
+    border: 1px solid $line;
+    border-radius: 20px;
+    background-color: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s $ease;
+
+    &:hover {
+      border-color: transparent;
+      box-shadow: $shadow-hover;
+      transform: translateY(-3px);
+    }
+
+    @include mobile {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px;
+      padding: 22px 18px;
+      border-radius: $radius;
+    }
+  }
+
+  .sol-module__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    background-color: $surface;
+
+    img {
+      display: block;
+      width: 38px;
+      height: 38px;
+    }
+
+    @include mobile {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+
+      img {
+        width: 32px;
+        height: 32px;
+      }
+    }
+  }
+
+  // A stroke icon in place of a coloured image.
+  .sol-module__icon--line {
+    background-color: $accent-soft;
+    color: $accent;
+
+    svg {
+      display: block;
+      width: 26px;
+      height: 26px;
+    }
+
+    @include mobile {
+      svg {
+        width: 22px;
+        height: 22px;
+      }
+    }
+  }
+
+  .sol-module__title {
+    margin: 4px 0 8px;
+    font-family: var(--rc-font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+    color: $navy;
+
+    @include mobile {
+      margin-top: 2px;
+      font-size: 18px;
+    }
+  }
+
+  .sol-module__text {
+    margin: 0;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: $copy;
+  }
+
+  .sol-module__index {
+    font-family: var(--rc-font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: rgba($navy, 0.3);
+
+    @include mobile {
+      display: none;
+    }
+  }
+
+  /* ---- Results, on a navy panel ---------------------------------------------------- */
+  // Key numbers in a row, divided by hairlines; two by two on tablet and phone.
+  .sol-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 48px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 8px;
+      margin-top: 40px;
+    }
+
+    @include mobile {
+      margin-top: 32px;
+    }
+  }
+
+  // The label comes first in the markup (dt before dd) but sits under the number.
+  .sol-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 32px 24px 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+
+    &:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    dt {
+      font-family: var(--rc-font-body);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    dd {
+      margin: 0;
+      font-family: var(--rc-font-heading);
+      font-size: clamp(32px, 3.2vw, 48px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+    }
+
+    @include tablet {
+      padding: 24px 16px 0 0;
+      border-left: 0;
+
+      &:nth-child(even) {
+        padding-left: 16px;
+      }
+    }
+
+    @include mobile {
+      padding-top: 20px;
+
+      dt {
+        font-size: 13px;
+      }
+    }
+  }
+
+  .sol-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 40px;
+    }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+  }
+
+  .sol-result {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 0;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: $radius;
+    background-color: rgba(255, 255, 255, 0.05);
+    font-family: var(--rc-font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.85);
+
+    @include mobile {
+      padding: 18px 16px;
+      font-size: 15px;
+    }
+  }
+
+  .sol-result__check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: $accent;
+    box-shadow: 0 0 0 4px rgba($accent, 0.25);
+    color: #fff;
+  }
+
+  /* ---- Closing card: text and button beside a picture ------------------------------- */
+  .sol-closing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background-color: #fff;
+    box-shadow: $shadow;
+    overflow: hidden;
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @include mobile {
+      border-radius: $radius;
+    }
+  }
+
+  .sol-closing__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 56px;
+
+    .sol-heading {
+      margin-bottom: 16px;
+    }
+
+    .sol-text {
+      margin-bottom: 32px;
+    }
+
+    @include tablet {
+      padding: 44px 40px;
+    }
+
+    @include mobile {
+      padding: 32px 22px;
+
+      .sol-text {
+        margin-bottom: 24px;
+      }
+    }
+  }
+
+  // Illustrations here have a white background, so they sit on white.
+  .sol-closing__media {
+    display: grid;
+    place-items: center;
+    padding: 32px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @include tablet {
+      order: -1;
+      padding: 32px 40px 0;
+    }
+
+    @include mobile {
+      padding: 20px 16px 0;
+    }
+  }
+
+  // A photo instead: it fills its half edge to edge, at whatever height the copy sets.
+  .sol-closing__media--photo {
+    position: relative;
+    display: block;
+    min-height: 320px;
+    padding: 0;
+
+    img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include tablet {
+      min-height: 0;
+      padding: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    @include mobile {
+      padding: 0;
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* ---- Video ------------------------------------------------------------------------ */
+  .sol-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: $radius-lg;
+    background-color: $navy;
+    box-shadow: $shadow;
+    overflow: hidden;
+
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @include mobile {
+      border-radius: $radius;
+    }
+  }
+
+  /* ---- Testimonial ------------------------------------------------------------------ */
+  .sol-quote {
+    position: relative;
+    margin: 0;
+    padding: 64px;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background:
+      radial-gradient(60% 70% at 100% 0%, rgba($accent, 0.1), transparent 70%),
+      $surface;
+    overflow: hidden;
+    isolation: isolate;
+
+    // Faint grid lines in the top-right corner.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba($navy, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba($navy, 0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 50% 70% at 100% 0%, #000 10%, transparent 70%);
+    }
+
+    @include tablet {
+      padding: 48px 40px;
+    }
+
+    @include mobile {
+      padding: 36px 20px 24px;
+      border-radius: $radius;
+    }
+  }
+
+  .sol-quote__mark {
+    display: block;
+    margin: 8px 0 16px;
+    color: $accent;
+
+    @include mobile {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  .sol-quote__text {
+    max-width: 980px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-family: var(--rc-font-heading);
+    font-size: clamp(20px, 2.2vw, 30px);
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    color: $navy;
+  }
+
+  // Author on the left, the rating badges on the right.
+  .sol-quote__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid $line;
+
+    @include mobile {
+      margin-top: 28px;
+      padding-top: 22px;
+    }
+  }
+
+  .sol-quote__author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .sol-quote__avatar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: $accent-soft;
+    font-family: var(--rc-font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: $accent;
+  }
+
+  .sol-quote__name {
+    display: block;
+    font-family: var(--rc-font-heading);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: $navy;
+  }
+
+  .sol-quote__role {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--rc-font-body);
+    font-size: 14px;
+    line-height: 1.4;
+    color: $copy;
+  }
+
+  .sol-ratings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  // White cards for the shared Google and Clutch badges. Each badge's host wraps
+  // its label onto a second line, so it needs a set width.
+  .sol-badge {
+    display: flex;
+    align-items: center;
+    padding: 12px 18px 10px 14px;
+    border: 1px solid $line;
+    border-radius: 14px;
+    background-color: #fff;
+    box-shadow: $shadow;
+
+    app-google-rating {
+      width: 224px;
+    }
+
+    app-clutch-rating {
+      width: 176px;
+    }
+  }
+
+  /* ---- Closing contact card (shared app-cta-band) ----------------------------------- */
+  .sol-cta {
+    margin-top: 128px;
+
+    @include tablet {
+      margin-top: 96px;
+    }
+
+    @include mobile {
+      margin-top: 72px;
+    }
+  }
+
+  /* ---- Case studies: key figures on a white card ------------------------------------ */
+  // The Clutch badge, then the figures, divided by hairlines.
+  .sol-figures {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    padding: 32px 40px;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background-color: #fff;
+    box-shadow: $shadow;
+
+    app-clutch-rating {
+      width: 176px;
+    }
+
+    .sol-stats {
+      margin: 0;
+      border-top: 0;
+    }
+
+    .sol-stat {
+      padding-top: 0;
+      border-left-color: $line;
+
+      &:first-child {
+        padding-left: 24px;
+        border-left: 1px solid $line;
+      }
+
+      dt {
+        color: $copy;
+      }
+
+      dd {
+        color: $navy;
+      }
+    }
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding: 28px 32px;
+
+      .sol-stats {
+        padding-top: 4px;
+        border-top: 1px solid $line;
+      }
+
+      .sol-stat:first-child {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+
+    // A figure with a word in it ("1.5 lakh+") stays on one line in its half.
+    @include mobile {
+      padding: 24px 20px;
+      border-radius: $radius;
+
+      .sol-stat:nth-child(even) {
+        padding-right: 0;
+      }
+
+      .sol-stat dd {
+        font-size: 28px;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  /* ---- Case studies: ticks on a light background -------------------------------------- */
+  .sol-checklist {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sol-checklist__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: $navy;
+  }
+
+  .sol-checklist__check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background-color: $accent-soft;
+    color: $accent;
+  }
+
+  /* ---- Case studies: impact cards with a coloured icon -------------------------------- */
+  .sol-impacts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet {
+      gap: 16px;
+    }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+
+  .sol-impact {
+    margin: 0;
+    padding: 32px;
+    border: 1px solid $line;
+    border-radius: $radius;
+    background-color: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s $ease;
+
+    &:hover {
+      border-color: transparent;
+      box-shadow: $shadow-hover;
+      transform: translateY(-4px);
+    }
+
+    @include tablet {
+      padding: 24px 20px;
+    }
+
+    @include mobile {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      column-gap: 16px;
+      padding: 22px 20px;
+
+      .sol-impact__icon {
+        grid-row: span 2;
+        width: 48px;
+        height: 48px;
+        margin: 0;
+      }
+    }
+  }
+
+  .sol-impact__icon {
+    display: block;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 28px;
+  }
+
+  .sol-impact__title {
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+    color: $navy;
+  }
+
+  .sol-impact__text {
+    margin: 8px 0 0;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: $copy;
+  }
+
+  /* ---- Case studies: the technology beside a call to action ------------------------- */
+  .sol-end {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 20px;
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .sol-tech,
+  .sol-talk {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 44px;
+    border-radius: $radius-lg;
+
+    @include tablet {
+      padding: 36px 32px;
+    }
+
+    @include mobile {
+      gap: 24px;
+      padding: 28px 22px;
+      border-radius: $radius;
+    }
+  }
+
+  .sol-tech {
+    border: 1px solid $line;
+    background-color: #fff;
+  }
+
+  .sol-tech__title {
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: $navy;
+  }
+
+  .sol-tech__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+      padding: 8px 14px;
+      border: 1px solid $line;
+      border-radius: 999px;
+      background-color: $surface;
+      font-family: var(--rc-font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: $navy;
+    }
+  }
+
+  // Navy, with the grid lines of the results panel.
+  .sol-talk {
+    position: relative;
+    align-items: flex-start;
+    background:
+      radial-gradient(55% 80% at 100% 0%, rgba($accent, 0.5), transparent 70%),
+      linear-gradient(160deg, $navy-2 0%, $navy 70%);
+    overflow: hidden;
+    isolation: isolate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 50% 70% at 100% 0%, #000 10%, transparent 70%);
+    }
+  }
+
+  // On its own, without the technology card: one wide card, the text beside the button on desktop.
+  .sol-talk--wide {
+    @include desktop {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .sol-talk__title {
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: #fff;
+  }
+
+  .sol-talk__text {
+    max-width: 480px;
+    margin: 12px 0 0;
+    font-family: var(--rc-font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .sol-talk__button {
+    @include button(light);
+  }
+}

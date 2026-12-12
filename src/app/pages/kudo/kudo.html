@@ -1,0 +1,149 @@
+<div id="top"></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
+<div id="page" class="main-container">
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
+        </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
+            <article class="kudo-page">
+                <div class="sol-inner">
+                    <!-- Intro beside a photo of a bout -->
+                    <header class="sol-hero">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">STRADIA</p>
+                            <h1 class="sol-title">Kudo Tournament Management System</h1>
+                            <p class="sol-lead">
+                                STRADIA by Responscity is a complete management system for Kudo tournaments. Built for
+                                the Kudo International Federation India, it runs a championship from the first
+                                registration to the last certificate: player and coach applications, categories and
+                                draws, ring schedules, live scoring, results and reports, all in one place.
+                            </p>
+                            <div class="sol-actions">
+                                <a class="sol-button" href="/#contact">Get a free consultation</a>
+                                <button class="sol-button sol-button--outline" type="button"
+                                    (click)="scrollTo(moduleList)">See the modules</button>
+                            </div>
+                        </div>
+                        <figure class="sol-hero__photo" appReveal="fadeInUp" [revealDelay]="150">
+                            <img src="/images/kudo/kudo-fight.jpg" width="1536" height="1024" fetchpriority="high"
+                                decoding="async" alt="">
+                        </figure>
+                    </header>
+
+                    <!-- Digitising championships -->
+                    <section class="sol-section sol-pair" aria-labelledby="kudo-scale-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Built for scale</p>
+                            <h2 id="kudo-scale-title" class="sol-heading">
+                                How STRADIA is digitising Kudo championships
+                            </h2>
+                        </div>
+                        <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
+                            A national Kudo championship brings close to two thousand players from across India, split
+                            into some two hundred age, gender and weight categories and fought over several rings at
+                            once. STRADIA brings all of it into one connected system: officials see every category, ring
+                            and bout in real time, players and coaches know exactly when and where they fight, and
+                            results are ready the moment a bout ends.
+                        </p>
+                    </section>
+
+                    <!-- Key modules: the introduction stays put while the modules scroll past -->
+                    <section #moduleList class="sol-section sol-suite kudo-modules" aria-labelledby="kudo-modules-title">
+                        <div class="sol-suite__intro" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">The platform</p>
+                            <h2 id="kudo-modules-title" class="sol-heading">Key modules in STRADIA</h2>
+                            <p class="sol-text">
+                                Everything a championship needs, from the first registration to the last certificate.
+                            </p>
+                        </div>
+
+                        <ol class="sol-modules">
+                            @for (module of modules; track module.title; let i = $index) {
+                                <li class="sol-module" appReveal="fadeInUp">
+                                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of module.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h3 class="sol-module__title">{{ module.title }}</h3>
+                                        <p class="sol-module__text">{{ module.text }}</p>
+                                    </div>
+                                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- Results: the key numbers, then what changed -->
+                    <section class="sol-section sol-panel" aria-labelledby="kudo-results-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow sol-eyebrow--light">Impact</p>
+                            <h2 id="kudo-results-title" class="sol-panel__title">Results achieved</h2>
+                        </div>
+
+                        <dl class="sol-stats" appReveal="fadeInUp" [revealDelay]="100">
+                            @for (stat of stats; track stat.label) {
+                                <div class="sol-stat">
+                                    <dt>{{ stat.label }}</dt>
+                                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                                </div>
+                            }
+                        </dl>
+
+                        <ul class="sol-results">
+                            @for (result of results; track result; let i = $index) {
+                                <li class="sol-result" appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <span class="sol-result__check" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M5 12.5l4.5 4.5L19 7.5" />
+                                        </svg>
+                                    </span>
+                                    {{ result }}
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- Closing call to action, beside STRADIA's tournament list -->
+                    <section class="sol-section sol-closing kudo-closing" appReveal="fadeInUp"
+                        aria-labelledby="kudo-closing-title">
+                        <div class="sol-closing__copy">
+                            <p class="sol-eyebrow">For federations and organisers</p>
+                            <h2 id="kudo-closing-title" class="sol-heading">Every bout, every ring, every result</h2>
+                            <p class="sol-text">
+                                STRADIA gives federations and organisers one place to run their tournaments, and gives
+                                players, coaches and families a clear, live view of every match. From a state meet to a
+                                national championship, every event runs the same way.
+                            </p>
+                            <a class="sol-button" href="/#contact">Get a free consultation</a>
+                        </div>
+                        <div class="sol-closing__media">
+                            <img src="/images/kudo/tournaments.jpg" width="1371" height="1002" loading="lazy"
+                                decoding="async"
+                                alt="STRADIA’s tournament list, showing three Kudo championships held in November 2026">
+                        </div>
+                    </section>
+                </div>
+            </article>
+        </div>
+    </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
+</div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

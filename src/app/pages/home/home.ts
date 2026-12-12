@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component } from '@angular/core';
 import { ElementorPage } from '../../shared/elementor-page';
 import { PageHeader } from '../../shared/page-header/page-header';
 import { PageFooter } from '../../shared/page-footer/page-footer';
@@ -7,40 +7,27 @@ import {
   ClientsSection,
   ContactSection,
   HeroSection,
-  HighlightsSection,
   InsightsSection,
-  IntroSection,
   PlatformsSection,
+  RecognitionSection,
   SolutionsSection,
-  StatsSection,
   TeamSection,
-  TestimonialsSection,
 } from './sections';
 
-/**
- * The Responscity home page, assembled from one component per section.
- *
- * It uses the same shared header and footer as every other page; each content
- * section is plain HTML with Bootstrap classes and its own SCSS.
- */
+// The home page, assembled from one component per section inside the shared header and footer.
 @Component({
   selector: 'app-home',
   templateUrl: './home.html',
-  styleUrl: './home.scss',
-  encapsulation: ViewEncapsulation.None,
   preserveWhitespaces: true,
   imports: [
     PageHeader,
     PageFooter,
     HeroSection,
-    IntroSection,
-    SolutionsSection,
-    CaseStudiesSection,
-    PlatformsSection,
     ClientsSection,
-    TestimonialsSection,
-    HighlightsSection,
-    StatsSection,
+    SolutionsSection,
+    PlatformsSection,
+    CaseStudiesSection,
+    RecognitionSection,
     TeamSection,
     InsightsSection,
     ContactSection,
