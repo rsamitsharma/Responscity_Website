@@ -1,0 +1,28 @@
+{{!--
+  Plain-text part of the enquiry email (contact-request.hbs is the HTML part).
+  Text, not HTML, so values use {{{ }}} to skip HTML escaping.
+--}}
+NEW PROJECT ENQUIRY
+
+{{{name}}} wants to talk about {{{project}}}.
+Received {{{receivedAt}}} IST
+
+Name:     {{{name}}}
+Project:  {{{project}}}
+Email:    {{{email}}}
+Phone:    {{{phone}}}
+{{#if message}}
+
+Message:
+{{{message}}}
+{{/if}}
+
+Replying to this email goes straight to {{{firstName}}}.
+
+--
+Responscity Systems (P.) Ltd.
+J 25, Gujarat Hira Bourse, Gem & Jewellery Park, Ichchhapore, Surat, India 394510
+
+{{#each socials}}
+{{{label}}}: {{{url}}}
+{{/each}}
