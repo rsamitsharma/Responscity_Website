@@ -1,44 +1,49 @@
-@use '../../../shared/page-theme' as *;
+@use '../home-theme' as *;
 
 @include border-box;
 
-// Full-bleed band; the logo strip is wider than the screen and clipped.
+// Same side padding as the other home sections, so the strip lines up with their content.
 :host {
   display: block;
-  margin-bottom: 145px;
-  padding: 10px;
+  padding: 48px 30px;
+  border-bottom: 1px solid $line;
   overflow: hidden;
 
-  @include tablet {
-    margin-bottom: 70px;
-  }
-
   @include mobile {
-    margin-bottom: 55px;
+    padding: 36px $phone-gutter;
   }
 }
 
-// 120% of the band: it overhangs by 10% on each side.
+.label {
+  margin: 0 0 28px;
+  font-family: var(--rc-font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgba($navy, 0.5);
+
+  @include mobile {
+    margin-bottom: 22px;
+    font-size: 11px;
+  }
+}
+
+// The logos scroll inside the 1280px content column, not across the whole screen,
+// and fade out at its edges.
 .viewport {
-  --per-view: 8;
-  --gap: 100px;
-
-  container-type: inline-size;
-  margin-inline: -10%;
-
-  @include tablet {
-    --per-view: 4;
-  }
-
-  @include mobile {
-    --gap: 22px;
-  }
+  max-width: 1280px;
+  margin-inline: auto;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-// Moving left by half its width (= one full set of logos) takes 1.5s per logo.
+// Moving left by half its width (= one full set of logos).
 .track {
   width: max-content;
-  animation: clients-crawl 12s linear infinite;
+  animation: clients-crawl 40s linear infinite;
 
   .viewport:hover & {
     animation-play-state: paused;
@@ -51,13 +56,29 @@
 
 .logo {
   flex-shrink: 0;
-  width: calc(100cqw / var(--per-view));
-  margin: 0 var(--gap) 0 0;
-  text-align: center;
+  margin: 0 36px;
 
   img {
-    max-width: 100%;
-    height: auto;
+    display: block;
+    width: auto;
+    height: var(--h);
+    max-width: none;
+    filter: grayscale(1);
+    opacity: 0.55;
+    transition: filter 0.3s, opacity 0.3s;
+  }
+
+  &:hover img {
+    filter: none;
+    opacity: 1;
+  }
+
+  @include mobile {
+    margin: 0 22px;
+
+    img {
+      height: calc(var(--h) * 0.8);
+    }
   }
 }
 

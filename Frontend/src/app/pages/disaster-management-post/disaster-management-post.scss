@@ -1,43 +1,77 @@
 /* Disaster Management System case study (route /disaster_management/).
-   The header and "See More" row come from the shared case-study layout, and the
-   body from the shared case-study body (shared/_case-study-body.scss); this file
-   adds the tighter results list and its summary paragraph.
+   The header and "More case studies" row come from the shared case-study
+   layout, and the body from the shared solution-page blocks
+   (shared/_solution-page.scss); this file adds the photo grid.
    Everything is nested under `.dmp-page` so it outranks the theme's global
-   `.elementor-kit-5 h1 / h2 / h4 / a` rules that still apply to every page. */
+   `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
 
 @use '../../shared/page-theme' as *;
-@use '../../shared/case-study-body' as *;
+@use '../../shared/solution-page' as *;
 
 .dmp-page {
-  @include case-study-body;
+  @include solution-blocks;
 
-  // Results sit 8px apart here (7.5px on phones, as elsewhere).
-  .cs-results__list li {
-    padding-bottom: 8px;
+  .dmp-body {
+    max-width: 1280px;
+    margin: 96px auto 0;
 
-    & + li {
-      margin-top: 8px;
-    }
-
-    &:last-child {
-      padding-bottom: 0;
+    @include tablet {
+      margin-top: 72px;
     }
 
     @include mobile {
-      padding-bottom: 7.5px;
-
-      & + li {
-        margin-top: 7.5px;
-      }
-
-      &:last-child {
-        padding-bottom: 0;
-      }
+      margin-top: 56px;
     }
   }
 
-  // The summary has no check-mark slot: its text starts at the column edge.
-  .dmp-summary .cs-results__text {
-    padding-left: 0;
+  // Closer to the overview than a new section would be.
+  .dmp-figures {
+    margin-top: 64px;
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
+
+  // The four site photos, two by two in the photo's place; one row of four
+  // once stacked under the text, then two by two again on phones. Square
+  // crops throughout keep the camera watermark (bottom left) out of frame.
+  .dmp-mosaic {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      margin: 0;
+      aspect-ratio: 1;
+      border-radius: $radius;
+      background-color: $surface;
+      box-shadow: $shadow;
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include tablet {
+      order: 1;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @include mobile {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+
+      li {
+        border-radius: 12px;
+      }
+    }
   }
 }

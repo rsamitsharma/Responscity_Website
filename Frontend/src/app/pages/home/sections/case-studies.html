@@ -1,29 +1,26 @@
 <div class="inner">
-    <header class="intro">
-        <div class="badge-pill">Selected Case Studies</div>
-        <h2 class="heading" appReveal="fadeInUp" [revealDelay]="100">
-            Solutions That Deliver. Results That Matter.
-        </h2>
+    <header class="head d-flex flex-wrap align-items-end justify-content-between">
+        <div appReveal="fadeInUp">
+            <p class="eyebrow">Case studies</p>
+            <h2 class="title">Solutions that deliver. Results that matter.</h2>
+        </div>
+        <a class="link" href="/case-studies/">View all case studies</a>
     </header>
 
-    <div class="row-pair d-flex flex-wrap">
-        <article class="tile tile--alert d-flex flex-wrap justify-content-between">
-            <div class="number">01.</div>
-            <div class="label">Disaster Management &amp; Early Warning System</div>
-            <h3 class="title"><a href="/disaster_management/">Strengthening Disaster Response: Valsad &amp; Bharuch, Gujarat</a></h3>
-        </article>
-        <article class="tile tile--dhi d-flex flex-wrap justify-content-between">
-            <div class="number">02.</div>
-            <div class="label">Digital Home Identification</div>
-            <h3 class="title"><a href="/dhi/">Smarter Living in Action: Silvassa Smart City</a></h3>
-        </article>
+    <div class="grid">
+        @for (study of studies; track study.url; let i = $index; let first = $first) {
+            <a class="card" [class.card--feature]="first" [href]="study.url" appReveal="fadeInUp" [revealDelay]="i * 120">
+                <img class="photo" [src]="study.image.src" [width]="study.image.width" [height]="study.image.height"
+                    alt="" loading="lazy">
+                <span class="body">
+                    <span class="label">{{ study.label }}</span>
+                    <span class="card-title">{{ study.title }}</span>
+                    @if (study.text) {
+                        <span class="card-text">{{ study.text }}</span>
+                    }
+                    <span class="more">Read case study</span>
+                </span>
+            </a>
+        }
     </div>
-
-    <article class="tile tile--wide d-flex flex-wrap justify-content-between">
-        <div class="number">03.</div>
-        <div class="label">Smart City</div>
-        <h3 class="title"><a href="/citizen_connect/">Direct Access to Smarter Services : Citizen Connect</a></h3>
-    </article>
-
-    <div class="view-all"><a class="link" href="/case-studies/">View all Case Studies</a></div>
 </div>

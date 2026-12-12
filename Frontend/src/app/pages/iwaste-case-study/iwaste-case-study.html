@@ -1,0 +1,161 @@
+<div id="top"></div>
+<div
+  data-elementor-type="header"
+  data-elementor-id="171"
+  class="elementor elementor-171 elementor-location-header"
+  data-elementor-post-type="elementor_library"
+></div>
+<div id="page" class="main-container">
+  <div id="main-content">
+    <div id="main" role="main" class="vamtam-main layout-full">
+      <article class="iwcs-page">
+        <app-case-study-layout heading="iWaste: Tracking Industrial Waste from Pickup to Power" [tags]="tags"
+          photo="/images/iwaste/modules-crop.jpg" url="/case-studies/iwaste-waste-to-energy/">
+          <div class="iwcs-body">
+            <!-- Overview -->
+            <section class="sol-pair" aria-labelledby="iwcs-overview-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">Overview</p>
+                <h2 id="iwcs-overview-title" class="sol-heading">One ERP for a waste-to-energy business</h2>
+              </div>
+              <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
+                Responscity built iWaste for a company that collects industrial waste from factories, turns it into
+                refuse-derived fuel and burns it to make steam and power. iWaste runs the whole business in one system:
+                winning and onboarding factories as customers, planning pickups and following every truck, checking
+                each load at the plant gate, tracking the waste through fuel production to the boilers and turbines,
+                and billing the work.
+              </p>
+            </section>
+
+            <!-- Clutch rating and key numbers -->
+            <section class="sol-section sol-figures iwcs-figures" appReveal="fadeInUp" aria-label="Key figures">
+              <app-clutch-rating />
+              <dl class="sol-stats">
+                @for (stat of stats; track stat.label) {
+                  <div class="sol-stat">
+                    <dt>{{ stat.label }}</dt>
+                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                  </div>
+                }
+              </dl>
+            </section>
+
+            <!-- The challenge -->
+            <section class="sol-section sol-pair" aria-labelledby="iwcs-challenge-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">The challenge</p>
+                <h2 id="iwcs-challenge-title" class="sol-heading">A logistics business and a power plant in one</h2>
+              </div>
+              <div appReveal="fadeInUp" [revealDelay]="150">
+                <p class="sol-text">
+                  A waste-to-energy company runs two businesses at once. One is logistics: signing up factories,
+                  placing bins on their sites and getting trucks there on time. The other is a plant: checking every
+                  load that arrives, sorting it, making fuel from it and keeping the boilers fed. Billing depends on
+                  both, and so does every question a regulator or customer asks about where a load went.
+                </p>
+                <p class="sol-text">
+                  Run on manifests, spreadsheets and phone calls, each hand-off between them is a chance for a weight
+                  to be disputed or a load to go unbilled. The aim was one record that follows the waste from the
+                  first site visit to the last invoice.
+                </p>
+              </div>
+            </section>
+
+            <!-- What we built -->
+            <section class="sol-section sol-suite" aria-labelledby="iwcs-work-title">
+              <div class="sol-suite__intro" appReveal="fadeInUp">
+                <p class="sol-eyebrow">Our solution</p>
+                <h2 id="iwcs-work-title" class="sol-heading">What Responscity built</h2>
+                <p class="sol-text">
+                  An ERP in ten modules, where every step is a numbered record and the next step can start only when
+                  the one before it is finished.
+                </p>
+                <a class="sol-button sol-button--outline iwcs-more" href="/solutions/iwaste/">See every iWaste module</a>
+              </div>
+
+              <ol class="sol-modules">
+                @for (item of work; track item.title; let i = $index) {
+                  <li class="sol-module" appReveal="fadeInUp">
+                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        @for (d of item.icon; track $index) {
+                          <path [attr.d]="d" />
+                        }
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="sol-module__title">{{ item.title }}</h3>
+                      <p class="sol-module__text">{{ item.text }}</p>
+                    </div>
+                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                  </li>
+                }
+              </ol>
+            </section>
+
+            <!-- Results -->
+            <section class="sol-section sol-panel sol-panel--split" aria-labelledby="iwcs-results-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow sol-eyebrow--light">Outcomes</p>
+                <h2 id="iwcs-results-title" class="sol-panel__title">The results</h2>
+                <p class="sol-panel__text">
+                  One record from pickup to power, with the rules enforced on the server rather than left to habit.
+                </p>
+              </div>
+              <ul class="sol-results">
+                @for (result of results; track result; let i = $index) {
+                  <li class="sol-result" appReveal="fadeInUp" [revealDelay]="i * 80">
+                    <span class="sol-result__check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                    {{ result }}
+                  </li>
+                }
+              </ul>
+            </section>
+
+            <!-- Technology and call to action -->
+            <section class="sol-section sol-end" aria-label="Technology and contact">
+              <div class="sol-tech" appReveal="fadeInUp">
+                <div>
+                  <p class="sol-eyebrow">Technology</p>
+                  <h2 class="sol-tech__title">The technology behind iWaste</h2>
+                </div>
+                <ul class="sol-tech__list">
+                  @for (technology of technologies; track technology) {
+                    <li>{{ technology }}</li>
+                  }
+                </ul>
+              </div>
+
+              <div class="sol-talk" appReveal="fadeInUp" [revealDelay]="100">
+                <div>
+                  <h2 class="sol-talk__title">Running waste collection or a waste-to-energy plant?</h2>
+                  <p class="sol-talk__text">
+                    Tell us how your waste moves today, and we’ll show you how iWaste would track it.
+                  </p>
+                </div>
+                <a class="sol-talk__button" href="/#contact">Let’s talk</a>
+              </div>
+            </section>
+          </div>
+        </app-case-study-layout>
+      </article>
+    </div>
+  </div>
+  <div class="footer-wrapper">
+    <footer id="main-footer" class="main-footer">
+      <div
+        data-elementor-type="footer"
+        data-elementor-id="1273"
+        class="elementor elementor-1273 elementor-location-footer"
+        data-elementor-post-type="elementor_library"
+      ></div>
+    </footer>
+  </div>
+</div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>

@@ -1,0 +1,97 @@
+// Gym & fitness club service page (route /solutions/fitness/), built from the shared
+// solution-page blocks (shared/_solution-page.scss). Nested under `.fit-page` so it outranks
+// the theme's global `.elementor-kit-5` heading rules.
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
+@use '../../shared/app-showcase' as *;
+
+.fit-page {
+  @include solution-page;
+
+  .sol-actions .sol-button svg {
+    flex: none;
+  }
+
+  /* ---- Showcase: the desktop site with the app over its lower right corner ---------- */
+  .fit-screens {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    margin-right: 4%; // the phone hangs this far past the desktop screenshot
+  }
+
+  .fit-screens img {
+    max-width: none;
+  }
+
+  .fit-screens__desktop {
+    border: 1px solid $line;
+    border-radius: 12px;
+
+    @include mobile {
+      border-radius: 8px;
+    }
+  }
+
+  // Two classes, to outrank the showcase's full-width image rule.
+  .fit-screens .fit-screens__phone {
+    position: absolute;
+    right: -5%;
+    bottom: -5%;
+    width: 21%;
+    border: 5px solid $device;
+    border-radius: 22px;
+    background-color: $device;
+
+    @include mobile {
+      width: 26%;
+      border-width: 3px;
+      border-radius: 12px;
+    }
+  }
+
+  /* ---- Joining: numbered steps beside the membership plans --------------------------- */
+  .fit-steps {
+    margin-bottom: 0;
+
+    .sol-checklist__check {
+      font-family: var(--rc-font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+  }
+
+  // The plans on the soft surface, kept narrow so the screenshot stays at reading size.
+  .fit-plans {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 40px;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background: linear-gradient(180deg, $surface, $surface-deep);
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: $shadow-hover;
+    }
+
+    @include tablet {
+      padding: 32px;
+    }
+
+    @include mobile {
+      padding: 20px 16px;
+      border-radius: $radius;
+    }
+  }
+
+  /* ---- Member app: store links, four screens, then what it does (shared) ------------ */
+  @include app-showcase('fit');
+}

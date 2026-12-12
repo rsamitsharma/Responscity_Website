@@ -8,82 +8,67 @@
         </div>
         <div id="main" role="main" class="vamtam-main layout-full">
             <article class="blog-page">
-                <!-- Page intro -->
-                <header class="blog-intro text-center">
-                    <div class="blog-intro__badge d-table mx-auto rounded">
-                        <span class="text-uppercase fw-semibold">Blog</span>
-                    </div>
-                    <h1 class="blog-intro__title fw-semibold">Our Blogs</h1>
-                    <p class="blog-intro__lead">Our official blog with news, technology advice, and business culture.
-                    </p>
-                </header>
+                <div class="blog-inner">
+                    <!-- Page intro -->
+                    <header class="blog-intro" appReveal="fadeInUp">
+                        <p class="blog-eyebrow">Blog</p>
+                        <h1 class="blog-title">Latest from our blog</h1>
+                        <p class="blog-lead">Our official blog with news, technology advice, and business culture.</p>
+                    </header>
 
-                <!-- Featured post (tablet and desktop) -->
-                <section class="blog-section blog-featured d-none d-md-block">
-                    <div class="blog-section__inner blog-featured__panel overflow-hidden">
-                        <article class="blog-featured__post d-flex mx-auto">
-                            <div class="blog-featured__text flex-grow-1">
-                                <h3 class="blog-featured__title fw-semibold">
-                                    <a [href]="featured.url">{{ featured.title }}</a>
-                                </h3>
-                                <p class="blog-featured__excerpt">{{ featured.excerpt }}</p>
-                                <a class="blog-read-more fw-semibold" [href]="featured.url"
-                                    [attr.aria-label]="'Read more about ' + featured.title" tabindex="-1">Read full
-                                    story</a>
-                            </div>
-                            <a class="blog-featured__image d-block flex-shrink-0 order-last" [href]="featured.url"
-                                tabindex="-1">
-                                <img class="w-100 h-auto object-fit-cover" [src]="featured.image.src"
-                                    [width]="featured.image.width" [height]="featured.image.height" fetchpriority="high"
-                                    decoding="async" alt="">
-                            </a>
-                        </article>
-                    </div>
-                </section>
+                    <!-- Featured story: image beside the text, stacked on phones -->
+                    <a class="blog-featured" [href]="featured.url" appReveal="fadeInUp" [revealDelay]="100">
+                        <span class="blog-featured__media">
+                            <img [src]="featured.image.src" [width]="featured.image.width"
+                                [height]="featured.image.height" fetchpriority="high" decoding="async" alt="">
+                        </span>
+                        <span class="blog-featured__body">
+                            <span class="blog-meta">
+                                <span class="blog-chip blog-chip--featured">Featured</span>
+                                <span class="blog-chip">{{ featured.topic }}</span>
+                            </span>
+                            <h2 class="blog-featured__title">{{ featured.title }}</h2>
+                            <span class="blog-featured__excerpt">{{ featured.excerpt }}</span>
+                            <span class="blog-more">Read full story</span>
+                        </span>
+                    </a>
 
-                <!-- Featured post (mobile) -->
-                <section class="blog-section blog-featured-mobile d-md-none">
-                    <div class="blog-section__inner">
-                        <ng-container
-                            *ngTemplateOutlet="card; context: { $implicit: featured, readMore: 'Read More', eager: true }" />
-                    </div>
-                </section>
+                    <!-- Everything else -->
+                    <section class="blog-all" aria-labelledby="blog-all-title">
+                        <header class="blog-all__head" appReveal="fadeInUp">
+                            <h2 id="blog-all-title" class="blog-all__title">All articles</h2>
+                            <span class="blog-all__count">{{ posts.length }} articles</span>
+                        </header>
 
-                <!-- All posts -->
-                <section class="blog-section blog-grid">
-                    <div class="blog-section__inner">
-                        <div class="row row-cols-1 row-cols-md-3" role="list">
-                            @for (post of posts; track post.url) {
-                            <div class="col" role="listitem">
-                                <ng-container
-                                    *ngTemplateOutlet="card; context: { $implicit: post, readMore: 'Read more' }" />
-                            </div>
+                        <ul class="blog-grid">
+                            @for (post of posts; track post.url; let i = $index) {
+                                <li appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <a class="blog-card" [href]="post.url">
+                                        <span class="blog-card__media">
+                                            <img [src]="post.image.src" [width]="post.image.width"
+                                                [height]="post.image.height" [attr.srcset]="post.image.srcset ?? null"
+                                                [attr.sizes]="post.image.srcset ? '(max-width: 767px) 100vw, 640px' : null"
+                                                [attr.loading]="post.image.lazy ? 'lazy' : null"
+                                                [style.object-position]="post.image.position ?? null" decoding="async"
+                                                alt="">
+                                        </span>
+                                        <span class="blog-card__body">
+                                            <span class="blog-meta">
+                                                <span class="blog-chip">{{ post.topic }}</span>
+                                            </span>
+                                            <h3 class="blog-card__title">{{ post.title }}</h3>
+                                            <span class="blog-card__excerpt">{{ post.excerpt }}</span>
+                                            <span class="blog-more">Read more</span>
+                                        </span>
+                                    </a>
+                                </li>
                             }
-                        </div>
-                    </div>
-                </section>
+                        </ul>
+                    </section>
 
-                <ng-template #card let-post let-readMore="readMore" let-eager="eager">
-                    <article class="blog-card d-flex flex-column h-100">
-                        <a class="blog-card__image d-block" [href]="post.url" tabindex="-1">
-                            <img class="w-100 h-auto object-fit-cover" [src]="post.image.src" [width]="post.image.width"
-                                [height]="post.image.height" [attr.srcset]="post.image.srcset ?? null"
-                                [attr.sizes]="post.image.sizes ?? null" [attr.loading]="post.image.lazy ? 'lazy' : null"
-                                [attr.fetchpriority]="eager ? 'high' : null" decoding="async" alt="">
-                        </a>
-                        <div class="blog-card__category d-flex text-uppercase fw-semibold">
-                            <a href="/category/uncategorized/" rel="category tag">{{ post.category }}</a>
-                        </div>
-                        <div class="blog-card__text d-flex flex-column flex-grow-1">
-                            <h3 class="blog-card__title fw-semibold"><a [href]="post.url">{{ post.title }}</a></h3>
-                            <p class="blog-card__excerpt flex-grow-1">{{ post.excerpt }}</p>
-                            <div>
-                                <a class="blog-read-more fw-semibold" [href]="post.url"
-                                    [attr.aria-label]="'Read more about ' + post.title" tabindex="-1">{{ readMore }}</a>
-                            </div>
-                        </div>
-                    </article>
-                </ng-template>
+                    <!-- Closing contact card -->
+                    <app-cta-band class="blog-cta" appReveal="fadeInUp" />
+                </div>
             </article>
         </div>
     </div>

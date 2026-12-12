@@ -1,101 +1,118 @@
 <div id="top"></div>
-<div
-  data-elementor-type="header"
-  data-elementor-id="171"
-  class="elementor elementor-171 elementor-location-header"
-  data-elementor-post-type="elementor_library"
-></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
 <div id="page" class="main-container">
-  <div id="main-content">
-    <div id="sub-header" class="layout-full elementor-page-title"><div class="meta-header"></div></div>
-    <div id="main" role="main" class="vamtam-main layout-full">
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
+        </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
             <article class="ps-page">
-                <!-- Page intro -->
-                <header class="ps-intro text-center">
-                    <div class="ps-intro__badge d-table mx-auto rounded">
-                        <span class="text-uppercase fw-semibold">Partners &amp; Certifications</span>
-                    </div>
-                </header>
+                <div class="ps-inner">
+                    <!-- Page intro and the photo -->
+                    <header class="ps-intro" appReveal="fadeInUp">
+                        <p class="ps-eyebrow">Partners &amp; certifications</p>
+                        <h1 class="ps-title">Drive business forward by partnering with us</h1>
+                        <p class="ps-lead">
+                            We’re proud to partner with top-notch companies to deliver services we can be proud of.
+                        </p>
+                    </header>
 
-                <section class="ps-hero text-center">
-                    <h1 class="ps-hero__title fw-semibold" appReveal="fadeIn" revealSlow>
-                        Drive business forward by partnering with us
-                    </h1>
-                    <p class="ps-hero__lead" appReveal="fadeIn" [revealDelay]="300" revealSlow>
-                        We’re proud to partner with top-notch companies to deliver services we can be proud of.
-                    </p>
-                </section>
+                    <figure class="ps-hero" appReveal="fadeInUp" [revealDelay]="100">
+                        <img src="/wp-content/uploads/2023/03/pexels-christina-morillo-1181319-full.jpg"
+                            width="2400" height="1602" fetchpriority="high" decoding="async" alt="">
+                    </figure>
 
-                <div class="ps-band" role="presentation"></div>
+                    <!-- Our commitment, as one statement -->
+                    <section class="ps-section" aria-labelledby="ps-commitment-title">
+                        <p id="ps-commitment-title" class="ps-eyebrow" appReveal="fadeInUp">Our commitment</p>
+                        <p class="ps-statement" appReveal="fadeInUp">
+                            We believe technology should empower cities to deliver their best to the people they serve.
+                            This unwavering commitment to public service is why Responscity is trusted by municipal
+                            leaders, urban planners, and smart governance pioneers across India. From disaster
+                            management to citizen engagement, we don’t just provide solutions—<span
+                                class="ps-statement__accent">we enable outcomes that matter.</span>
+                        </p>
+                    </section>
 
-                <section class="ps-statement">
-                    <p>
-                        We believe technology should empower cities to deliver their best to the people they serve. This
-                        unwavering commitment to public service is why Responscity is trusted by municipal leaders, urban
-                        planners, and smart governance pioneers across India. From disaster management to citizen
-                        engagement, we don’t just provide solutions—we enable outcomes that matter.
-                    </p>
-                </section>
+                    <!-- Key partnerships: a card each, logo on top -->
+                    <section class="ps-section" aria-labelledby="ps-partners-title">
+                        <header class="ps-section__head" appReveal="fadeInUp">
+                            <p class="ps-eyebrow">Key partnerships</p>
+                            <h2 id="ps-partners-title" class="ps-heading">Partnerships that power smarter cities</h2>
+                        </header>
 
-                <!-- Timeline: a marker pins to the line while the partnerships scroll past -->
-                <section class="ps-timeline">
-                    <div class="ps-timeline__track">
-                        <div class="ps-timeline__marker" appReveal="zoomIn" [revealDelay]="200" revealOnTablet
-                            [appScrollMotion]="0" [motionScale]="8" [motionScaleRange]="[15, 50]" motionOnTablet>
-                            <div><span class="ps-timeline__marker-icon"><i class="fas fa-dot-circle" aria-hidden="true"></i></span></div>
-                        </div>
+                        <ul class="ps-partners">
+                            @for (item of partnerships; track item.name; let i = $index) {
+                                <li appReveal="fadeInUp" [revealDelay]="(i % 2) * 120">
+                                    <article class="ps-partner">
+                                        <div class="ps-partner__logo">
+                                            <span class="ps-partner__tag">{{ item.tag }}</span>
+                                            <img [src]="item.logo.src" [width]="item.logo.width"
+                                                [height]="item.logo.height" [style.height.px]="item.size"
+                                                loading="lazy" decoding="async" [alt]="item.name">
+                                        </div>
+                                        <div class="ps-partner__body">
+                                            <h3 class="ps-partner__title">{{ item.title }}</h3>
+                                            @for (paragraph of item.paragraphs; track $index) {
+                                                <p class="ps-partner__text">{{ paragraph }}</p>
+                                            }
+                                        </div>
+                                    </article>
+                                </li>
+                            }
+                        </ul>
+                    </section>
 
-                        @for (item of partnerships; track item.key) {
-                            <div class="ps-partner d-flex flex-wrap">
-                                <div class="ps-partner__col d-flex align-items-center">
-                                    <div class="ps-partner__logo w-100 text-center" [class]="'ps-partner__logo--' + item.key">
-                                        <img [src]="item.logo.src" [width]="item.logo.width" [height]="item.logo.height"
-                                            [alt]="item.logo.alt" [attr.loading]="$last ? 'lazy' : null">
-                                    </div>
-                                </div>
-                                <div class="ps-partner__col d-flex align-items-center">
-                                    <i class="ps-partner__dot far fa-dot-circle" aria-hidden="true"></i>
-                                    <div class="w-100">
-                                        <h4 class="ps-partner__title">{{ item.title }}</h4>
-                                        @for (paragraph of item.paragraphs; track $index) {
-                                            <p class="ps-partner__text">{{ paragraph }}</p>
-                                        }
-                                    </div>
-                                </div>
+                    <!-- Strategic partnerships: a looping strip of logos -->
+                    <section class="ps-section ps-strategic" aria-labelledby="ps-strategic-title">
+                        <header class="ps-section__head ps-section__head--row" appReveal="fadeInUp">
+                            <div>
+                                <p class="ps-eyebrow">Our network</p>
+                                <h2 id="ps-strategic-title" class="ps-heading">Strategic partnerships</h2>
                             </div>
-                        }
-                    </div>
-                </section>
-
-                <div class="ps-rule"></div>
-
-                <!-- Strategic partnerships -->
-                <section class="ps-strategic">
-                    <div class="ps-badge">Strategic Partnerships</div>
-                    <app-logo-carousel class="ps-carousel" [logos]="strategicPartners" />
-                </section>
-
-                <!-- Numbers -->
-                <section class="ps-stats d-flex flex-wrap">
-                    @for (stat of stats; track stat.value) {
-                        <div class="ps-stat">
-                            <div class="ps-stat__value"><span>{{ stat.value }}</span></div>
-                            <p class="ps-stat__label">{{ stat.label }}</p>
+                            <a class="ps-link" href="/reviews-awards/">See all partners &amp; clients</a>
+                        </header>
+                        <div class="ps-strategic__strip" appReveal="fadeInUp" [revealDelay]="100">
+                            <app-logo-carousel class="ps-carousel" [logos]="strategicPartners" />
                         </div>
-                    }
-                </section>
+                    </section>
+
+                    <!-- Partner with us, with the key numbers along the bottom -->
+                    <section class="ps-section ps-impact" aria-labelledby="ps-impact-title">
+                        <div class="ps-impact__head" appReveal="fadeInUp">
+                            <p class="ps-eyebrow ps-eyebrow--light">Partner with us</p>
+                            <h2 id="ps-impact-title" class="ps-impact__title">
+                                Interested in partnering with Responscity? Let’s build smarter, safer cities together.
+                            </h2>
+                            <a class="ps-button" href="/#contact">Get in touch</a>
+                        </div>
+
+                        <dl class="ps-stats" appReveal="fadeInUp" [revealDelay]="150">
+                            @for (stat of stats; track stat.label) {
+                                <div class="ps-stat">
+                                    <dt>{{ stat.label }}</dt>
+                                    @if (stat.count) {
+                                        <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                                    } @else {
+                                        <dd>{{ stat.value }}</dd>
+                                    }
+                                </div>
+                            }
+                        </dl>
+                    </section>
+                </div>
             </article>
+        </div>
     </div>
-  </div>
-  <div class="footer-wrapper" style="">
-    <footer id="main-footer" class="main-footer">
-      <div
-        data-elementor-type="footer"
-        data-elementor-id="1273"
-        class="elementor elementor-1273 elementor-location-footer"
-        data-elementor-post-type="elementor_library"
-      ></div>
-    </footer>
-  </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
 </div>
-<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

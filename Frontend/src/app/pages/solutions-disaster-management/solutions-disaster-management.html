@@ -1,140 +1,190 @@
 <div id="top"></div>
-<div
-  data-elementor-type="header"
-  data-elementor-id="171"
-  class="elementor elementor-171 elementor-location-header"
-  data-elementor-post-type="elementor_library"
-></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
 <div id="page" class="main-container">
-  <div id="main-content">
-    <div id="main" role="main" class="vamtam-main layout-full">
-      <article class="sdm-page">
-        <!-- Early warning system -->
-        <section class="sdm-hero d-flex flex-wrap">
-          <div class="sdm-hero__copy d-flex align-items-center">
-            <div class="w-100">
-              <h1 class="sdm-hero__title">EARLY WARNING SYSTEM</h1>
-              <p class="sdm-hero__lead">
-                With organization of resources and responsibilities, our disaster management software aims to help the
-                government in preparedness, response and recovery to lessen the impact of disasters. It interconnects
-                the fire department, the police department and the hospitals to easily co-ordinate during emergencies
-                and maximizes their ability.
-              </p>
-
-              <div class="sdm-benefits d-flex flex-wrap">
-                @for (column of benefits; track $index) {
-                  <div class="sdm-benefits__col">
-                    @for (benefit of column; track benefit.title) {
-                      <div class="sdm-benefit d-flex">
-                        <!-- Room for the check-box icon, whose font never loads. -->
-                        <span class="sdm-benefit__icon" aria-hidden="true"></span>
-                        <div>
-                          <h3 class="sdm-benefit__title">{{ benefit.title }}</h3>
-                          <p class="sdm-benefit__text">{{ benefit.text }}</p>
+    <div id="main-content">
+        <div id="main" role="main" class="vamtam-main layout-full">
+            <article class="sdm-page">
+                <div class="sol-inner">
+                    <!-- Intro beside the flood photo -->
+                    <header class="sol-hero">
+                        <div class="sol-hero__copy" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Disaster management</p>
+                            <h1 class="sol-title">Early warning system</h1>
+                            <p class="sol-lead">
+                                With organization of resources and responsibilities, our disaster management software
+                                aims to help the government in preparedness, response and recovery to lessen the impact
+                                of disasters. It interconnects the fire department, the police department and the
+                                hospitals to easily co-ordinate during emergencies and maximizes their ability.
+                            </p>
+                            <div class="sol-actions">
+                                <a class="sol-button" href="/#contact">Request a demo</a>
+                                <button class="sol-button sol-button--outline" type="button" (click)="scrollTo(video)">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                        <path fill="currentColor" d="M8 5.5v13l11-6.5z" />
+                                    </svg>
+                                    Watch the video
+                                </button>
+                            </div>
                         </div>
-                      </div>
-                    }
-                  </div>
-                }
-              </div>
-            </div>
-          </div>
-          <div class="sdm-hero__photo" role="presentation"></div>
-        </section>
+                        <figure class="sol-hero__photo" appReveal="fadeInUp" [revealDelay]="150">
+                            <img src="/wp-content/uploads/2025/07/2151810138.jpg" width="1000" height="596"
+                                fetchpriority="high" decoding="async" alt="">
+                        </figure>
+                    </header>
 
-        <!-- India's disaster crisis -->
-        <section class="sdm-crisis d-flex flex-wrap">
-          <div class="sdm-crisis__chart" role="img"
-            aria-label="Globally, from 1995–2015, floods have caused most damage. Source: UNISDR / CRED"></div>
-          <div class="sdm-crisis__copy">
-            <h2 class="sdm-crisis__title">India’s Disaster Crisis Demands a Smarter Response</h2>
-            <p>
-              India is the 2nd highest country with the highest absolute number of affected people in disasters A lot
-              of these lives can be saved through faster, more agile communication. We’ve developed an information
-              expressway for these desperate times.
-            </p>
-          </div>
-        </section>
+                    <!-- Benefits -->
+                    <section class="sol-section" aria-labelledby="sol-benefits-title">
+                        <header class="sol-section__head" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Benefits</p>
+                            <h2 id="sol-benefits-title" class="sol-heading">
+                                Built for preparedness, response and recovery
+                            </h2>
+                        </header>
+                        <ul class="sol-benefits">
+                            @for (benefit of benefits; track benefit.title; let i = $index) {
+                                <li class="sol-benefit" appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <span class="sol-benefit__icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of benefit.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <h3 class="sol-benefit__title">{{ benefit.title }}</h3>
+                                    <p class="sol-benefit__text">{{ benefit.text }}</p>
+                                </li>
+                            }
+                        </ul>
+                    </section>
 
-        <!-- The suite: a pinned introduction beside the list of modules -->
-        <section class="sdm-suite d-flex flex-wrap">
-          <div class="sdm-suite__intro-col">
-            <div class="sdm-suite__intro d-flex flex-column justify-content-center">
-              <div class="sdm-suite__dots" [appScrollMotion]="2" motionOnTablet>
-                <div><img src="/wp-content/uploads/2023/03/Shape-dots-arrow-right.svg" width="294" height="291" alt=""
-                    fetchpriority="high"></div>
-              </div>
-              <h2 class="sdm-suite__title">What’s Inside Our Disaster Management Suite</h2>
-              <p>
-                Each module within Responscity’s Smart City Solution is purpose-built to streamline a specific aspect of
-                municipal management.
-              </p>
-              <p>
-                Whether it’s efficient waste tracking, seamless complaint redressal, or boosting civic engagement, our
-                integrated modules work in harmony to create a responsive, transparent, and future-ready city
-                ecosystem.
-              </p>
-            </div>
-          </div>
+                    <!-- India's disaster crisis, with the flood figure -->
+                    <section class="sol-section sol-panel sdm-crisis" aria-labelledby="sdm-crisis-title">
+                        <div class="sdm-crisis__copy" appReveal="fadeInUp">
+                            <p class="sol-eyebrow sol-eyebrow--light">Why it matters</p>
+                            <h2 id="sdm-crisis-title" class="sol-panel__title">
+                                India’s disaster crisis demands a smarter response
+                            </h2>
+                            <p class="sol-panel__text">
+                                India has the second-highest absolute number of people affected by disasters. A lot of
+                                these lives can be saved through faster, more agile communication. We’ve developed an
+                                information expressway for these desperate times.
+                            </p>
+                        </div>
+                        <figure class="sol-fact" appReveal="fadeInUp" [revealDelay]="150">
+                            <span class="sol-fact__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 11l8-6 8 6" />
+                                    <path d="M6 9.5V15h12V9.5" />
+                                    <path
+                                        d="M2 19.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5" />
+                                </svg>
+                            </span>
+                            <p class="sol-fact__label">Globally</p>
+                            <blockquote class="sol-fact__text">
+                                From 1995–2015, floods have caused the most <span>damage.</span>
+                            </blockquote>
+                            <figcaption class="sol-fact__source">Source: UNISDR / CRED</figcaption>
+                        </figure>
+                    </section>
 
-          <div class="sdm-suite__list">
-            @for (module of modules; track module.icon) {
-              <div class="sdm-module" appReveal="fadeIn" [revealDelay]="200">
-                <div class="sdm-module__body d-flex">
-                  <img class="sdm-module__icon" [src]="'/images/disaster-management/' + module.icon + '.svg'"
-                    width="50" height="50" alt="">
-                  <div>
-                    <h3 class="sdm-module__title">{{ module.title }}</h3>
-                    <p class="sdm-module__text">{{ module.text }}</p>
-                  </div>
+                    <!-- The suite: the introduction stays put while the modules scroll past -->
+                    <section class="sol-section sol-suite" aria-labelledby="sol-suite-title">
+                        <div class="sol-suite__intro" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">The suite</p>
+                            <h2 id="sol-suite-title" class="sol-heading">
+                                What’s inside our disaster management suite
+                            </h2>
+                            <p class="sol-text">
+                                Each module within Responscity’s Smart City Solution is purpose-built to streamline a
+                                specific aspect of municipal management.
+                            </p>
+                            <p class="sol-text">
+                                Whether it’s efficient waste tracking, seamless complaint redressal, or boosting civic
+                                engagement, our integrated modules work in harmony to create a responsive, transparent,
+                                and future-ready city ecosystem.
+                            </p>
+                        </div>
+
+                        <ol class="sol-modules">
+                            @for (module of modules; track module.icon; let i = $index) {
+                                <li class="sol-module" appReveal="fadeInUp">
+                                    <span class="sol-module__icon">
+                                        <img [src]="'/images/disaster-management/' + module.icon + '.svg'" width="100"
+                                            height="100" loading="lazy" alt="">
+                                    </span>
+                                    <div class="sol-module__body">
+                                        <h3 class="sol-module__title">{{ module.title }}</h3>
+                                        <p class="sol-module__text">{{ module.text }}</p>
+                                    </div>
+                                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- Video -->
+                    <section class="sol-section" aria-labelledby="sol-video-title">
+                        <header class="sol-section__head" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">See it in action</p>
+                            <h2 id="sol-video-title" class="sol-heading">Responscity eMegh, in the field</h2>
+                        </header>
+                        <div #video class="sol-video" appReveal="fadeInUp">
+                            <iframe
+                                src="https://www.youtube.com/embed/W72t-Ih-bBQ?controls=1&rel=0&playsinline=0&cc_load_policy=0&autoplay=0"
+                                title="Responscity eMegh video" loading="lazy" allowfullscreen
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+                        </div>
+                    </section>
+
+                    <!-- Testimonial and Google rating -->
+                    <section class="sol-section" aria-labelledby="sol-reviews-title">
+                        <figure class="sol-quote" appReveal="fadeInUp">
+                            <p id="sol-reviews-title" class="sol-eyebrow">What clients say</p>
+                            <svg class="sol-quote__mark" viewBox="0 0 32 32" width="40" height="40"
+                                aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M13 7v4c-3 .6-4.6 2.4-5 5h5v9H4v-8c0-5.5 3-9.3 9-10Zm15 0v4c-3 .6-4.6 2.4-5 5h5v9h-9v-8c0-5.5 3-9.3 9-10Z" />
+                            </svg>
+                            <blockquote class="sol-quote__text">
+                                The early warning system deployed by Responscity has been a game-changer for our region.
+                                During the last monsoon, we received real-time flood alerts well in advance, which helped
+                                us evacuate critical areas and prevent major losses. It’s the kind of proactive
+                                technology every city needs today.
+                            </blockquote>
+                            <figcaption class="sol-quote__footer">
+                                <span class="sol-quote__author">
+                                    <span class="sol-quote__avatar" aria-hidden="true">RP</span>
+                                    <span>
+                                        <span class="sol-quote__name">Rajesh Patel</span>
+                                        <span class="sol-quote__role">Chief Officer, Bharuch Municipal Corporation</span>
+                                    </span>
+                                </span>
+                                <span class="sol-badge">
+                                    <app-google-rating />
+                                </span>
+                            </figcaption>
+                        </figure>
+                    </section>
+
+                    <app-cta-band class="sol-cta" appReveal="fadeInUp" heading="Prepare your city for what’s next"
+                        text="Tell us about your city and we’ll walk you through the suite." />
                 </div>
-              </div>
-            }
-          </div>
-        </section>
-
-        <!-- Video -->
-        <div class="sdm-video">
-          <iframe class="d-block w-100"
-            src="https://www.youtube.com/embed/W72t-Ih-bBQ?controls=1&rel=0&playsinline=0&cc_load_policy=0&autoplay=0"
-            title="YouTube video player" frameborder="0" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+            </article>
         </div>
-
-        <!-- Testimonial and Google rating -->
-        <section class="sdm-reviews">
-          <div class="sdm-reviews__inner d-flex flex-wrap align-items-end">
-            <h2 class="sdm-reviews__title">What clients say</h2>
-
-            <figure class="sdm-quote">
-              <blockquote class="sdm-quote__text">
-                The early warning system deployed by Responscity has been a game-changer for our region. During the last
-                monsoon, we received real-time flood alerts well in advance, which helped us evacuate critical areas and
-                prevent major losses. It’s the kind of proactive technology every city needs today
-              </blockquote>
-              <figcaption class="sdm-quote__cite d-flex flex-column">
-                <span class="sdm-quote__name">Rajesh Patel</span>
-                <span class="sdm-quote__role">Chief Officer, Bharuch Municipal Corporation</span>
-              </figcaption>
-            </figure>
-
-            <app-google-rating class="sdm-google" />
-          </div>
-        </section>
-
-        <div class="sdm-end" role="presentation"></div>
-      </article>
     </div>
-  </div>
-  <div class="footer-wrapper">
-    <footer id="main-footer" class="main-footer">
-      <div
-        data-elementor-type="footer"
-        data-elementor-id="1273"
-        class="elementor elementor-1273 elementor-location-footer"
-        data-elementor-post-type="elementor_library"
-      ></div>
-    </footer>
-  </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
 </div>
-<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

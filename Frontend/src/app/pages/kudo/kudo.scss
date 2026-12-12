@@ -1,0 +1,41 @@
+// KUDO service page (route /solutions/kudo/), built from the shared solution-page blocks
+// (shared/_solution-page.scss). Nested under `.kudo-page` so it outranks the theme's global
+// `.elementor-kit-5` heading rules.
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
+
+.kudo-page {
+  @include solution-page;
+
+  // A landscape photo of a bout: wider than the usual square, so both fighters stay in frame.
+  .sol-hero__photo {
+    @include desktop {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  // Clears the fixed header when "See the modules" scrolls here.
+  .kudo-modules {
+    scroll-margin-top: 120px;
+  }
+
+  // The tournament list is a screenshot: framed on the soft surface rather than white.
+  .kudo-closing .sol-closing__media {
+    background-color: $surface;
+
+    img {
+      border: 1px solid $line;
+      border-radius: 12px;
+      box-shadow: $shadow;
+    }
+
+    @include tablet {
+      padding: 32px 40px;
+    }
+
+    @include mobile {
+      padding: 20px 16px;
+    }
+  }
+}

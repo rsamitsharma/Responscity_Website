@@ -1,7 +1,7 @@
 /* The body shared by the case-study posts (Citizen Connect Mobile App, Digital
    House Identification): intro, Clutch rating and key numbers, what we did,
    impact, results, and the technology / call-to-action cards. The post header
-   and "See More" row come from the case-study layout component.
+   and "More case studies" row come from the case-study layout component.
 
    Include it inside the page's root class:
 
@@ -43,17 +43,16 @@
     box-sizing: border-box;
   }
 
+  // The case-study layout pads the page; the blocks below bring their own
+  // gutters, so the body steps back out to the full width. The layout's
+  // "More case studies" row sets the space after it.
   .cs-body {
     display: flow-root;
-    margin-bottom: 100px;
+    margin-inline: -30px;
     padding-top: 70px;
 
-    @include tablet {
-      margin-bottom: 60px;
-    }
-
     @include mobile {
-      margin-bottom: 40px;
+      margin-inline: -$phone-gutter;
     }
   }
 

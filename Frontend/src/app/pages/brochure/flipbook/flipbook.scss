@@ -1,0 +1,555 @@
+// The scroll flipbook. Custom properties set by flipbook.ts:
+//   on the host  --page-w / --page-h   size of one page
+//                --open-front         0 → 1 as the front cover turns (the book slides to centre)
+//                --open-back          0 → 1 as the back cover closes
+//                --progress           0 → 1 through the whole book
+//                --hint               1 → 0 as reading starts
+//   on a leaf    --t                  0 → 1 through that leaf's turn
+
+@use '../../../shared/page-theme' as *;
+
+// A phone on its side, or a short browser window.
+@mixin short {
+  @media (max-height: 520px) {
+    @content;
+  }
+}
+
+// The narrowest phones (older iPhone SE, a folded Galaxy Fold).
+@mixin narrow {
+  @media (max-width: 374px) {
+    @content;
+  }
+}
+
+// Off screen but still read out.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:host {
+  --page-w: 300px;
+  --page-h: 424px;
+  display: block;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---- Track and pinned stage ------------------------------------------------------- */
+// One step of scroll per leaf, plus a window's height for the stage itself.
+.fb-track {
+  position: relative;
+  height: calc(var(--span) * 70vh + 100vh);
+  height: calc(var(--span) * 70svh + 100svh);
+
+  // Phones turn twice as many leaves (one page each), so each takes a shorter scroll.
+  :host(.is-single) & {
+    height: calc(var(--span) * 40vh + 100vh);
+    height: calc(var(--span) * 40svh + 100svh);
+  }
+}
+
+// The top padding keeps the book clear of the floating header: the desktop bar ends
+// 80px down, the tablet / phone bar 72px / 66px down.
+.fb-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  // minmax(0, …) on both axes: the book is sized from this box, so it must not
+  // be allowed to stretch the box in turn.
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 22px;
+  height: 100vh;
+  height: 100svh;
+  padding: 112px 0 22px; // the page gives the side gutters
+
+  @include tablet {
+    padding-top: 88px;
+  }
+
+  @include mobile {
+    gap: 14px;
+    padding: 78px 0 14px;
+  }
+
+  // Short screens (a phone on its side): as little around the book as possible.
+  @include short {
+    gap: 8px;
+    padding: 84px 0 8px;
+  }
+}
+
+.fb-area {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+// Centred in the room above the book; shown on touch-size screens when that room is there.
+.fb-swipe {
+  position: absolute;
+  inset: 0 0 auto;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: calc((100% - var(--page-h)) / 2);
+  margin: 0;
+  font-family: var(--rc-font-heading);
+  font-size: 14px;
+  font-weight: 500;
+  color: $copy;
+  opacity: var(--hint, 1);
+  pointer-events: none;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: fb-nudge 1.6s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  :host(.has-headroom) & {
+    @include tablet {
+      display: flex;
+    }
+  }
+}
+
+@keyframes fb-nudge {
+  0%,
+  100% {
+    transform: translateY(2px);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* ---- The book ---------------------------------------------------------------------- */
+// Two pages wide. Closed, only one half shows, so the book slides half a page to centre it.
+.fb-book {
+  position: relative;
+  width: calc(var(--page-w) * 2);
+  height: var(--page-h);
+  transform: translateX(calc(var(--page-w) * (0.5 * var(--open-back, 0) - 0.5 * (1 - var(--open-front, 0)))));
+
+  :host(.is-single) & {
+    width: var(--page-w);
+    transform: none;
+  }
+}
+
+// The blocks of paper under the leaves: drop shadow and a few page edges along the bottom.
+.fb-base {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: #fff;
+  box-shadow:
+    0 1px 0 #ececf0,
+    0 2px 0 #dfe0e6,
+    0 3px 0 #ececf0,
+    0 4px 0 #dfe0e6,
+    0 30px 50px -18px rgba($navy, 0.38),
+    0 10px 20px -10px rgba($navy, 0.25);
+
+  &--left {
+    left: 0;
+    border-radius: 4px 0 0 4px;
+    opacity: var(--open-front, 0);
+  }
+
+  &--right {
+    left: 50%;
+    border-radius: 0 4px 4px 0;
+    opacity: calc(1 - var(--open-back, 0));
+  }
+
+  :host(.is-single) & {
+    &--left {
+      display: none;
+    }
+
+    &--right {
+      left: 0;
+      width: 100%;
+      opacity: 1;
+    }
+  }
+}
+
+// Phones: the last page, lying under every leaf.
+.fb-under {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0 4px 4px 0;
+  background: #fff;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* ---- Leaves: a page on each side, turning on the spine ---------------------------- */
+.fb-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: perspective(calc(var(--page-w) * 6)) rotateY(calc(var(--t, 0) * -180deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+
+  // Phones: a single page turns away to the left and fades as it goes.
+  :host(.is-single) & {
+    left: 0;
+    width: 100%;
+    opacity: calc((1 - var(--t, 0)) * 2.4);
+  }
+}
+
+.fb-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  // ::before: the gutter shadow along the spine; ::after: shade as the page lifts.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+}
+
+.fb-face--front {
+  border-radius: 0 4px 4px 0;
+
+  &::before {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.05) 3%, transparent 8%);
+  }
+
+  &::after {
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.32));
+    opacity: calc(var(--t, 0) * 1.8);
+  }
+}
+
+.fb-face--back {
+  border-radius: 4px 0 0 4px;
+  background: #f3f4f7; // blank paper behind a single page on phones
+  transform: rotateY(180deg);
+
+  &::before {
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.05) 3%, transparent 8%);
+  }
+
+  &::after {
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.32));
+    opacity: calc((1 - var(--t, 0)) * 1.8);
+  }
+}
+
+// The covers have no gutter on their outside.
+.fb-leaf--first .fb-face--front::before,
+.fb-leaf--last .fb-face--back::before {
+  display: none;
+}
+
+/* ---- Controls --------------------------------------------------------------------- */
+.fb-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-top: 18px;
+
+  // Tablets and phones: no scroll hint (touch screens), page controls left, download right.
+  @include tablet {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+
+  @include mobile {
+    padding-top: 14px;
+  }
+
+  @include short {
+    padding-top: 8px;
+  }
+
+  @include narrow {
+    gap: 8px;
+  }
+}
+
+.fb-progress {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  border-radius: 2px;
+  background: $line;
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    background: $accent;
+    transform: scaleX(var(--progress, 0));
+    transform-origin: 0 50%;
+  }
+}
+
+.fb-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--rc-font-heading);
+  font-size: 14px;
+  font-weight: 500;
+  color: $copy;
+  opacity: var(--hint, 1);
+
+  @include tablet {
+    display: none;
+  }
+}
+
+// A mouse with its wheel rolling down.
+.fb-hint__mouse {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 26px;
+  border: 1.6px solid currentColor;
+  border-radius: 9px;
+
+  span {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    width: 2px;
+    height: 5px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: currentColor;
+    animation: fb-wheel 1.6s ease-in-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes fb-wheel {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+.fb-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  @include mobile {
+    gap: 8px;
+  }
+
+  @include narrow {
+    gap: 4px;
+  }
+}
+
+.fb-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid $line;
+  border-radius: 50%;
+  background: #fff;
+  color: $navy;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, background-color 0.25s;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  // The theme gives every button a pink hover.
+  &:hover:not(:disabled),
+  &:focus:not(:disabled) {
+    border-color: $accent;
+    background: #fff;
+    color: $accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    background: #fff;
+    color: $navy;
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  @include mobile {
+    width: 40px;
+    height: 40px;
+  }
+
+  @include short {
+    width: 36px;
+    height: 36px;
+  }
+
+  @include narrow {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.fb-status {
+  min-width: 168px;
+  font-family: var(--rc-font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: $navy;
+
+  @include mobile {
+    min-width: 104px;
+    font-size: 14px;
+  }
+
+  @include narrow {
+    min-width: 92px;
+    font-size: 13px;
+  }
+}
+
+.fb-download {
+  @include button(primary);
+  justify-self: end;
+  padding: 12px 22px;
+  font-size: 14px;
+  white-space: nowrap;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @include mobile {
+    padding: 11px 16px;
+  }
+
+  @include short {
+    padding: 9px 18px;
+  }
+
+  // The narrowest phones: a round icon button.
+  @include narrow {
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+}
+
+.fb-download__size {
+  font-weight: 500;
+  opacity: 0.75;
+
+  @include mobile {
+    display: none;
+  }
+}
+
+// Phones show just "PDF", the narrowest just the icon; the full label stays for
+// screen readers.
+.fb-download__verb {
+  @include mobile {
+    @include visually-hidden;
+  }
+}
+
+.fb-download__label {
+  @include narrow {
+    @include visually-hidden;
+  }
+}

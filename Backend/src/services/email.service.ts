@@ -91,14 +91,20 @@ export class EmailService {
         otherOptions: Mail.Options = {},
     ) {
         try {
+            // Office365 basic auth can only send as the authenticated mailbox, so EMAIL_USER is the
+            // right fallback. `||` rather than `??`: .env leaves SMTP_FROM= blank, and a blank
+            // value must fall through too, or the mail goes out with no From header at all.
+            const sender =
+                this.config.get<string>('SMTP_FROM') ||
+                this.config.get<string>('SMTP_USER') ||
+                this.config.get<string>('EMAIL_USER');
+
             let mailOptions: Mail.Options = {
-                // Neither SMTP_FROM nor SMTP_USER is defined in any .env file, which left `from`
-                // undefined on every message. Office365 basic auth can only send as the authenticated
-                // mailbox anyway, so that is the correct fallback.
+                // A bare address gets a display name for the inbox; a full "Name <address>" is kept.
                 from:
-                    this.config.get<string>('SMTP_FROM') ??
-                    this.config.get<string>('SMTP_USER') ??
-                    this.config.get<string>('EMAIL_USER'),
+                    sender && !sender.includes('<')
+                        ? { name: 'Responscity Website', address: sender }
+                        : sender,
                 to, // recipient
                 subject, // email subject
             };

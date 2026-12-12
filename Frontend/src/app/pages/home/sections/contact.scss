@@ -1,208 +1,330 @@
-@use '../../../shared/page-theme' as *;
+@use '../home-theme' as *;
 
 @include border-box;
+@include rc-section(0, 96px);
 
-:host {
-  display: block;
-  padding: 0 30px 20px;
-  background-image: linear-gradient(180deg, #f6f7ff 0%, #f4f4ff 100%);
-
-  @include mobile {
-    padding-inline: 20px;
-  }
+// Lands the "Talk to our team" links just above the panel, clear of the fixed header.
+.anchor {
+  scroll-margin-top: 100px;
 }
 
-/* ---- Blue panel ------------------------------------------------------------ */
-// Capped on wide screens so its text lines up with the 1280px content column.
 .panel {
-  position: relative;
-  max-width: 1380px;
-  min-height: 46vh;
-  margin-inline: auto;
-  padding: 50px;
-  border-radius: 40px;
-  background-color: $accent;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px;
+  padding: 64px;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background:
+    radial-gradient(circle at 0% 100%, rgba($accent, 0.1) 0%, transparent 45%),
+    $surface;
 
   @include tablet {
-    padding: 30px;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 48px;
   }
 
   @include mobile {
-    padding: 30px 20px;
-  }
-
-  // Faint dotted pattern over the blue.
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 40px;
-    background: url('/wp-content/uploads/2023/03/Shape-dots-arrow-right.svg') no-repeat -10% -80px / 45% auto;
-    opacity: 0.15;
-    pointer-events: none;
+    gap: 32px;
+    padding: 32px 20px 20px;
+    border-radius: $radius;
   }
 }
 
-// Two soft oval glows that spill outside the panel.
-.shape {
-  position: absolute;
-  height: 380px;
-  border-radius: 40px;
-  pointer-events: none;
-
-  &--top {
-    top: -180px;
-    right: -30px;
-    width: 655px;
-    background-color: #0014ff;
-    mask: url('/wp-content/uploads/2023/03/oval-right-bg.png') top center / 100% no-repeat;
-
-    @include mobile {
-      top: -90px;
-      right: 0;
-      width: 320px;
-    }
-  }
-
-  &--bottom {
-    bottom: 90px;
-    left: -30px;
-    width: 450px;
-    background-color: $accent;
-    mask: url('/wp-content/uploads/2023/03/oval-left-bg.png') center left / 100% no-repeat;
-
-    @include mobile {
-      left: 0;
-      width: 140px;
-    }
-  }
+.eyebrow {
+  @include eyebrow;
 }
 
-.details,
-.enquiry {
-  position: relative;
-  z-index: 5;
-  width: 50%;
+.title {
+  @include title;
+  font-size: clamp(34px, 3.6vw, 52px);
+}
+
+.lead {
+  @include lead;
+  max-width: 420px;
+  margin-top: 20px;
+}
+
+.channels {
+  display: grid;
+  gap: 12px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
 
   @include mobile {
-    width: 100%;
+    margin-top: 28px;
   }
 }
 
-/* ---- Details ----------------------------------------------------------------- */
-.heading {
-  @include section-heading;
+.channel {
+  gap: 16px;
+  text-decoration: none;
 
-  color: #fff;
+  &:hover .channel-value {
+    color: $accent;
+  }
 
-  &--second {
-    margin-bottom: 30px;
-
-    @include mobile {
-      margin-bottom: 15px;
-    }
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 4px;
+    border-radius: 8px;
   }
 }
 
-.contact-link {
-  display: table;
-  margin-bottom: 5px;
-  font-family: var(--rc-font-heading);
-  font-size: 20px;
-  line-height: 1.5;
-  color: #fff;
-
-  &--last {
-    margin-bottom: 0;
-  }
-
-  @include mobile {
-    margin-bottom: 0;
-
-    &--last {
-      margin-bottom: 20px;
-    }
-  }
+.channel-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: $shadow;
+  color: $accent;
 }
 
-/* ---- Form -------------------------------------------------------------------- */
-.fields {
-  margin: 0 -7.5px -15px;
-}
-
-.field {
-  width: 50%;
-  margin-bottom: 15px;
-  padding: 0 7.5px;
-
-  @include mobile {
-    width: 100%;
-  }
-
-  &--wide {
-    width: 100%;
-  }
-
-  > label {
-    display: block;
-    font-size: 12px;
-    line-height: 1.3;
-    color: #fff;
-  }
-}
-
-input:not([type='checkbox']),
-select,
-textarea {
+.channel-label,
+.channel-value {
   display: block;
-  width: 100%;
-  padding: 10px 15px;
-  border: 1px solid $border;
-  border-radius: 4px;
-  background-color: #fff;
-  font-family: inherit;
-  font-size: 14px;
+  font-family: var(--rc-font-heading);
   line-height: 1.4;
-  color: #1f2124;
+}
 
-  // 16px on phones, so mobile browsers do not zoom in on focus.
+.channel-label {
+  font-size: 13px;
+  color: rgba($navy, 0.55);
+}
+
+.channel-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: $navy;
+  transition: color 0.25s;
+
   @include mobile {
     font-size: 16px;
   }
 }
 
-select {
-  appearance: none;
-  // Caret on the right, in place of the browser's own arrow.
-  background: #fff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23000' fill-opacity='.6'/%3E%3C/svg%3E")
-    no-repeat right 15px center;
-  color: $muted;
-}
-
-.field--check {
-  font-size: 16px;
-  line-height: 1.4;
+// The head office under the ways to reach us, set apart by a rule.
+.office {
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid $line;
+  font-style: normal;
 
   @include mobile {
-    line-height: 1.5;
+    margin-top: 24px;
+    padding-top: 24px;
   }
 }
 
-.field--check label {
-  display: inline;
-  margin-left: 4px;
-  font-size: 12px;
+.office-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.office-name {
+  font-family: var(--rc-font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: $navy;
+}
+
+.office-address {
+  max-width: 340px;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: $copy;
+}
+
+.office-directions {
+  gap: 6px;
+  margin-top: 10px;
+  font-family: var(--rc-font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  color: $navy;
+  text-decoration: none;
+  transition: color 0.25s;
+
+  svg {
+    transition: transform 0.25s;
+  }
+
+  &:hover {
+    color: $accent;
+
+    svg {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+}
+
+// Off screen but still read out.
+.sr-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// White form card.
+.enquiry {
+  margin: 0;
+  padding: 40px;
+  border-radius: $radius;
+  background: #fff;
+  box-shadow: $shadow;
+
+  @include mobile {
+    padding: 24px 20px;
+  }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+.enquiry label {
+  display: block;
+  margin: 0 0 8px;
+  font-family: var(--rc-font-heading);
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.3;
-  color: #fff;
+  color: $navy;
+}
+
+.enquiry input:not([type='checkbox']),
+.enquiry select,
+.enquiry textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 13px 16px;
+  border: 1px solid $line;
+  border-radius: 10px;
+  background-color: $surface;
+  font-family: var(--rc-font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  color: $navy;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+
+  &::placeholder {
+    color: rgba($navy, 0.4);
+  }
+
+  &:hover {
+    border-color: rgba($navy, 0.25);
+  }
+
+  &:focus {
+    border-color: $accent;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba($accent, 0.12);
+    outline: none;
+  }
+}
+
+.enquiry select {
+  appearance: none;
+  padding-right: 40px;
+  background: $surface
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.5 5 5 5-5' fill='none' stroke='%230a0d31' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 16px center / 12px 8px;
+  cursor: pointer;
+
+  &:invalid {
+    color: rgba($navy, 0.4);
+  }
+
+  &:focus {
+    background-color: #fff;
+  }
+
+  option {
+    color: $navy;
+  }
+}
+
+.enquiry textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.enquiry .field--check {
+  gap: 10px;
+
+  input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    accent-color: $accent;
+    cursor: pointer;
+  }
+
+  label {
+    margin: 0;
+    font-family: var(--rc-font-body);
+    font-weight: 400;
+    font-size: 14px;
+    color: $copy;
+    cursor: pointer;
+  }
+}
+
+.submit-row {
+  gap: 16px;
+}
+
+.submit {
+  @include button(primary);
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+  }
 }
 
 .result {
-  margin-top: 14px;
+  font-family: var(--rc-font-body);
   font-size: 14px;
-  color: #c9f7d5;
+  line-height: 1.5;
+  color: #0f7a3d;
+}
 
-  &--error {
-    color: #ffd0cd;
-  }
+.result--error {
+  color: #c0262d;
 }

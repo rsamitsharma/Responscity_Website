@@ -11,134 +11,124 @@
       <article class="cc-page">
         <app-case-study-layout heading="Citizen Connect Mobile App" [tags]="tags"
           photo="/wp-content/uploads/2023/03/Mockup-7.png" url="/citizen_connect/">
-          <div class="cs-body">
-            <!-- Intro -->
-            <section class="cs-intro">
-              <div class="cs-badge">Citizen Connect Mobile App</div>
-              <p>
+          <div class="cc-body">
+            <!-- Overview -->
+            <section class="sol-pair" aria-labelledby="cc-overview-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow">Overview</p>
+                <h2 id="cc-overview-title" class="sol-heading">Municipal services in every resident’s hands</h2>
+              </div>
+              <p class="sol-text" appReveal="fadeInUp" [revealDelay]="150">
                 To strengthen direct communication between local government and the public, Responscity developed the
-                Citizen Connect Mobile App — a unified, multilingual platform that puts key municipal services in the
-                hands of every resident. Designed for simplicity, accessibility, and impact, the app ensures citizens can
-                raise issues, provide feedback, access civic records, and participate in governance — all from their
+                Citizen Connect Mobile App—a unified, multilingual platform that puts key municipal services in the hands
+                of every resident. Designed for simplicity, accessibility, and impact, the app ensures citizens can raise
+                issues, provide feedback, access civic records, and participate in governance—all from their
                 smartphones.
               </p>
             </section>
 
-            <div class="cs-rule" role="presentation"></div>
-
             <!-- Clutch rating and key numbers -->
-            <section class="cs-stats d-flex flex-wrap">
-              <app-clutch-rating class="cs-clutch" />
-
-              @for (stat of stats; track stat.value) {
-                <div class="cs-stat">
-                  <div class="cs-stat__value"><span>{{ stat.value }}</span></div>
-                  <p class="cs-stat__label">{{ stat.label }}</p>
-                </div>
-              }
+            <section class="sol-section sol-figures cc-figures" appReveal="fadeInUp" aria-label="Key figures">
+              <app-clutch-rating />
+              <dl class="sol-stats">
+                @for (stat of stats; track stat.label) {
+                  <div class="sol-stat">
+                    <dt>{{ stat.label }}</dt>
+                    <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                  </div>
+                }
+              </dl>
             </section>
 
-            <!-- What we did -->
-            <section class="cs-work d-flex flex-wrap">
-              <div class="cs-work__copy">
-                <h2 class="cs-work__title">What did Responscity do</h2>
-                <div class="cs-work__text">
-                  <p>
-                    Responscity launched a citizen-first mobile application that connects people with their
-                    municipality using their Digital House Identification (DHI). The platform was built with simplicity
-                    and scale in mind, offering:
-                  </p>
+            <!-- What we did, beside the app's screens -->
+            <section class="sol-section sol-split" aria-labelledby="cc-work-title">
+              <figure class="sol-split__photo" appReveal="fadeInUp">
+                <img src="/wp-content/uploads/2023/03/Group-1171274686.png" width="1600" height="2350" loading="lazy"
+                  decoding="async" alt="Citizen Connect app screens">
+              </figure>
+              <div appReveal="fadeInUp" [revealDelay]="150">
+                <p class="sol-eyebrow">Our solution</p>
+                <h2 id="cc-work-title" class="sol-heading">What Responscity did</h2>
+                <p class="sol-text">
+                  Responscity launched a citizen-first mobile application that connects people with their municipality
+                  using their Digital House Identification (DHI). The platform was built with simplicity and scale in
+                  mind, offering:
+                </p>
+                <ul class="sol-checklist">
                   @for (feature of features; track feature) {
-                    <p>– {{ feature }}</p>
+                    <li class="sol-checklist__item">
+                      <span class="sol-checklist__check" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                          stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M5 12.5l4.5 4.5L19 7.5" />
+                        </svg>
+                      </span>
+                      {{ feature }}
+                    </li>
                   }
-                </div>
-
-                <h2 class="cs-work__title cs-work__title--second">What did<br>Tecnologia do</h2>
-                <div class="cs-work__text">
-                  <p>
-                    Paysafe &amp; Tecnologia’s shared appreciation for the power of combining scale and global reach with
-                    flexibility and agility made our partnership an obvious choice. Tecnologia have been working with
-                    Paysafe since November 2020 in 2 key workstreams: <b>Automation Delivery</b> and <b>Mobile Chatbot
-                    Migration</b>, supporting the Paysafe Automation365 team specialising in Cognitive and Robotic
-                    Automation.
-                  </p>
-                  <p>
-                    <b>Automation Delivery</b> – Tecnologia are working with the Paysafe Automation365 team to identify,
-                    design, build, test and deploy automated solutions using UiPath Automation Software. Thus far
-                    Tecnologia have delivered 28 Automations across 3 core business functions: Merchant Services,
-                    Consumer Services and Risk.
-                  </p>
-                  <p>
-                    <b>Mobile ChatBot Migration</b> – Tecnologia led the migration of chatbots from a web browser
-                    platform to mobile platforms (Android and iOS). In addition to this, Tecnologia has implemented an
-                    intermediate communication layer to enable a seamless handoff between chatbot and live agent
-                    providers to win and support new deals.
-                  </p>
-                </div>
-              </div>
-
-              <div class="cs-work__media">
-                <img class="cs-work__image d-block w-100 h-auto" src="/wp-content/uploads/2023/03/Group-1171274686.png"
-                  width="697" height="1024" alt="Citizen Connect app screens">
+                </ul>
               </div>
             </section>
 
             <!-- Impact -->
-            <section class="cs-impact d-flex flex-wrap justify-content-center">
-              @for (impact of impacts; track impact.title) {
-                <div class="cs-impact__item d-flex flex-column text-center">
-                  <img class="cs-impact__icon" [src]="'/images/citizen-connect/' + impact.icon + '.svg'" width="80"
-                    height="80" alt="">
-                  <h4 class="cs-impact__title">{{ impact.title }}</h4>
-                  <p class="cs-impact__text">{{ impact.text }}</p>
-                </div>
-              }
+            <section class="sol-section" aria-labelledby="cc-impact-title">
+              <header class="sol-section__head" appReveal="fadeInUp">
+                <p class="sol-eyebrow">Impact</p>
+                <h2 id="cc-impact-title" class="sol-heading">What changed for residents and officials</h2>
+              </header>
+              <ul class="sol-impacts">
+                @for (impact of impacts; track impact.title; let i = $index) {
+                  <li class="sol-impact" appReveal="fadeInUp" [revealDelay]="i * 100">
+                    <img class="sol-impact__icon" [src]="'/images/citizen-connect/' + impact.icon + '.svg'" width="56"
+                      height="56" alt="">
+                    <h3 class="sol-impact__title">{{ impact.title }}</h3>
+                    <p class="sol-impact__text">{{ impact.text }}</p>
+                  </li>
+                }
+              </ul>
             </section>
 
             <!-- Results -->
-            <section class="cs-results">
-              <div class="cs-results__shape" [appScrollMotion]="-2">
-                <img src="/wp-content/uploads/2023/03/shape-down-purple.svg" width="291" height="294" alt="">
+            <section class="sol-section sol-panel" aria-labelledby="cc-results-title">
+              <div appReveal="fadeInUp">
+                <p class="sol-eyebrow sol-eyebrow--light">Outcomes</p>
+                <h2 id="cc-results-title" class="sol-panel__title">The results</h2>
               </div>
-              <h2 class="cs-results__title">The Results</h2>
-              <div class="d-flex flex-wrap">
-                @for (column of results; track $index; let lastColumn = $last) {
-                  <ul class="cs-results__list">
-                    @for (result of column; track result; let last = $last) {
-                      <li class="d-flex align-items-center">
-                        <span class="cs-results__check" aria-hidden="true">
-                          @if (lastColumn && last) {
-                            <i class="fas fa-check-circle"></i>
-                          }
-                        </span>
-                        <span class="cs-results__text">{{ result }}</span>
-                      </li>
-                    }
-                  </ul>
+              <ul class="sol-results">
+                @for (result of results; track result; let i = $index) {
+                  <li class="sol-result" appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                    <span class="sol-result__check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                    {{ result }}
+                  </li>
                 }
-              </div>
+              </ul>
             </section>
 
             <!-- Technology and call to action -->
-            <section class="cs-cta d-flex flex-wrap">
-              <div class="cs-card cs-card--tech d-flex flex-column justify-content-between">
-                <h2 class="cs-card__title">The technology that we use to support Citizen Connect App.</h2>
-                <ul class="cs-card__techs d-flex flex-wrap">
+            <section class="sol-section sol-end" aria-label="Technology and contact">
+              <div class="sol-tech" appReveal="fadeInUp">
+                <div>
+                  <p class="sol-eyebrow">Technology</p>
+                  <h2 class="sol-tech__title">The technology behind Citizen Connect</h2>
+                </div>
+                <ul class="sol-tech__list">
                   @for (technology of technologies; track technology) {
                     <li>{{ technology }}</li>
                   }
                 </ul>
               </div>
 
-              <div class="cs-card cs-card--talk d-flex flex-column justify-content-between">
-                <h2 class="cs-card__title">Ready to reduce your technology cost?</h2>
-                <div class="d-flex justify-content-between align-items-end">
-                  <div class="cs-card__action"><a class="btn btn-pale" href="#form">Let’s Talk</a></div>
-                  <div class="cs-card__photo">
-                    <img src="/wp-content/uploads/2023/03/pexels-djordje-petrovic-2102416.jpg"
-                      width="550" height="467" alt="" loading="lazy">
-                  </div>
+              <div class="sol-talk" appReveal="fadeInUp" [revealDelay]="100">
+                <div>
+                  <h2 class="sol-talk__title">Bring Citizen Connect to your city</h2>
+                  <p class="sol-talk__text">Tell us about your city and we’ll walk you through the app.</p>
                 </div>
+                <a class="sol-talk__button" href="/#contact">Let’s talk</a>
               </div>
             </section>
           </div>

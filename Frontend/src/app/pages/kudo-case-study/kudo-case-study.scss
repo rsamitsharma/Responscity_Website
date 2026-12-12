@@ -1,0 +1,49 @@
+/* Kudo case study (route /case-studies/kudo-championships/).
+   The header and "More case studies" row come from the shared case-study
+   layout, and the body from the shared solution-page blocks
+   (shared/_solution-page.scss).
+   Everything is nested under `.kudocs-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
+
+.kudocs-page {
+  @include solution-blocks;
+
+  .kudocs-body {
+    max-width: 1280px;
+    margin: 96px auto 0;
+
+    @include tablet {
+      margin-top: 72px;
+    }
+
+    @include mobile {
+      margin-top: 56px;
+    }
+  }
+
+  // Closer to the overview than a new section would be.
+  .kudocs-figures {
+    margin-top: 64px;
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
+
+  // A screenshot rather than a photo: shown whole on a white card, not cropped.
+  .kudocs-shot {
+    border: 1px solid $line;
+    background-color: #fff;
+
+    img {
+      object-fit: contain;
+    }
+  }
+
+  .kudocs-more {
+    margin-top: 28px;
+  }
+}

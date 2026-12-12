@@ -1,137 +1,218 @@
 {{!--
-  Sent to Responscity when someone submits the "Got a project — Let's talk"
-  form on the website.
+  Sent to Responscity when someone submits the "Got a project? Let's talk." form
+  on the website. Styled after the site: charcoal band, soft grey tiles, pill buttons.
 
-  Written for email clients, not browsers: tables for layout, inline styles
-  only, no external CSS or webfonts. The 600px width is fixed because Outlook
-  ignores max-width on block elements.
+  Written for email clients, not browsers: tables for layout, inline styles (the
+  <style> block only adds phone tweaks), no webfonts. The card is fluid up to
+  600px so it fits a phone; Outlook ignores max-width, so an Outlook-only table
+  holds it at 600px there. Outlook also ignores border-radius, so it shows the
+  same layout with square corners.
+
+  Context: subject, name, firstName, email, phone, project, message?, receivedAt, logoSrc, socials [{ label, url, src }] (image src: a cid: reference
+  when sent, a data URI in a disk preview).
 --}}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light only" />
     <title>{{subject}}</title>
+    <style>
+      body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; }
+      a { text-decoration: none; }
+      @media (max-width: 620px) {
+        .wrap { padding: 20px 10px !important; }
+        .px { padding-left: 22px !important; padding-right: 22px !important; }
+        .hero-title { font-size: 24px !important; }
+        .tile { display: block !important; width: 100% !important; padding: 0 0 10px !important; }
+        .btn { display: block !important; width: 100% !important; text-align: center !important; }
+        .btn-gap { display: block !important; width: 100% !important; height: 10px !important; }
+      }
+    </style>
   </head>
-  <body
-    style="margin:0; padding:0; background:#f4f5f7; font-family:Arial, Helvetica, sans-serif; color:#242627;"
-  >
+  <body style="margin:0; padding:0; background:#f2f2f3;">
     <!-- Preview text: what the inbox shows next to the subject line. -->
-    <div style="display:none; max-height:0; overflow:hidden; opacity:0;">
-      {{name}} is asking about {{project}}.
+    <div style="display:none; max-height:0; overflow:hidden; opacity:0; mso-hide:all;">
+      {{name}} wants to talk about {{project}}.
     </div>
 
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f7;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f2f2f3" style="background:#f2f2f3;">
       <tr>
-        <td align="center" style="padding:32px 16px;">
-          <table
-            role="presentation"
-            width="600"
-            cellpadding="0"
-            cellspacing="0"
-            style="width:600px; max-width:100%; background:#ffffff; border-radius:8px; overflow:hidden;"
-          >
+        <td align="center" class="wrap" style="padding:40px 16px;">
+          <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+            <!-- Logo -->
             <tr>
-              <td style="background:#010ed0; padding:24px 32px;">
-                <span style="color:#ffffff; font-size:20px; font-weight:bold; letter-spacing:0.2px;">
-                  Responscity
-                </span>
-              </td>
-            </tr>
-
-            <tr>
-              <td style="padding:32px;">
-                <h1 style="margin:0 0 8px; font-size:22px; line-height:1.3; color:#242627;">
-                  New project enquiry
-                </h1>
-                <p style="margin:0 0 24px; font-size:15px; line-height:1.6; color:#5c6066;">
-                  Submitted through the “Got a project — Let’s talk” form.
-                </p>
-
-                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+              <td style="padding:0 6px 20px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:13px; color:#8b9098; width:150px;">
-                      Name
+                    <td align="left" valign="middle">
+                      <img src="{{logoSrc}}" width="136" height="28" alt="Responscity"
+                        style="display:block; width:136px; height:auto; border:0; outline:none; font-size:18px; font-weight:bold; color:#d7262b;" />
                     </td>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:15px; color:#242627;">
-                      {{name}}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:13px; color:#8b9098;">
-                      Email
-                    </td>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:15px;">
-                      <a href="mailto:{{email}}" style="color:#010ed0; text-decoration:none;">{{email}}</a>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:13px; color:#8b9098;">
-                      Contact no.
-                    </td>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:15px;">
-                      <a href="tel:{{phone}}" style="color:#010ed0; text-decoration:none;">{{phone}}</a>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:13px; color:#8b9098;">
-                      Project
-                    </td>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:15px; color:#242627;">
-                      {{project}}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:13px; color:#8b9098;">
-                      NDA requested
-                    </td>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; font-size:15px; color:#242627;">
-                      {{#if nda}}
-                        <strong style="color:#b8860b;">Yes — send an NDA before discussing details</strong>
-                      {{else}}
-                        No
-                      {{/if}}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; border-bottom:1px solid #e6e8ec; font-size:13px; color:#8b9098;">
-                      Received
-                    </td>
-                    <td style="padding:12px 0; border-top:1px solid #e6e8ec; border-bottom:1px solid #e6e8ec; font-size:15px; color:#242627;">
-                      {{receivedAt}}
-                    </td>
-                  </tr>
-                </table>
-
-                {{#if message}}
-                  <p style="margin:24px 0 8px; font-size:13px; color:#8b9098;">Message</p>
-                  <div
-                    style="padding:16px 20px; background:#f7f8fa; border-left:3px solid #010ed0; border-radius:0 4px 4px 0; font-size:15px; line-height:1.7; color:#242627; white-space:pre-wrap;"
-                  >{{message}}</div>
-                {{/if}}
-
-                <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:28px;">
-                  <tr>
-                    <td style="background:#010ed0; border-radius:4px;">
-                      <a
-                        href="mailto:{{email}}?subject=Re:%20your%20enquiry%20to%20Responscity"
-                        style="display:inline-block; padding:12px 24px; font-size:15px; color:#ffffff; text-decoration:none;"
-                      >
-                        Reply to {{name}}
-                      </a>
+                    <td align="right" valign="middle" style="font-size:12px; line-height:1; letter-spacing:1px; text-transform:uppercase; color:#8a8f97;">
+                      Website enquiry
                     </td>
                   </tr>
                 </table>
               </td>
             </tr>
 
+            <!-- Card -->
             <tr>
-              <td style="padding:20px 32px; background:#fafbfc; font-size:12px; line-height:1.6; color:#8b9098;">
-                Responscity Systems (P.) Ltd. · J 25, Gujarat Hira Bourse, Ichchhapore, Surat 394510<br />
-                Sent automatically by the website{{#if page}} from {{page}}{{/if}}.
+              <td bgcolor="#ffffff" style="background:#ffffff; border:1px solid #e6e7e9; border-radius:20px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+
+                  <!-- Charcoal band: who and what -->
+                  <tr>
+                    <td class="px" bgcolor="#1f2226" style="background:#1f2226; border-radius:19px 19px 0 0; padding:36px 40px 34px;">
+                      <p style="margin:0 0 14px; font-size:12px; line-height:1; font-weight:600; letter-spacing:1.6px; text-transform:uppercase; color:#c3c7ce;">
+                        <span style="display:inline-block; width:22px; height:1px; margin-right:10px; background:#c3c7ce; vertical-align:middle;"></span>New project enquiry
+                      </p>
+                      <h1 class="hero-title" style="margin:0; font-size:28px; line-height:1.25; font-weight:700; letter-spacing:-0.4px; color:#ffffff;">
+                        {{name}} wants to talk about {{project}}
+                      </h1>
+                      <p style="margin:12px 0 0; font-size:14px; line-height:1.6; color:#a9aeb6;">
+                        Received {{receivedAt}} IST
+                      </p>
+                    </td>
+                  </tr>
+
+                  <!-- Contact details: four tiles -->
+                  <tr>
+                    <td class="px" style="padding:32px 40px 4px;">
+                      <p style="margin:0 0 14px; font-size:12px; line-height:1; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:#8a8f97;">
+                        Contact details
+                      </p>
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td class="tile" width="50%" valign="top" style="padding:0 5px 10px 0;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                              <tr>
+                                <td bgcolor="#f5f5f6" style="background:#f5f5f6; border-radius:14px; padding:16px 18px;">
+                                  <p style="margin:0 0 6px; font-size:12px; line-height:1; color:#8a8f97;">Name</p>
+                                  <p style="margin:0; font-size:15px; line-height:1.4; font-weight:600; color:#0f1115;">{{name}}</p>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                          <td class="tile" width="50%" valign="top" style="padding:0 0 10px 5px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                              <tr>
+                                <td bgcolor="#f5f5f6" style="background:#f5f5f6; border-radius:14px; padding:16px 18px;">
+                                  <p style="margin:0 0 6px; font-size:12px; line-height:1; color:#8a8f97;">Project</p>
+                                  <p style="margin:0; font-size:15px; line-height:1.4; font-weight:600; color:#0f1115;">{{project}}</p>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="tile" width="50%" valign="top" style="padding:0 5px 10px 0;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                              <tr>
+                                <td bgcolor="#f5f5f6" style="background:#f5f5f6; border-radius:14px; padding:16px 18px;">
+                                  <p style="margin:0 0 6px; font-size:12px; line-height:1; color:#8a8f97;">Email</p>
+                                  <p style="margin:0; font-size:15px; line-height:1.4; font-weight:600; word-break:break-all;">
+                                    <a href="mailto:{{email}}" style="color:#0f1115; text-decoration:underline; text-decoration-color:#c3c7ce;">{{email}}</a>
+                                  </p>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                          <td class="tile" width="50%" valign="top" style="padding:0 0 10px 5px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                              <tr>
+                                <td bgcolor="#f5f5f6" style="background:#f5f5f6; border-radius:14px; padding:16px 18px;">
+                                  <p style="margin:0 0 6px; font-size:12px; line-height:1; color:#8a8f97;">Phone</p>
+                                  <p style="margin:0; font-size:15px; line-height:1.4; font-weight:600;">
+                                    <a href="tel:{{tel phone}}" style="color:#0f1115; text-decoration:underline; text-decoration-color:#c3c7ce;">{{phone}}</a>
+                                  </p>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+
+                  {{#if message}}
+                    <!-- Their message -->
+                    <tr>
+                      <td class="px" style="padding:22px 40px 0;">
+                        <p style="margin:0 0 14px; font-size:12px; line-height:1; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:#8a8f97;">
+                          Message
+                        </p>
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                          <tr>
+                            <td style="border-left:3px solid #23262d; padding:4px 0 4px 18px; font-size:16px; line-height:1.7; color:#242627;">
+                              {{lines message}}
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  {{/if}}
+
+                  <!-- Actions -->
+                  <tr>
+                    <td class="px" style="padding:30px 40px 36px;">
+                      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td class="btn" bgcolor="#23262d" style="background:#23262d; border-radius:999px;">
+                            <a href="mailto:{{email}}?subject=Re%3A%20Your%20enquiry%20to%20Responscity"
+                              style="display:block; padding:14px 26px; font-size:15px; line-height:1; font-weight:600; color:#ffffff; text-decoration:none;">
+                              Reply to {{firstName}} &rarr;
+                            </a>
+                          </td>
+                          <td class="btn-gap" width="10" style="width:10px; font-size:0; line-height:0;">&nbsp;</td>
+                          <td class="btn" bgcolor="#ffffff" style="background:#ffffff; border:1px solid #d5d7db; border-radius:999px;">
+                            <a href="tel:{{tel phone}}"
+                              style="display:block; padding:13px 24px; font-size:15px; line-height:1; font-weight:600; color:#23262d; text-decoration:none;">
+                              Call {{phone}}
+                            </a>
+                          </td>
+                        </tr>
+                      </table>
+                      <p style="margin:18px 0 0; font-size:13px; line-height:1.6; color:#8a8f97;">
+                        Replying to this email goes straight to {{firstName}}.
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Footer: social icons, then the company -->
+            <tr>
+              <td align="center" style="padding:28px 24px 0;">
+                <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    {{#each socials}}
+                      <td style="padding:0 5px;">
+                        <a href="{{url}}" target="_blank" style="display:block; text-decoration:none;">
+                          <img src="{{src}}" width="34" height="34" alt="{{label}}"
+                            style="display:block; width:34px; height:34px; border:0; outline:none; font-size:11px; color:#5f6567;" />
+                        </a>
+                      </td>
+                    {{/each}}
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:18px 24px 0; font-size:12px; line-height:1.7; color:#8a8f97;">
+                <strong style="color:#5f6567;">Responscity Systems (P.) Ltd.</strong><br />
+                J 25, Gujarat Hira Bourse, Gem &amp; Jewellery Park, Ichchhapore, Surat, India 394510
               </td>
             </tr>
           </table>
+          <!--[if mso]></td></tr></table><![endif]-->
         </td>
       </tr>
     </table>

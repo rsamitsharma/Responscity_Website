@@ -1,5 +1,7 @@
+import { existsSync } from 'node:fs';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
+import Mail from 'nodemailer/lib/mailer';
 import { EmailService } from '../services/email.service';
 import { TemplateService } from '../services/template.service';
 import { ContactService } from './contact.service';
@@ -53,6 +55,23 @@ describe('ContactService', () => {
         expect(isHtml).toBe(true);
         expect(html).toContain('<html>');
         expect(subject).toContain('Disaster Management');
+    });
+
+    it('sends a plain-text part and the logo and social icons as inline images', async () => {
+        await service.submit(enquiry());
+
+        const options = (sendEmail.mock.calls[0] as unknown[])[4] as Mail.Options;
+        expect(typeof options.text).toBe('string');
+        expect(options.attachments?.map((a) => a.cid)).toEqual([
+            'responscity-logo',
+            'social-linkedin',
+            'social-facebook',
+            'social-youtube',
+            'social-x',
+        ]);
+        for (const attachment of options.attachments ?? []) {
+            expect(existsSync(String(attachment.path))).toBe(true);
+        }
     });
 
     it('lets a staging deploy divert the mail with MAIL_TO', async () => {

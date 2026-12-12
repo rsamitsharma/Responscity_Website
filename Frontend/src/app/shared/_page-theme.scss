@@ -2,13 +2,18 @@
    standard section frame. `@use '…/shared/page-theme' as *;` */
 
 $ink: #242627;
-$heading: #0a0d31;
+$heading: #0f1115;
 $muted: rgba(0, 0, 0, 0.6);
 $badge-text: #5f6567;
 $panel: #f5f5f5;
 $border: rgba(0, 0, 0, 0.15);
-$accent: #010ed0;
-$accent-soft: #dee0ff;
+// The site's palette is the neutral charcoal the home page introduced: near-black in place
+// of navy and blue, so photos keep their own colours and the logo's red is the only colour.
+// The tokens marked !default can still be swapped for one page with
+// `@forward '…/page-theme' with (…)` (see pages/home/_home-theme.scss).
+$accent: #23262d !default; // buttons, labels, links and icons on light ground
+$accent-soft: #eef0f2 !default; // pale tint: icon tiles, chips, soft buttons
+$accent-light: #c3c7ce !default; // light tint: labels and links on the dark bands
 $dark: #252628;
 
 // The theme's breakpoints: tablet is <= 1024px, mobile is <= 767px,
@@ -128,5 +133,229 @@ $large-phone: 480px;
   @include mobile {
     font-size: 25px;
     line-height: 1.3;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Redesign (December 2026): tokens and building blocks for the new look.
+
+$navy: #0f1115 !default; // dark bands and headings (the name is from the old navy palette)
+$navy-2: #1d2026 !default;
+$surface: #f5f5f6 !default;
+$surface-deep: #ececee !default; // the lower end of the soft panels' gradient
+$line: #e7e8ea !default;
+$copy: #4b4e55 !default;
+$radius: 16px;
+$radius-lg: 24px;
+$shadow: 0 1px 2px rgba(15, 17, 21, 0.04), 0 8px 24px rgba(15, 17, 21, 0.06) !default;
+$shadow-hover: 0 2px 4px rgba(15, 17, 21, 0.05), 0 18px 40px rgba(15, 17, 21, 0.12) !default;
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+// The shared chrome (header, mega menu, footer) takes its colours through custom
+// properties, so a page could restyle it without a second stylesheet; unset (as now
+// on every page), they fall back to the tokens above.
+$theme-navy: var(--rc-navy, #{$navy});
+$theme-navy-2: var(--rc-navy-2, #{$navy-2});
+$theme-accent: var(--rc-accent, #{$accent});
+$theme-accent-soft: var(--rc-accent-soft, #{$accent-soft});
+$theme-accent-light: var(--rc-accent-light, #{$accent-light});
+$theme-surface: var(--rc-surface, #{$surface});
+$theme-line: var(--rc-line, #{$line});
+$theme-copy: var(--rc-copy, #{$copy});
+
+// A see-through version of one of the $theme- colours (rgba() needs a fixed colour).
+@function tint-of($color, $alpha) {
+  @return color-mix(in srgb, #{$color} #{$alpha * 100%}, transparent);
+}
+
+// A full-width section with the standard vertical rhythm and a centred column.
+@mixin rc-section($top: 96px, $bottom: 96px) {
+  :host {
+    display: block;
+    padding: $top 30px $bottom;
+
+    @include tablet {
+      padding-block: min($top, 72px) min($bottom, 72px);
+    }
+
+    @include mobile {
+      padding: min($top, 56px) $phone-gutter min($bottom, 56px);
+    }
+  }
+
+  .inner {
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+}
+
+// Light page opening (FAQ, Blog): slides up under the floating header so a soft
+// tint and faint grid lines, as on the home hero, run to the top of the
+// window. The grid lines are a ::before, so give the content `position: relative`
+// to keep it above them.
+@mixin soft-page($bottom: 120px) {
+  position: relative;
+  margin-top: -96px; // the desktop header's spacer
+  padding: 160px 30px $bottom;
+  background:
+    radial-gradient(50% 45% at 0% 0%, rgba($accent, 0.08), transparent 70%),
+    linear-gradient(180deg, $surface 0%, #fff 560px);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 640px;
+    background-image:
+      linear-gradient(rgba($navy, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($navy, 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 60% 70% at 15% 20%, #000 10%, transparent 70%);
+    pointer-events: none;
+  }
+
+  // Tablet and phone: under the sticky header bar instead.
+  @include tablet {
+    margin-top: -84px;
+    padding: 132px 30px min($bottom, 80px);
+  }
+
+  @include mobile {
+    margin-top: -76px;
+    padding: 108px $phone-gutter min($bottom, 64px);
+  }
+}
+
+// Small label above a section title, led by a short rule.
+@mixin eyebrow($color: $accent) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-family: var(--rc-font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color;
+
+  &::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+}
+
+@mixin title($color: $navy) {
+  margin: 0;
+  font-family: var(--rc-font-heading);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: $color;
+}
+
+@mixin lead($color: $copy) {
+  margin: 0;
+  font-family: var(--rc-font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: $color;
+
+  @include mobile {
+    font-size: 16px;
+  }
+}
+
+// Buttons: solid accent, white (for dark bands) and outlined.
+@mixin button($variant: primary) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--rc-font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s $ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 3px;
+  }
+
+  @if $variant == primary {
+    background: $accent;
+    color: #fff;
+
+    &:hover {
+      background: $navy;
+      color: #fff;
+    }
+  } @else if $variant == light {
+    background: #fff;
+    color: $navy;
+
+    &:hover {
+      background: $accent-soft;
+      color: $navy;
+    }
+  } @else if $variant == ghost-light {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: transparent;
+    color: #fff;
+
+    &:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+  } @else if $variant == outline {
+    border-color: $line;
+    background: #fff;
+    color: $navy;
+
+    &:hover {
+      border-color: $accent;
+      color: $accent;
+    }
+  }
+}
+
+// Text link with an arrow that slides on hover.
+@mixin arrow-link($color: $accent) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--rc-font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: $color;
+  text-decoration: none;
+
+  &::after {
+    content: '\2192';
+    transition: transform 0.25s $ease;
+  }
+
+  &:hover {
+    color: $color;
+
+    &::after {
+      transform: translateX(4px);
+    }
   }
 }

@@ -1,111 +1,135 @@
 <div id="top"></div>
-<div
-  data-elementor-type="header"
-  data-elementor-id="171"
-  class="elementor elementor-171 elementor-location-header"
-  data-elementor-post-type="elementor_library"
-></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
 <div id="page" class="main-container">
-  <div id="main-content">
-    <div id="sub-header" class="layout-full elementor-page-title"><div class="meta-header"></div></div>
-    <div id="main" role="main" class="vamtam-main layout-full">
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
+        </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
             <article class="ra-page">
-                <!-- Page intro -->
-                <header class="ra-intro text-center">
-                    <div class="ra-intro__badge d-table mx-auto rounded">
-                        <span class="text-uppercase fw-semibold">Partners &amp; Clients</span>
-                    </div>
-                </header>
+                <div class="ra-inner">
+                    <!-- Page intro and the office photo -->
+                    <header class="ra-intro" appReveal="fadeInUp">
+                        <p class="ra-eyebrow">Partners &amp; clients</p>
+                        <h1 class="ra-title">Our Trusted Partners &amp; Clients</h1>
+                        <p class="ra-lead">
+                            We’re proud to collaborate with forward-thinking governments, institutions, and
+                            organizations that share our vision for smarter, safer cities. Their trust fuels our
+                            innovation—and their impact inspires our purpose.
+                        </p>
+                    </header>
 
-                <section class="ra-hero text-center">
-                    <h1 class="ra-hero__title fw-semibold" appReveal="fadeIn" revealSlow>Our Trusted Partners &amp; Clients</h1>
-                </section>
+                    <figure class="ra-hero" appReveal="fadeInUp" [revealDelay]="100">
+                        <img src="/wp-content/uploads/2025/07/71994a_bfc7609cfa0f40bbb248ee5d2d8e7e51mv2.png"
+                            width="1663" height="920" fetchpriority="high" decoding="async" alt="">
+                    </figure>
 
-                <div class="ra-band" role="presentation"></div>
-
-                <section class="ra-statement">
-                    <p>
-                        We’re proud to collaborate with forward-thinking governments, institutions, and organizations that
-                        share our vision for smarter, safer cities. Their trust fuels our innovation—and their impact
-                        inspires our purpose.
-                    </p>
-                </section>
-
-                <!-- Clients -->
-                <section class="ra-clients">
-                    <div class="ra-clients__inner">
-                        <div class="ra-badge">Clients</div>
-                        <h2 class="ra-heading">Some of our humble recognitions</h2>
-                        <ng-container *ngTemplateOutlet="logoGrid; context: { $implicit: clients }" />
-                    </div>
-                </section>
-
-                <!-- Partners -->
-                <section class="ra-partners">
-                    <div class="ra-badge">Partners</div>
-                    <h2 class="ra-heading">Some of our humble recognitions</h2>
-                    <ng-container *ngTemplateOutlet="logoGrid; context: { $implicit: partners }" />
-                </section>
-
-                <ng-template #logoGrid let-rows>
-                    <div class="ra-logos">
-                        @for (row of rows; track $index) {
-                            <div class="ra-logos__row">
-                                @for (logo of row; track $index) {
-                                    @if (!logo) {
-                                        <div class="ra-logo ra-logo--empty"></div>
-                                    } @else {
-                                        <div class="ra-logo d-flex">
-                                            <div class="ra-logo__tile" [class.ra-logo__tile--tall]="logo.tall">
-                                                <img class="d-block mx-auto" [class.w-100]="logo.fill" [src]="uploads + logo.file"
-                                                    [width]="logo.width" [height]="logo.height" [alt]="logo.name" loading="lazy">
-                                                <h6 class="ra-logo__name">{{ logo.name }}</h6>
-                                            </div>
-                                        </div>
-                                    }
-                                }
+                    <!-- Clients, on a soft panel -->
+                    <section class="ra-section ra-clients" aria-labelledby="ra-clients-title">
+                        <header class="ra-section__head" appReveal="fadeInUp">
+                            <div>
+                                <p class="ra-eyebrow">Clients</p>
+                                <h2 id="ra-clients-title" class="ra-heading">Some of our humble recognitions</h2>
                             </div>
-                        }
-                    </div>
-                </ng-template>
-
-                <!-- Testimonials -->
-                <section class="ra-reviews-head d-flex flex-wrap">
-                    <div class="ra-reviews-head__title">
-                        <h2 class="ra-heading">What our clients say about working with Responscity</h2>
-                    </div>
-                    <div class="ra-reviews-head__rating d-flex align-items-end">
-                        <app-clutch-rating class="ra-clutch" />
-                    </div>
-                </section>
-
-                @for (row of testimonials; track $index) {
-                    <section class="ra-reviews d-flex flex-wrap">
-                        @for (item of row; track item.author) {
-                            <div class="ra-review d-flex">
-                                <figure class="ra-review__card d-flex flex-column justify-content-end">
-                                    <div class="ra-review__score">5.0</div>
-                                    <blockquote class="ra-review__quote"><p>{{ item.quote }}</p></blockquote>
-                                    <figcaption class="ra-review__author"><p>{{ item.author }}</p></figcaption>
-                                </figure>
-                            </div>
-                        }
+                            <span class="ra-count">{{ clients.length }} clients</span>
+                        </header>
+                        <ul class="ra-logos ra-logos--clients">
+                            @for (logo of clients; track $index; let i = $index) {
+                                <ng-container
+                                    *ngTemplateOutlet="tile; context: { $implicit: logo, delay: (i % 4) * 80 }" />
+                            }
+                        </ul>
                     </section>
-                }
 
-                <div class="ra-rule"></div>
+                    <!-- Partners -->
+                    <section class="ra-section" aria-labelledby="ra-partners-title">
+                        <header class="ra-section__head" appReveal="fadeInUp">
+                            <div>
+                                <p class="ra-eyebrow">Partners</p>
+                                <h2 id="ra-partners-title" class="ra-heading">Recognized by the best</h2>
+                                <p class="ra-text">
+                                    We work with these industry leaders to bring you the best in technology.
+                                </p>
+                            </div>
+                            <span class="ra-count">{{ partners.length }} partners</span>
+                        </header>
+                        <ul class="ra-logos ra-logos--partners">
+                            @for (logo of partners; track $index; let i = $index) {
+                                <ng-container
+                                    *ngTemplateOutlet="tile; context: { $implicit: logo, delay: (i % 5) * 80 }" />
+                            }
+                        </ul>
+                    </section>
+
+                    <ng-template #tile let-logo let-delay="delay">
+                        <li class="ra-logo" appReveal="fadeInUp" [revealDelay]="delay">
+                            <span class="ra-logo__media">
+                                <img [src]="uploads + logo.file" [width]="logo.width" [height]="logo.height"
+                                    [style.height.px]="logo.size" loading="lazy" decoding="async" alt="">
+                            </span>
+                            <span class="ra-logo__name">{{ logo.name }}</span>
+                        </li>
+                    </ng-template>
+
+                    <!-- Testimonials -->
+                    <section class="ra-section" aria-labelledby="ra-reviews-title">
+                        <header class="ra-section__head" appReveal="fadeInUp">
+                            <div>
+                                <p class="ra-eyebrow">Testimonials</p>
+                                <h2 id="ra-reviews-title" class="ra-heading">
+                                    What our clients say about working with Responscity
+                                </h2>
+                            </div>
+                            <div class="ra-clutch">
+                                <app-clutch-rating />
+                            </div>
+                        </header>
+
+                        <ul class="ra-reviews">
+                            @for (item of testimonials; track item.name; let i = $index) {
+                                <li appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <figure class="ra-review">
+                                        <div class="ra-review__top">
+                                            <span class="ra-review__stars" role="img" aria-label="Rated 5 out of 5">
+                                                @for (star of [1, 2, 3, 4, 5]; track star) {
+                                                    <svg viewBox="0 0 24 24" width="16" height="16"
+                                                        aria-hidden="true">
+                                                        <path fill="currentColor"
+                                                            d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" />
+                                                    </svg>
+                                                }
+                                            </span>
+                                            <span class="ra-review__score">5.0</span>
+                                        </div>
+                                        <blockquote class="ra-review__quote">
+                                            <p>“{{ item.quote }}”</p>
+                                        </blockquote>
+                                        <figcaption class="ra-review__author">
+                                            <span class="ra-review__avatar" aria-hidden="true">{{ initials(item.name)
+                                                }}</span>
+                                            <span>
+                                                <span class="ra-review__name">{{ item.name }}</span>
+                                                <span class="ra-review__role">{{ item.role }}</span>
+                                            </span>
+                                        </figcaption>
+                                    </figure>
+                                </li>
+                            }
+                        </ul>
+                    </section>
+                </div>
             </article>
+        </div>
     </div>
-  </div>
-  <div class="footer-wrapper" style="">
-    <footer id="main-footer" class="main-footer">
-      <div
-        data-elementor-type="footer"
-        data-elementor-id="1273"
-        class="elementor elementor-1273 elementor-location-footer"
-        data-elementor-post-type="elementor_library"
-      ></div>
-    </footer>
-  </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
 </div>
-<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

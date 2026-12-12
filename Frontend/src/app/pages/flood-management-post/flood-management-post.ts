@@ -27,7 +27,7 @@ export class FloodManagementPost extends ElementorPage {
 
   protected readonly tags: CaseStudyTag[] = [{ label: 'AI', url: '/tag/ai/' }];
 
-  protected readonly quote = '"In the face of rising waters, timely data is the strongest lifeboat a city can have."';
+  protected readonly quote = 'In the face of rising waters, timely data is the strongest lifeboat a city can have.';
 
   protected readonly tweetUrl =
     'https://twitter.com/intent/tweet?text=%22In+the+face+of+rising+waters%2C+timely+data+is+the+strongest+lifeboat+a+city+can+have.%22%0A%0A' +

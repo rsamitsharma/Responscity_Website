@@ -1,13 +1,9 @@
-/* Site header. Layout comes from Bootstrap classes in the template (the desktop
-   column widths are the `w-logo / w-nav / w-actions` utilities from
-   styles.scss); this file holds only what Bootstrap has no utility for.
-   Encapsulated, so these selectors also outrank the theme's global
-   `.elementor-kit-5 a / button` rules. */
+// Site header: a floating glass bar (fixed on desktop, sticky on tablet/phone) with its drawer.
 
 @use '../page-theme' as *;
 
 // Contents only, so the tablet/phone bar sticks for the length of the page
-// rather than within a 70px wrapper.
+// rather than within its own wrapper.
 :host {
   display: contents;
 }
@@ -22,312 +18,412 @@ a {
   text-decoration: none;
 }
 
-// Every column is underlined with the same hairline.
-.bar-col {
-  border-bottom: 1px solid $border;
-}
-
 .logo {
-  max-width: 153px;
+  flex: none;
+  width: 144px;
 
   @include mobile {
-    max-width: 120px;
+    width: 116px;
   }
 }
 
-/* ---- Client support + phone (both bars) ------------------------------------------- */
-.support {
-  display: flex;
+// The floating bar's look, shared by both headers.
+@mixin floating-bar {
+  border: 1px solid tint-of($theme-navy, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(1.8) blur(16px);
+  box-shadow: 0 1px 2px tint-of($theme-navy, 0.04), 0 10px 30px tint-of($theme-navy, 0.08);
+  transition: background-color 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+
+// See-through version over the dark home hero: white type; the logo keeps its red.
+@mixin glass-bar {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: none;
+}
+
+// Pill button with a small arrow disc, shared by both bars.
+.contact {
+  @include button(primary);
   flex: none;
-  align-self: flex-start;
-  width: 142px;
-  margin-top: 16px;
-}
-
-.support__badge {
-  gap: 5px;
-  padding: 2px 9px;
-  border-radius: 4px;
-  font-family: var(--rc-font-body);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.2;
-  color: $ink;
-  background: $panel;
-  transition: all 0.3s;
+  background: $theme-accent;
+  gap: 10px;
+  padding: 7px 7px 7px 20px;
+  font-size: 14px;
+  white-space: nowrap;
 
   &:hover {
-    color: $accent;
-    background: $accent-soft;
-  }
-
-  i {
-    font-size: 9px;
+    background: $theme-navy;
+    transform: none;
   }
 }
 
-.support__phone {
-  margin-top: 5px;
-  font-family: var(--rc-font-heading);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.2;
-  color: $ink;
-  transition: all 0.3s;
+.contact__arrow {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  transition: transform 0.3s $ease;
 
-  &:hover {
-    color: $accent;
+  .contact:hover & {
+    transform: translateX(2px) rotate(-45deg);
   }
 }
 
-/* ---- Desktop bar ------------------------------------------------------------------- */
+/* ---- Desktop: fixed floating bar --------------------------------------------------- */
 .desktop-header {
   position: fixed;
   top: 0;
   right: 0;
   left: 0;
-  z-index: 100;
-  padding-inline: 30px;
-  background: #fff;
+  z-index: 10000; // above the mega menu's dimmed backdrop
+  padding: 16px 30px 0;
+  pointer-events: none;
+  // Fill backwards only: an animation that stays "in effect" after it ends (fill
+  // forwards/both) makes Chrome cut the bar's backdrop blur, so the page behind
+  // showed through sharp instead of frosted.
+  animation: header-in 0.5s $ease backwards;
+  transition: transform 0.4s $ease;
+
+  &.is-hidden {
+    transform: translateY(calc(-100% - 12px));
+  }
 
   @include tablet {
     display: none;
   }
 }
 
-// Shown only once the page has settled, as on the live site.
-.desktop-header__bar {
-  max-width: 1280px;
-  min-height: 70px;
-  margin-inline: auto;
-  opacity: 0;
-  animation: header-fade-in 1s ease forwards;
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
 }
 
-@keyframes header-fade-in {
-  0%,
-  90% {
-    opacity: 0;
+.desktop-header__bar {
+  @include floating-bar;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 1280px;
+  min-height: 64px;
+  margin-inline: auto;
+  padding: 0 8px 0 24px;
+  pointer-events: auto;
+
+  .is-scrolled & {
+    box-shadow: 0 1px 2px tint-of($theme-navy, 0.05), 0 16px 40px tint-of($theme-navy, 0.12);
   }
 
-  99%,
-  100% {
-    opacity: 1;
+  .is-glass & {
+    @include glass-bar;
   }
 }
 
 .desktop-header-spacer {
-  height: 70px;
+  height: 96px;
 
   @include tablet {
     display: none;
   }
 }
 
-// The logo keeps 5% of its column clear on the right.
-.w-logo .logo {
-  width: 95%;
-}
-
-// Stays on one line when the actions column is tight (just above tablet width).
-.w-actions .btn {
-  flex: none;
-  white-space: nowrap;
-}
-
 .site-nav {
-  gap: 22px;
-}
-
-.site-nav__item {
-  position: relative;
+  gap: 2px;
 }
 
 .site-nav__link {
-  padding: 20px 5px;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
   font-family: var(--rc-font-heading);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  color: $ink;
-  transition: all 0.4s;
+  color: $theme-navy;
+  transition: color 0.25s, background-color 0.25s;
 
   &:hover,
+  &.is-open {
+    color: $theme-navy;
+    background: tint-of($theme-navy, 0.06);
+  }
+
   &.is-active {
-    color: $accent;
+    color: $theme-accent;
+    background: tint-of($theme-accent, 0.07);
+  }
+
+  .is-glass & {
+    color: rgba(255, 255, 255, 0.88);
+
+    &:hover,
+    &.is-active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+  }
+
+  @media (max-width: 1180px) {
+    padding-inline: 10px;
+  }
+
+  @media (max-width: 1100px) {
+    padding-inline: 8px;
   }
 }
 
-// Caret after the items that open a mega menu, in the gap to the next item.
-.site-nav__item--mega::before {
-  content: '\f0d7';
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  transform: translateY(-50%);
-  font-family: 'Font Awesome 5 Free';
-  font-size: 12px;
-  font-weight: 900;
-  line-height: 1;
-  color: $muted;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.site-nav__caret {
+  opacity: 0.6;
+  transition: transform 0.25s;
+
+  .is-open & {
+    transform: rotate(180deg);
+  }
 }
 
-.site-nav__item--mega:hover::before {
-  color: $accent;
+.actions {
+  gap: 14px;
 }
 
-/* ---- Tablet / phone bar ------------------------------------------------------------ */
+.is-glass .contact {
+  background: #fff;
+  color: $theme-navy;
+
+  .contact__arrow {
+    background: $theme-navy;
+    color: #fff;
+  }
+
+  &:hover {
+    background: $theme-accent-soft;
+  }
+}
+
+/* ---- Tablet / phone: sticky floating bar ------------------------------------------- */
 .mobile-header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  padding-inline: 30px;
-  background: #fff;
+  padding: 12px 30px;
+  transition: transform 0.4s $ease;
+
+  &.is-hidden {
+    transform: translateY(-100%);
+  }
 
   @include desktop {
     display: none;
   }
 
   @include mobile {
-    padding-inline: 20px;
-  }
-
-  .support {
-    margin-top: 6px;
-
-    @include mobile {
-      display: none;
-    }
-  }
-
-  // Narrow enough that the number breaks onto two lines, as on the live site.
-  .support__phone {
-    max-width: 128.19px;
+    padding: 10px 12px;
   }
 }
 
 .mobile-header__bar {
-  min-height: 70px;
+  @include floating-bar;
+  position: relative;
+  z-index: 1;
+  min-height: 60px;
+  padding: 0 8px 0 20px;
+
+  .is-glass & {
+    @include glass-bar;
+  }
+
+  @include mobile {
+    min-height: 56px;
+    padding-left: 16px;
+  }
 }
 
-.mobile-header__brand,
 .mobile-header__actions {
-  width: 50%;
-}
-
-@include mobile {
-  .mobile-header__brand {
-    width: 40%;
-  }
-
-  .mobile-header__actions {
-    width: 60%;
-  }
+  gap: 6px;
 }
 
 .mobile-header__contact {
-  margin-right: 15px;
+  padding: 9px 16px;
+  font-size: 13px;
 
-  @include mobile {
-    margin-right: 10px;
+  .is-glass & {
+    background: #fff;
+    color: $theme-navy;
+  }
+
+  @media (max-width: 359px) {
+    display: none;
   }
 }
 
 .burger {
-  align-items: center;
-  justify-content: center;
-  padding: 0.25em;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
   border: 0;
-  border-radius: 3px;
-  font-size: 22px;
-  line-height: 1;
-  color: $ink;
-  background: transparent;
+  border-radius: 50%;
+  background: tint-of($theme-navy, 0.06);
+  color: $theme-navy;
   cursor: pointer;
 
   &:hover,
   &:focus {
-    color: $ink;
-    background: transparent;
+    background: tint-of($theme-navy, 0.1);
+    color: $theme-navy;
   }
 
-  @include mobile {
-    border-radius: 0;
-    font-size: 24px;
+  &:focus-visible {
+    outline: 2px solid $theme-accent;
+    outline-offset: 2px;
+  }
+
+  .is-glass & {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
   }
 }
 
-/* ---- Drawer: full width under the bar, folds open from the top -------------------- */
+// Two lines that cross into an X when open.
+.burger__lines {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 12px;
+
+  &::before,
+  &::after,
+  span {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.3s $ease, opacity 0.2s, top 0.3s $ease;
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  span {
+    top: 5px;
+  }
+
+  &::after {
+    top: 10px;
+  }
+
+  &.is-open {
+    &::before {
+      top: 5px;
+      transform: rotate(45deg);
+    }
+
+    span {
+      opacity: 0;
+    }
+
+    &::after {
+      top: 5px;
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+/* ---- Drawer: a card that drops from the bar ---------------------------------------- */
 .drawer {
   position: absolute;
-  top: calc(100% - 1px);
-  right: 0;
-  left: 0;
-  z-index: 9997;
+  top: calc(100% - 4px);
+  right: 30px;
+  left: 30px;
   display: grid;
   grid-template-rows: 0fr;
-  border-top: 1px solid $border;
+  border: 1px solid tint-of($theme-navy, 0.08);
+  border-radius: 20px;
   background: #fff;
-  transform: scaleY(0);
-  transform-origin: top;
+  box-shadow: 0 20px 50px tint-of($theme-navy, 0.16);
+  opacity: 0;
+  transform: translateY(-8px);
   visibility: hidden;
+  overflow: hidden;
   transition:
     grid-template-rows 0.3s,
-    transform 0.3s,
+    opacity 0.25s,
+    transform 0.3s $ease,
     visibility 0s 0.3s;
 
   &.is-open {
     grid-template-rows: 1fr;
-    transform: scaleY(1);
+    opacity: 1;
+    transform: none;
     visibility: visible;
     transition:
       grid-template-rows 0.3s,
-      transform 0.3s;
+      opacity 0.25s,
+      transform 0.3s $ease;
   }
 
   > ul {
     min-height: 0;
-    max-height: 80vh;
+    max-height: calc(100vh - 110px);
+    padding: 8px !important;
     overflow-y: auto;
+  }
+
+  @include mobile {
+    right: 12px;
+    left: 12px;
   }
 }
 
 .drawer__link {
-  padding: 15px 30px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 12px;
   font-family: var(--rc-font-heading);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.2;
-  color: $ink;
-  transition: all 0.3s;
+  color: $theme-navy;
+  transition: background-color 0.25s, color 0.25s;
 
   &:hover,
-  &:focus,
-  &.is-active {
-    color: $ink;
-    background: $panel;
+  &:focus {
+    color: $theme-navy;
+    background: $theme-surface;
   }
 
-  @include mobile {
-    padding-inline: 20px;
+  &.is-active {
+    color: $theme-accent;
+    background: tint-of($theme-accent, 0.06);
   }
 }
 
 .drawer__link--sub {
-  border-left: 8px solid transparent;
-  line-height: 20px;
+  padding-left: 28px;
+  font-size: 15px;
+  color: $theme-copy;
 }
 
 .drawer__sub {
-  border-top: 1px solid $border;
+  margin-bottom: 6px !important;
 }
 
 .drawer__arrow {
   margin-block: -10px;
   padding: 10px 0 10px 10px;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1;
+  opacity: 0.6;
 }

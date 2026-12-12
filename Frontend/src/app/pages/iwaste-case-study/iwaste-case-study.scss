@@ -1,0 +1,44 @@
+/* iWaste case study (route /case-studies/iwaste-waste-to-energy/).
+   The header and "More case studies" row come from the shared case-study
+   layout, and the body from the shared solution-page blocks
+   (shared/_solution-page.scss).
+   Everything is nested under `.iwcs-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
+
+.iwcs-page {
+  @include solution-blocks;
+
+  .iwcs-body {
+    max-width: 1280px;
+    margin: 96px auto 0;
+
+    @include tablet {
+      margin-top: 72px;
+    }
+
+    @include mobile {
+      margin-top: 56px;
+    }
+  }
+
+  // Closer to the overview than a new section would be.
+  .iwcs-figures {
+    margin-top: 64px;
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
+
+  // The module home, kept to its top left: the greeting and the first modules.
+  .cl-hero__photo img {
+    object-position: 0% 0%;
+  }
+
+  .iwcs-more {
+    margin-top: 28px;
+  }
+}

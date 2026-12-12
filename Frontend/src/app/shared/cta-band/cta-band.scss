@@ -1,0 +1,95 @@
+// Navy closing card. Component styles carry Angular's attribute selectors, which
+// outrank the theme's global `.elementor-kit-5 h2 / a` rules.
+
+@use '../page-theme' as *;
+
+@include border-box;
+
+:host {
+  display: block;
+}
+
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding: 40px 48px;
+  border-radius: $radius-lg;
+  background:
+    radial-gradient(80% 140% at 100% 0%, rgba($accent, 0.55), transparent 60%),
+    linear-gradient(160deg, $navy-2, $navy);
+  color: #fff;
+
+  @include tablet {
+    padding: 36px;
+  }
+
+  @include mobile {
+    padding: 28px 24px;
+    border-radius: $radius;
+  }
+}
+
+.text {
+  max-width: 660px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--rc-font-heading);
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #fff;
+}
+
+.lead {
+  margin: 10px 0 0;
+  font-family: var(--rc-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.button {
+  @include button(light);
+  gap: 8px;
+  padding: 14px 22px;
+
+  svg {
+    transition: transform 0.25s $ease;
+  }
+
+  &:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--rc-font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.25s;
+
+  &:hover {
+    color: #fff;
+  }
+}

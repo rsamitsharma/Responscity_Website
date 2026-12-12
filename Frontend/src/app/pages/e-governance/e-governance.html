@@ -1,138 +1,196 @@
 <div id="top"></div>
-<div
-  data-elementor-type="header"
-  data-elementor-id="171"
-  class="elementor elementor-171 elementor-location-header"
-  data-elementor-post-type="elementor_library"
-></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
 <div id="page" class="main-container">
-  <div id="main-content">
-    <div id="main" role="main" class="vamtam-main layout-full">
-      <article class="eg-page">
-        <!-- Intro -->
-        <section class="eg-hero d-flex flex-wrap">
-          <div class="eg-hero__copy d-flex align-items-center">
-            <div class="w-100">
-              <h1 class="eg-hero__title">Modernizing Governance with Smart, Scalable E-Governance Solutions</h1>
-              <p class="eg-hero__lead">
-                At Responscity, we believe good governance begins with transparency, efficiency, and citizen inclusion.
-                Our E-Governance suite is designed to digitally transform public administration—helping governments
-                operate smarter and serve better. From financial automation to citizen engagement, our solutions
-                simplify complexity and bring governance closer to the people.
-              </p>
-
-              <div class="eg-benefits d-flex flex-wrap">
-                @for (column of benefits; track $index) {
-                  <div class="eg-benefits__col">
-                    @for (benefit of column; track benefit.title) {
-                      <div class="eg-benefit d-flex">
-                        <!-- Room for the check-box icon, whose font never loads. -->
-                        <span class="eg-benefit__icon" aria-hidden="true"></span>
-                        <div>
-                          <h3 class="eg-benefit__title">{{ benefit.title }}</h3>
-                          <p class="eg-benefit__text">{{ benefit.text }}</p>
+    <div id="main-content">
+        <div id="main" role="main" class="vamtam-main layout-full">
+            <article class="eg-page">
+                <div class="sol-inner">
+                    <!-- Intro beside the photo -->
+                    <header class="sol-hero">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">e-Governance</p>
+                            <h1 class="sol-title">Modernizing governance with smart, scalable <span class="sol-nowrap">e-governance</span> solutions</h1>
+                            <p class="sol-lead">
+                                At Responscity, we believe good governance begins with transparency, efficiency, and
+                                citizen inclusion. Our E-Governance suite is designed to digitally transform public
+                                administration—helping governments operate smarter and serve better. From financial
+                                automation to citizen engagement, our solutions simplify complexity and bring governance
+                                closer to the people.
+                            </p>
+                            <div class="sol-actions">
+                                <a class="sol-button" href="/#contact">Request a demo</a>
+                                <button class="sol-button sol-button--outline" type="button" (click)="scrollTo(video)">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                        <path fill="currentColor" d="M8 5.5v13l11-6.5z" />
+                                    </svg>
+                                    Watch the video
+                                </button>
+                            </div>
                         </div>
-                      </div>
-                    }
-                  </div>
-                }
-              </div>
-            </div>
-          </div>
-          <div class="eg-hero__photo" role="presentation"></div>
-        </section>
+                        <figure class="sol-hero__photo" appReveal="fadeInUp" [revealDelay]="150">
+                            <img src="/wp-content/uploads/2025/07/2150917084-1.jpg" width="1500" height="1500"
+                                fetchpriority="high" decoding="async" alt="">
+                        </figure>
+                    </header>
 
-        <!-- Key facts -->
-        <section class="eg-facts d-flex flex-wrap">
-          <div class="eg-facts__slider">
-            <app-image-slider [images]="facts" />
-          </div>
-          <div class="eg-facts__copy">
-            <h2 class="eg-facts__title">Digitize governance. Deliver results.</h2>
-            <p>
-              Responscity’s E-Governance suite empowers local governments with smart, transparent, and citizen-centric
-              digital tools. From managing taxes, pensions, and finances to handling auctions and public grievances, our
-              integrated modules streamline operations and enhance trust between authorities and citizens—building a
-              more accountable and efficient administration.
-            </p>
-          </div>
-        </section>
+                    <!-- Benefits -->
+                    <section class="sol-section" aria-labelledby="eg-benefits-title">
+                        <header class="sol-section__head" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Benefits</p>
+                            <h2 id="eg-benefits-title" class="sol-heading">
+                                Built for transparency, efficiency and inclusion
+                            </h2>
+                        </header>
+                        <ul class="sol-benefits">
+                            @for (benefit of benefits; track benefit.title; let i = $index) {
+                                <li class="sol-benefit" appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <span class="sol-benefit__icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of benefit.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <h3 class="sol-benefit__title">{{ benefit.title }}</h3>
+                                    <p class="sol-benefit__text">{{ benefit.text }}</p>
+                                </li>
+                            }
+                        </ul>
+                    </section>
 
-        <!-- The suite: a pinned introduction beside the list of modules -->
-        <section class="eg-suite d-flex flex-wrap">
-          <div class="eg-suite__intro-col">
-            <div class="eg-suite__intro d-flex flex-column justify-content-center">
-              <div class="eg-suite__dots" [appScrollMotion]="2" motionOnTablet>
-                <div><img src="/wp-content/uploads/2023/03/Shape-dots-arrow-right.svg" width="294" height="291" alt=""></div>
-              </div>
-              <h2 class="eg-suite__title">Key Modules in Our E-Governance Suite</h2>
-              <p>
-                Each module in our E-Governance suite is purpose-built to solve real-world administrative challenges.
-                Whether it’s simplifying financial workflows or enhancing citizen engagement, these modules work
-                together to create a unified, efficient, and future-ready governance system.
-              </p>
-            </div>
-          </div>
+                    <!-- Digitize governance, with the three figures along the bottom -->
+                    <section class="sol-section sol-panel" aria-labelledby="eg-impact-title">
+                        <div class="eg-impact__head" appReveal="fadeInUp">
+                            <div>
+                                <p class="sol-eyebrow sol-eyebrow--light">Why it matters</p>
+                                <h2 id="eg-impact-title" class="sol-panel__title">
+                                    Digitize governance. Deliver results.
+                                </h2>
+                            </div>
+                            <p class="sol-panel__text">
+                                Responscity’s E-Governance suite empowers local governments with smart, transparent,
+                                and citizen-centric digital tools. From managing taxes, pensions, and finances to
+                                handling auctions and public grievances, our integrated modules streamline operations
+                                and enhance trust between authorities and citizens—building a more accountable and
+                                efficient administration.
+                            </p>
+                        </div>
 
-          <div class="eg-suite__list">
-            @for (module of modules; track module.icon) {
-              <div class="eg-module" appReveal="fadeIn" [revealDelay]="200">
-                <div class="eg-module__body d-flex">
-                  <img class="eg-module__icon" [src]="'/images/e-governance/' + module.icon + '.svg'"
-                    [width]="module.size" [height]="module.size" alt="">
-                  <div>
-                    <h3 class="eg-module__title">{{ module.title }}</h3>
-                    <p class="eg-module__text">{{ module.text }}</p>
-                  </div>
+                        <div class="eg-facts">
+                            @for (fact of facts; track fact.source; let i = $index) {
+                                <figure class="sol-fact" appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <span class="sol-fact__icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of fact.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <p class="sol-fact__label">{{ fact.label }}</p>
+                                    <blockquote class="sol-fact__text">{{ fact.before }}<span>{{ fact.highlight
+                                            }}</span>{{ fact.after }}</blockquote>
+                                    <figcaption class="sol-fact__source">Source: {{ fact.source }}</figcaption>
+                                </figure>
+                            }
+                        </div>
+                    </section>
+
+                    <!-- The suite: the introduction stays put while the modules scroll past -->
+                    <section class="sol-section sol-suite" aria-labelledby="eg-suite-title">
+                        <div class="sol-suite__intro" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">The suite</p>
+                            <h2 id="eg-suite-title" class="sol-heading">Key modules in our <span class="sol-nowrap">e-governance</span> suite</h2>
+                            <p class="sol-text">
+                                Each module in our E-Governance suite is purpose-built to solve real-world
+                                administrative challenges. Whether it’s simplifying financial workflows or enhancing
+                                citizen engagement, these modules work together to create a unified, efficient, and
+                                future-ready governance system.
+                            </p>
+                        </div>
+
+                        <ol class="sol-modules">
+                            @for (module of modules; track module.icon; let i = $index) {
+                                <li class="sol-module" appReveal="fadeInUp">
+                                    <span class="sol-module__icon">
+                                        <img [src]="'/images/e-governance/' + module.icon + '.svg'" width="64"
+                                            height="64" loading="lazy" alt="">
+                                    </span>
+                                    <div>
+                                        <h3 class="sol-module__title">{{ module.title }}</h3>
+                                        <p class="sol-module__text">{{ module.text }}</p>
+                                    </div>
+                                    <span class="sol-module__index" aria-hidden="true">0{{ i + 1 }}</span>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- Video -->
+                    <section class="sol-section" aria-labelledby="eg-video-title">
+                        <header class="sol-section__head" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">See it in action</p>
+                            <h2 id="eg-video-title" class="sol-heading">Citizen Connect, explained</h2>
+                        </header>
+                        <div #video class="sol-video" appReveal="fadeInUp">
+                            <iframe
+                                src="https://www.youtube.com/embed/OLyNPY2ksWU?controls=1&rel=0&playsinline=0&cc_load_policy=0&autoplay=0"
+                                title="Citizen Connect video" loading="lazy" allowfullscreen
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+                        </div>
+                    </section>
+
+                    <!-- Testimonial, with the Clutch and Google ratings -->
+                    <section class="sol-section" aria-labelledby="eg-reviews-title">
+                        <figure class="sol-quote" appReveal="fadeInUp">
+                            <p id="eg-reviews-title" class="sol-eyebrow">What clients say</p>
+                            <svg class="sol-quote__mark" viewBox="0 0 32 32" width="40" height="40"
+                                aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M13 7v4c-3 .6-4.6 2.4-5 5h5v9H4v-8c0-5.5 3-9.3 9-10Zm15 0v4c-3 .6-4.6 2.4-5 5h5v9h-9v-8c0-5.5 3-9.3 9-10Z" />
+                            </svg>
+                            <blockquote class="sol-quote__text">
+                                Responscity’s e-Governance platform has completely transformed how we manage citizen
+                                services. From property tax to complaint redressal, everything is now digitized, faster,
+                                and far more transparent. It’s helped us serve our citizens better and operate more
+                                efficiently.
+                            </blockquote>
+                            <figcaption class="sol-quote__footer">
+                                <span class="sol-quote__author">
+                                    <span class="sol-quote__avatar" aria-hidden="true">DS</span>
+                                    <span>
+                                        <span class="sol-quote__name">Deepika Sharma</span>
+                                        <span class="sol-quote__role">Municipal Commissioner, Daman Municipal
+                                            Council</span>
+                                    </span>
+                                </span>
+                                <span class="sol-ratings">
+                                    <span class="sol-badge"><app-clutch-rating /></span>
+                                    <span class="sol-badge"><app-google-rating /></span>
+                                </span>
+                            </figcaption>
+                        </figure>
+                    </section>
+
+                    <app-cta-band class="sol-cta" appReveal="fadeInUp" heading="Bring governance closer to your citizens"
+                        text="Tell us about your city and we’ll walk you through the suite." />
                 </div>
-              </div>
-            }
-          </div>
-        </section>
-
-        <!-- Video -->
-        <div class="eg-video">
-          <iframe class="d-block w-100"
-            src="https://www.youtube.com/embed/OLyNPY2ksWU?controls=1&rel=0&playsinline=0&cc_load_policy=0&autoplay=0"
-            title="YouTube video player" frameborder="0" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
+            </article>
         </div>
-
-        <!-- Testimonial, Clutch and Google ratings -->
-        <section class="eg-reviews">
-          <div class="eg-reviews__inner d-flex flex-wrap align-items-end">
-            <h2 class="eg-reviews__title">What clients say about our Managed IT Services</h2>
-
-            <figure class="eg-quote">
-              <blockquote class="eg-quote__text">
-                Responscity’s e-Governance platform has completely transformed how we manage citizen services. From
-                property tax to complaint redressal, everything is now digitized, faster, and far more transparent. It's
-                helped us serve our citizens better and operate more efficiently.
-              </blockquote>
-              <figcaption class="eg-quote__cite d-flex flex-column">
-                <span class="eg-quote__name">Deepika Sharma</span>
-                <span class="eg-quote__role">Municipal Commissioner, Daman Municipal Council</span>
-              </figcaption>
-            </figure>
-
-            <app-clutch-rating class="eg-clutch" />
-            <app-google-rating class="eg-google" />
-          </div>
-        </section>
-
-        <div class="eg-end" role="presentation"></div>
-      </article>
     </div>
-  </div>
-  <div class="footer-wrapper" style="">
-    <footer id="main-footer" class="main-footer">
-      <div
-        data-elementor-type="footer"
-        data-elementor-id="1273"
-        class="elementor elementor-1273 elementor-location-footer"
-        data-elementor-post-type="elementor_library"
-      ></div>
-    </footer>
-  </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
 </div>
-<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

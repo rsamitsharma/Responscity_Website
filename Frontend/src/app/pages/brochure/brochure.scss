@@ -1,0 +1,37 @@
+// Brochure page (route /brochure/): an intro, the scroll flipbook (flipbook/), and a call to
+// action. Built from the shared solution-page blocks, nested under `.br-page` so it outranks
+// the theme's global `.elementor-kit-5` heading rules.
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
+
+.br-page {
+  @include solution-page;
+
+  .br-intro {
+    margin-bottom: 0;
+  }
+
+  // Under the fixed header when "Start reading" scrolls here; the stage has its own top room.
+  .br-book {
+    margin-top: 24px;
+    scroll-margin-top: 0;
+
+    @include mobile {
+      margin-top: 0;
+    }
+  }
+
+  .br-talk {
+    margin-top: 40px;
+
+    @include tablet {
+      flex-direction: column;
+    }
+
+    @include desktop {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+}

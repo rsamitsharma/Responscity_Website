@@ -1,5 +1,6 @@
 import { Component, HostListener, inject } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { ViewportScroller } from '@angular/common';
+import { Router, RouterOutlet, Scroll } from '@angular/router';
 import { MegaMenu } from './shared/mega-menu/mega-menu';
 
 @Component({
@@ -10,6 +11,24 @@ import { MegaMenu } from './shared/mega-menu/mega-menu';
 })
 export class App {
   private readonly router = inject(Router);
+  private readonly scroller = inject(ViewportScroller);
+
+  constructor() {
+    // Anchor links such as "Contact us" (/#contact) jump across a whole page.
+    // - The router ignores CSS scroll-margin, so give it the same 100px the
+    //   .anchor elements use: the section stops clear of the fixed header.
+    // - The theme CSS makes window scrolling smooth, and a long smooth scroll
+    //   runs while the new page's fonts are still loading, so it misses its
+    //   target. Jump instantly instead, and aim once more when the fonts are in.
+    this.scroller.setOffset([0, 100]);
+    this.router.events.subscribe((event) => {
+      if (!(event instanceof Scroll) || !event.anchor || event.position) return;
+      const anchor = event.anchor;
+      const jump = () => this.scroller.scrollToAnchor(anchor, { behavior: 'instant' });
+      jump();
+      void document.fonts?.ready.then(() => requestAnimationFrame(jump));
+    });
+  }
 
   /**
    * The page markup is the site's own, so its links are plain `<a href>` rather

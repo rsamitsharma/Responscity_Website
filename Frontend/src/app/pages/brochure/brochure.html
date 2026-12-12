@@ -1,0 +1,59 @@
+<div id="top"></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
+<div id="page" class="main-container">
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
+        </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
+            <article class="br-page">
+                <div class="sol-inner">
+                    <header class="sol-intro br-intro" appReveal="fadeInUp">
+                        <p class="sol-eyebrow">Company brochure</p>
+                        <h1 class="sol-title">The Responscity brochure</h1>
+                        <p class="sol-lead">
+                            Who we are, what we build and the cities we build it for: our smart city, disaster
+                            management, e-governance and fintech solutions, the awards we’ve won and the team behind
+                            them. Scroll down and the book opens, one page at a time.
+                        </p>
+                        <div class="sol-actions">
+                            <a class="sol-button" [href]="pdf.url" [attr.download]="pdf.fileName">
+                                Download PDF ({{ pdf.size }})
+                            </a>
+                            <button class="sol-button sol-button--outline" type="button" (click)="scrollTo(book)">
+                                Start reading
+                            </button>
+                        </div>
+                    </header>
+                </div>
+
+                <div #book class="br-book">
+                    <app-flipbook [pages]="pages" [pdf]="pdf.url" [fileName]="pdf.fileName" [pdfSize]="pdf.size" />
+                </div>
+
+                <div class="sol-inner">
+                    <section class="sol-talk br-talk" appReveal="fadeInUp" aria-labelledby="br-talk-title">
+                        <div>
+                            <h2 id="br-talk-title" class="sol-talk__title">Want to see it working in your city?</h2>
+                            <p class="sol-talk__text">
+                                Tell us what you need, and we’ll show you the solutions in this brochure in action.
+                            </p>
+                        </div>
+                        <a class="sol-talk__button" href="/#contact">Let’s talk</a>
+                    </section>
+                </div>
+            </article>
+        </div>
+    </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
+</div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

@@ -1,12 +1,19 @@
-/* Team page.
-   Layout comes from Bootstrap classes in team.html; this file holds only the
-   values Bootstrap has no utility for (brand colours, exact sizes, breakpoints).
-   Everything is nested under `.team-page` so it outranks the theme's global
-   `.elementor-kit-5 h1 / h2 / a` rules that still apply to every page. */
+/* Team page: intro beside the office photo, the three leaders as large portrait
+   cards, then the wider team in compact grids. Everything is nested under
+   `.team-page` so it outranks the theme's global `.elementor-kit-5 h1 / h2 / h3 / a`
+   rules that still apply to every page. */
 
 @use '../../shared/page-theme' as *;
 
+// The flat grey every portrait was shot on; the frame uses it too, so a photo that
+// doesn't quite fill its box still blends in.
+$portrait-ground: #eaeaea;
+
 .team-page {
+  @include soft-page(120px);
+
+  // Bootstrap assumes border-box sizing, which normally comes from its
+  // Reboot — left out of this project (see styles.scss).
   &,
   *,
   *::before,
@@ -14,363 +21,303 @@
     box-sizing: border-box;
   }
 
-  // Standard block: content up to $width wide, 30px gutters ($phone-gutter on phones).
-  @mixin block($width) {
-    display: flow-root;
-    max-width: calc(#{$width} + 60px);
-    margin-inline: auto;
-    padding-inline: 30px;
-
-    @include mobile {
-      max-width: none;
-      padding-inline: $phone-gutter;
-    }
-  }
-
-  /* ---- Intro: badge, headline and banner image -------------------------------- */
-  .team-intro {
-    padding: calc(5vh + 30px) 40px 10px;
-
-    @include mobile {
-      padding: 30px $phone-gutter 10px;
-    }
-  }
-
-  .team-intro__badge {
-    padding: 4px 9px 6px;
-    background-color: $panel;
-
-    span {
-      font-family: var(--rc-font-heading);
-      font-size: 10px;
-      line-height: 17px;
-      letter-spacing: 1px;
-      color: $badge-text;
-    }
-  }
-
-  .team-hero {
-    @include block(800px);
-
-    padding-block: 10px calc(1vh + 10px);
-
-    @include mobile {
-      padding-block: 0 1vh;
-    }
-
-    > * {
-      margin-inline: 10px;
-
-      @include mobile {
-        margin-inline: 0;
-      }
-    }
-  }
-
-  .team-hero__title {
-    margin-block: 0 20px;
-    font-family: var(--rc-font-heading);
-    font-size: 60px;
-    line-height: 1;
-    letter-spacing: -1px;
-    color: $heading;
-
-    @include tablet {
-      font-size: 35px;
-    }
-
-    @include mobile {
-      margin-bottom: 15px;
-      font-size: 30px;
-    }
-  }
-
-  .team-hero__lead {
-    margin-block: 0 20px;
-    font-size: 20px;
-    line-height: 1.5;
-    color: $muted;
-
-    @include mobile {
-      margin-bottom: 15px;
-    }
-  }
-
-  .team-band {
+  .team-inner {
+    position: relative;
     max-width: 1280px;
-    height: calc(36vh + 20px);
     margin-inline: auto;
-    border-radius: 4px;
-    background: url('/wp-content/uploads/2025/07/New2-1.png') center / cover no-repeat;
+  }
+
+  /* ---- Shared type ----------------------------------------------------------------- */
+  .team-eyebrow {
+    @include eyebrow;
+  }
+
+  .team-heading {
+    @include title;
+    text-transform: none;
+  }
+
+  .team-section {
+    margin-top: 128px;
 
     @include tablet {
-      border-radius: 0;
+      margin-top: 96px;
     }
 
     @include mobile {
-      height: calc(25vh + 20px);
-      margin-inline: $phone-gutter;
+      margin-top: 72px;
     }
+  }
+
+  .team-section__head {
+    margin-bottom: 40px;
+
+    @include mobile {
+      margin-bottom: 28px;
+    }
+  }
+
+  /* ---- Intro ------------------------------------------------------------------------ */
+  .team-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 64px;
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    @include mobile {
+      gap: 32px;
+    }
+  }
+
+  .team-title {
+    @include title;
+    font-size: clamp(36px, 4.2vw, 56px);
+    line-height: 1.08;
+    text-transform: none;
+  }
+
+  .team-lead {
+    @include lead;
+    max-width: 520px;
+    margin-top: 20px;
   }
 
   .team-statement {
-    @include block(750px);
-
-    margin-block: 80px 90px;
+    max-width: 540px;
+    margin: 28px 0 0;
+    padding-left: 20px;
+    border-left: 2px solid $accent-soft;
+    font-family: var(--rc-font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    color: $copy;
 
     @include tablet {
-      margin-bottom: 65px;
+      max-width: 640px;
     }
 
     @include mobile {
-      margin-block: 30px 25px;
-    }
-
-    p {
-      margin: 0 0 20px;
-      font-size: 20px;
-      line-height: 1.5;
-      color: $ink;
+      font-size: 15px;
     }
   }
 
-  /* ---- Leaders ------------------------------------------------------------------------ */
-  .team-leaders__title {
-    @include section-heading;
-    @include block(1280px);
+  .team-careers {
+    @include arrow-link;
+    margin-top: 28px;
+  }
 
-    margin-bottom: 50px;
+  .team-photo {
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: $radius-lg;
+    background-color: $surface;
+    box-shadow: $shadow;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
     @include tablet {
-      margin-bottom: 30px;
+      aspect-ratio: 16 / 9;
+    }
+
+    @include mobile {
+      aspect-ratio: 4 / 3;
+      border-radius: $radius;
     }
   }
 
-  .team-leaders {
-    @include block(1280px);
+  /* ---- Portraits (leaders and team) ------------------------------------------------- */
+  .team-portrait {
+    display: block;
+    aspect-ratio: 709 / 841;
+    border-radius: $radius;
+    background-color: $portrait-ground;
+    overflow: hidden;
 
-    margin-bottom: 100px;
-
-    @include tablet {
-      margin-bottom: 35px;
-    }
-  }
-
-  // Three across with 15px gutters; one per row on phones.
-  .team-leader {
-    width: 33.333%;
-    padding-inline: 15px;
-
-    &:first-child {
-      padding-left: 0;
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.6s $ease;
     }
 
-    @include tablet {
-      padding: 0 15px 0 0;
+    &--large {
+      border-radius: $radius-lg;
 
-      &:first-child {
-        margin-bottom: 30px;
+      // One leader per row on phones: a square crop keeps each card shorter.
+      @include mobile {
+        aspect-ratio: 1;
+        border-radius: $radius;
       }
     }
+  }
 
-    @include mobile {
-      width: 100%;
+  .team-leader:hover .team-portrait img,
+  .team-member:hover .team-portrait img {
+    transform: scale(1.04);
+  }
+
+  /* ---- Leaders ---------------------------------------------------------------------- */
+  .team-leaders {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      margin: 0;
       padding: 0;
     }
 
-    // Two per row on wider phones.
-    @include large-phone {
-      width: 50%;
-      padding-right: 10px;
+    @include tablet {
+      gap: 20px;
+    }
 
-      &:nth-child(even) {
-        padding: 0 0 0 10px;
-      }
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
     }
   }
 
-  // A fixed 10:13 frame; the photo fills its height and is centred.
-  .team-leader__photo {
-    position: relative;
+  .team-leader {
     display: block;
-    margin-bottom: 10px;
-    padding-bottom: 130%;
-    overflow: hidden;
-    border-radius: 4px;
+    color: inherit;
+    text-decoration: none;
 
-    img {
-      position: absolute;
-      top: calc(50% + 1px);
-      left: calc(50% + 1px);
-      width: auto;
-      max-width: none;
-      height: 100%;
-      transform: scale(1.01) translate(-50%, -50%);
+    &:focus-visible {
+      border-radius: $radius-lg;
+      outline: 2px solid $accent;
+      outline-offset: 4px;
+    }
+  }
+
+  .team-leader__body {
+    margin-top: 20px;
+
+    @include tablet {
+      margin-top: 16px;
     }
   }
 
   .team-leader__name {
-    margin: 0 0 3px;
+    margin: 0;
     font-family: var(--rc-font-heading);
     font-size: 20px;
     font-weight: 600;
     line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: $navy;
+    transition: color 0.25s;
 
     @include tablet {
-      font-size: 18px;
+      font-size: 17px;
     }
 
     @include mobile {
-      font-size: 16px;
+      font-size: 19px;
     }
+  }
 
-    a {
-      color: $ink;
-    }
+  .team-leader:hover .team-leader__name {
+    color: $accent;
   }
 
   .team-leader__role {
-    margin: 0 0 10px;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #777;
-  }
-
-  /* ---- Team members ------------------------------------------------------------------- */
-  // Heading over a dotted backdrop; the groups below ride up over its lower part.
-  .team-members {
-    margin-bottom: -125px;
-    padding-inline: 50px;
+    display: block;
+    margin-top: 4px;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.4;
+    color: $copy;
 
     @include tablet {
-      margin-bottom: -95px;
-    }
-
-    @include mobile {
-      padding-inline: $phone-gutter;
+      font-size: 14px;
     }
   }
 
-  .team-members__inner {
-    max-width: 1280px;
-    margin-inline: auto;
-    padding: 25px 0 132px;
-    background: url('/wp-content/uploads/2023/03/shape-dots.svg') no-repeat 100% 100% / 30% auto;
-
-    @include tablet {
-      padding-bottom: 120px;
-      background-position: 65vw 5vh;
-      background-size: 30vw auto;
-    }
+  /* ---- Team groups ------------------------------------------------------------------ */
+  .team-group + .team-group {
+    margin-top: 56px;
 
     @include mobile {
-      padding: 20px 50px 125px 0;
-      background-position: 60vw 4em;
-      background-size: 200px auto;
+      margin-top: 44px;
     }
   }
 
-  .team-members__title {
-    @include section-heading;
-
-    padding-right: 55%;
-
-    @include mobile {
-      padding-right: 5%;
-    }
-  }
-
-  // Group heading and grid frame: 10px inset, content up to 1280px.
-  .team-group {
-    max-width: 1300px;
-    margin-inline: auto;
-    padding: 10px;
-
-    &--spaced {
-      margin-top: 30px;
-    }
-
-    @include mobile {
-      padding-inline: $phone-gutter;
-    }
-  }
-
-  // Set in a serif, as on the live site.
   .team-group__title {
-    @include section-heading;
-
-    font-family: 'Times New Roman', serif;
-    color: $badge-text;
-
-    &--heavy {
-      font-weight: 900;
-    }
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid $line;
+    font-family: var(--rc-font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+    color: $navy;
   }
 
-  .team-developers {
-    margin-bottom: 201px;
-    padding-inline: 50px;
-
-    @include tablet {
-      margin-bottom: 1px;
-    }
-
-    @include mobile {
-      margin-bottom: 40px;
-      padding-inline: $phone-gutter;
-    }
-
-    > .team-grid {
-      max-width: 1280px;
-      margin-inline: auto;
-    }
+  .team-group__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background-color: $accent-soft;
+    font-size: 13px;
+    font-weight: 600;
+    color: $accent;
   }
 
+  // Six across on wide screens, four on laptops and tablets, two on phones.
   .team-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 28px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
-    // Two across on phones.
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     @include mobile {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px 15px;
-    }
-
-    // The first two rows share one height.
-    &--developers {
-      grid-template-rows: repeat(2, 1fr);
-    }
-
-    &--operations .team-member {
-      padding: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 14px;
     }
   }
 
   .team-member {
-    padding: 10px;
-  }
-
-  @include mobile {
-    .team-grid .team-member {
-      padding: 0;
-    }
+    margin: 0;
+    padding: 0;
   }
 
   .team-member__name {
-    margin: 0.6em 0 0.3em;
+    display: block;
+    margin-top: 12px;
     font-family: var(--rc-font-heading);
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.3;
-    color: $heading;
-
-    @include tablet {
-      font-size: 18px;
-    }
-
-    @include mobile {
-      font-size: 16px;
-    }
+    color: $navy;
   }
 }

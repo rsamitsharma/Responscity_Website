@@ -1,0 +1,88 @@
+/* Spartan case study (route /case-studies/spartan-martial-arts/).
+   The header and "More case studies" row come from the shared case-study
+   layout, and the body from the shared solution-page blocks
+   (shared/_solution-page.scss).
+   Everything is nested under `.spcs-page` so it outranks the theme's global
+   `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
+
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
+@use '../../shared/app-showcase' as *; // $device, the phone frame colour
+
+.spcs-page {
+  @include solution-blocks;
+
+  .spcs-body {
+    max-width: 1280px;
+    margin: 96px auto 0;
+
+    @include tablet {
+      margin-top: 72px;
+    }
+
+    @include mobile {
+      margin-top: 56px;
+    }
+  }
+
+  // Closer to the overview than a new section would be.
+  .spcs-figures {
+    margin-top: 64px;
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
+
+  .spcs-more {
+    margin-top: 28px;
+  }
+
+  // The showcase resets its own margin, so it sets the gap here: it shows the work
+  // listed just above, so it sits closer to it than a new section would.
+  .spcs-showcase {
+    margin-top: 64px;
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
+
+  /* ---- Showcase: the web dashboard with the app over its lower right corner -------- */
+  .spcs-screens {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    margin-right: 4%; // the phone hangs this far past the desktop screenshot
+  }
+
+  .spcs-screens img {
+    max-width: none;
+  }
+
+  .spcs-screens__desktop {
+    border: 1px solid $line;
+    border-radius: 12px;
+
+    @include mobile {
+      border-radius: 8px;
+    }
+  }
+
+  // Two classes, to outrank the showcase's full-width image rule.
+  .spcs-screens .spcs-screens__phone {
+    position: absolute;
+    right: -5%;
+    bottom: -5%;
+    width: 21%;
+    border: 5px solid $device;
+    border-radius: 22px;
+    background-color: $device;
+
+    @include mobile {
+      width: 26%;
+      border-width: 3px;
+      border-radius: 12px;
+    }
+  }
+}

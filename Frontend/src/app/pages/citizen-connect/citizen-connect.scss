@@ -1,11 +1,35 @@
 /* Citizen Connect case study (route /citizen_connect/).
-   The header and "See More" row come from the shared case-study layout, and the
-   body from the shared case-study body (shared/_case-study-body.scss).
+   The header and "More case studies" row come from the shared case-study
+   layout, and the body from the shared solution-page blocks
+   (shared/_solution-page.scss).
    Everything is nested under `.cc-page` so it outranks the theme's global
-   `.elementor-kit-5 h1 / h2 / h4 / a` rules that still apply to every page. */
+   `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
 
-@use '../../shared/case-study-body' as *;
+@use '../../shared/page-theme' as *;
+@use '../../shared/solution-page' as *;
 
 .cc-page {
-  @include case-study-body;
+  @include solution-blocks;
+
+  .cc-body {
+    max-width: 1280px;
+    margin: 96px auto 0;
+
+    @include tablet {
+      margin-top: 72px;
+    }
+
+    @include mobile {
+      margin-top: 56px;
+    }
+  }
+
+  // Closer to the overview than a new section would be.
+  .cc-figures {
+    margin-top: 64px;
+
+    @include mobile {
+      margin-top: 40px;
+    }
+  }
 }

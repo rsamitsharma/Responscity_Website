@@ -1,0 +1,294 @@
+<div id="top"></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
+<div id="page" class="main-container">
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
+        </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
+            <article class="ma-page">
+                <div class="sol-inner">
+                    <!-- Intro, then the academy dashboard full width -->
+                    <header class="sol-intro" appReveal="fadeInUp">
+                        <p class="sol-eyebrow">Martial arts &amp; combat sports academies</p>
+                        <h1 class="sol-title">Martial Arts Academy Management</h1>
+                        <p class="sol-lead">
+                            Spartan by Responscity is one system for a martial arts academy that teaches in more than one
+                            place. It runs every centre from enquiry to black belt: admissions and classes, attendance by
+                            face scan, belts and progress reports, fees and receipts, coaches’ commission, events and the
+                            kit shop.
+                        </p>
+                        <div class="sol-actions">
+                            <a class="sol-button" href="/#contact">Get a free consultation</a>
+                            <button class="sol-button sol-button--outline" type="button"
+                                (click)="scrollTo(journey)">See how it works</button>
+                        </div>
+                    </header>
+
+                    <figure class="sol-showcase ma-showcase" appReveal="fadeInUp" [revealDelay]="100">
+                        <img src="/images/martial-arts/dashboard.jpg" width="1907" height="955" fetchpriority="high"
+                            decoding="async"
+                            alt="Spartan’s dashboard: students, coaches and classes across the chosen centres, a week of Kudo and MMA batches on the schedule, the next class and membership renewals">
+                    </figure>
+
+                    <!-- Why it matters -->
+                    <section class="sol-section sol-pair" aria-labelledby="ma-why-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Why it matters</p>
+                            <h2 id="ma-why-title" class="sol-heading">Every centre, every student, one system</h2>
+                        </div>
+                        <div appReveal="fadeInUp" [revealDelay]="150">
+                            <p class="sol-text">
+                                A growing academy teaches in many places at once: its own dojo, partner gyms, schools
+                                and clubs, each with its own batches, coaches and fee plans. Run on registers,
+                                spreadsheets and chat groups, head office learns how a centre is doing only at the end
+                                of the month.
+                            </p>
+                            <p class="sol-text">
+                                Spartan puts the whole academy in one place. Centres are grouped by region and
+                                area, the owner can look at one centre or all of them together, and every enquiry,
+                                admission, class, attendance mark and payment is recorded against the centre it
+                                belongs to.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- A student's way through the academy -->
+                    <section #journey class="sol-section ma-journey" aria-labelledby="ma-journey-title">
+                        <div class="sol-section__head ma-journey__head" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">How it works</p>
+                            <h2 id="ma-journey-title" class="sol-heading">From the first enquiry to the next belt</h2>
+                            <p class="sol-text">
+                                Each stage of a student’s time at the academy is a record in Spartan, so the front
+                                desk, the coach and the accounts all work from the same student.
+                            </p>
+                        </div>
+
+                        <ol class="ma-stages">
+                            @for (stage of stages; track stage.title; let i = $index) {
+                                <li class="ma-stage" appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <span class="ma-stage__index" aria-hidden="true">0{{ i + 1 }}</span>
+                                    <h3 class="ma-stage__title">{{ stage.title }}</h3>
+                                    <p class="ma-stage__text">{{ stage.text }}</p>
+                                    <ul class="ma-stage__steps" aria-label="Records at this stage">
+                                        @for (step of stage.steps; track step) {
+                                            <li>{{ step }}</li>
+                                        }
+                                    </ul>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- Key modules: the introduction stays put while the modules scroll past -->
+                    <section class="sol-section sol-suite" aria-labelledby="ma-modules-title">
+                        <div class="sol-suite__intro" appReveal="fadeInUp">
+                            <p class="sol-eyebrow">The platform</p>
+                            <h2 id="ma-modules-title" class="sol-heading">Key modules in Spartan</h2>
+                            <p class="sol-text">
+                                Ten modules cover the academy from head office to the mat, and every role sees only the
+                                pages it needs.
+                            </p>
+                        </div>
+
+                        <ol class="sol-modules">
+                            @for (module of modules; track module.title; let i = $index) {
+                                <li class="sol-module" appReveal="fadeInUp">
+                                    <span class="sol-module__icon sol-module__icon--line" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of module.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <h3 class="sol-module__title">{{ module.title }}</h3>
+                                        <p class="sol-module__text">{{ module.text }}</p>
+                                    </div>
+                                    <span class="sol-module__index" aria-hidden="true">{{ i < 9 ? '0' + (i + 1) : i + 1 }}</span>
+                                </li>
+                            }
+                        </ol>
+                    </section>
+
+                    <!-- Belts and the quarterly evaluation -->
+                    <section class="sol-section sol-split ma-progress" aria-labelledby="ma-progress-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow">Belts &amp; progress</p>
+                            <h2 id="ma-progress-title" class="sol-heading">From the first white belt to black</h2>
+                            <p class="sol-text">
+                                Every student’s belt is on their profile, and the academy keeps its own grading ladder,
+                                with the fee for each belt. Four times a year, coaches fill in an evaluation for every
+                                student, so progress is measured the same way at every centre, and parents get a report
+                                they can keep.
+                            </p>
+                            <p class="ma-progress__label">Each quarterly evaluation records</p>
+                            <ul class="ma-skills" aria-label="What the quarterly evaluation records">
+                                @for (item of evaluation; track item) {
+                                    <li>{{ item }}</li>
+                                }
+                            </ul>
+                        </div>
+
+                        <figure class="ma-belts" appReveal="fadeInUp" [revealDelay]="150">
+                            <figcaption class="ma-belts__caption">The grading ladder</figcaption>
+                            <ol class="ma-belts__list">
+                                @for (belt of belts; track belt.name; let i = $index) {
+                                    <li class="ma-belt">
+                                        <span class="ma-belt__rank" aria-hidden="true">{{ i + 1 }}</span>
+                                        <span class="ma-belt__swatch" [style.background-color]="belt.color"
+                                            aria-hidden="true"></span>
+                                        <span class="ma-belt__name">
+                                            {{ belt.name }}
+                                            @if (belt.note) {
+                                                <span class="ma-belt__note">{{ belt.note }}</span>
+                                            }
+                                        </span>
+                                    </li>
+                                }
+                            </ol>
+                        </figure>
+                    </section>
+
+                    <!-- The staff app: the store links, four screens on a soft panel, then what it does -->
+                    <section class="sol-section ma-app" aria-labelledby="ma-app-title">
+                        <div class="sol-pair">
+                            <div appReveal="fadeInUp">
+                                <p class="sol-eyebrow">The mobile app</p>
+                                <h2 id="ma-app-title" class="sol-heading">The whole academy in your pocket</h2>
+                            </div>
+                            <div appReveal="fadeInUp" [revealDelay]="150">
+                                <p class="sol-text">
+                                    Owners, managers and coaches take the academy with them in the Spartan app, which we
+                                    built for Android and iOS. They sign in with a one-time code, choose one centre or all
+                                    of them, and work on the same students, classes and payments as on the web, from the
+                                    mat or on the road.
+                                </p>
+                                <div class="ma-stores">
+                                    <a class="ma-store" [href]="playStoreUrl" target="_blank" rel="noopener">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"
+                                            aria-hidden="true">
+                                            <path
+                                                d="M5 3.4v17.2a.9.9 0 0 0 1.36.78l14.86-8.6a.9.9 0 0 0 0-1.56L6.36 2.62A.9.9 0 0 0 5 3.4z" />
+                                        </svg>
+                                        <span class="ma-store__label">
+                                            <span class="ma-store__small">Get it on</span>
+                                            Google Play
+                                        </span>
+                                        <span class="ma-sr">(opens in a new tab)</span>
+                                    </a>
+                                    <a class="ma-store" [href]="appStoreUrl" target="_blank" rel="noopener">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"
+                                            aria-hidden="true">
+                                            <path
+                                                d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" />
+                                        </svg>
+                                        <span class="ma-store__label">
+                                            <span class="ma-store__small">Download on the</span>
+                                            App Store
+                                        </span>
+                                        <span class="ma-sr">(opens in a new tab)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul class="ma-phones" aria-label="Screens from the Spartan app">
+                            @for (screen of screens; track screen.src; let i = $index) {
+                                <li class="ma-phone" appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <img [src]="screen.src" width="366" height="792" loading="lazy" decoding="async"
+                                        [alt]="screen.alt">
+                                    <p class="ma-phone__caption">{{ screen.caption }}</p>
+                                </li>
+                            }
+                        </ul>
+
+                        <ul class="ma-features">
+                            @for (feature of appFeatures; track feature.title; let i = $index) {
+                                <li class="ma-feature" appReveal="fadeInUp" [revealDelay]="(i % 3) * 100">
+                                    <span class="ma-feature__icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of feature.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <h3 class="ma-feature__title">{{ feature.title }}</h3>
+                                    <p class="ma-feature__text">{{ feature.text }}</p>
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- Results -->
+                    <section class="sol-section sol-panel sol-panel--split" aria-labelledby="ma-results-title">
+                        <div appReveal="fadeInUp">
+                            <p class="sol-eyebrow sol-eyebrow--light">What it changes</p>
+                            <h2 id="ma-results-title" class="sol-panel__title">An academy that runs the same way everywhere</h2>
+                            <p class="sol-panel__text">
+                                Each centre keeps its own classes, coaches and fees, but the rules, the records and the
+                                reports are the same across the whole academy.
+                            </p>
+                        </div>
+
+                        <ul class="sol-results">
+                            @for (result of results; track result; let i = $index) {
+                                <li class="sol-result" appReveal="fadeInUp" [revealDelay]="i * 80">
+                                    <span class="sol-result__check" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M5 12.5l4.5 4.5L19 7.5" />
+                                        </svg>
+                                    </span>
+                                    {{ result }}
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- Technology and contact -->
+                    <section class="sol-section sol-end" aria-label="Technology and contact">
+                        <div class="sol-tech" appReveal="fadeInUp">
+                            <div>
+                                <p class="sol-eyebrow">Technology</p>
+                                <h2 class="sol-tech__title">The technology behind Spartan</h2>
+                            </div>
+                            <ul class="sol-tech__list">
+                                @for (technology of technologies; track technology) {
+                                    <li>{{ technology }}</li>
+                                }
+                            </ul>
+                        </div>
+
+                        <div class="sol-talk" appReveal="fadeInUp" [revealDelay]="100">
+                            <div>
+                                <h2 class="sol-talk__title">Running a martial arts academy or a chain of dojos?</h2>
+                                <p class="sol-talk__text">
+                                    Tell us how your centres run today, and we’ll show you how Spartan would run
+                                    them.
+                                </p>
+                            </div>
+                            <a class="sol-talk__button" href="/#contact">Let’s talk</a>
+                        </div>
+                    </section>
+                </div>
+            </article>
+        </div>
+    </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
+</div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

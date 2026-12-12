@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 
 /**
  * Every page is lazy-loaded. The page templates are the site's own Elementor
@@ -29,14 +30,39 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'solutions/kudo',
+    title: 'Kudo Tournament Management System - Responscity',
+    loadComponent: () => import('./pages/kudo/kudo').then((m) => m.Kudo),
+  },
+  {
+    path: 'solutions/dcc',
+    title: 'Disaster Command Center - Responscity',
+    loadComponent: () => import('./pages/dcc/dcc').then((m) => m.Dcc),
+  },
+  {
+    path: 'solutions/fitness',
+    title: 'Gym & Fitness Club Management - Responscity',
+    loadComponent: () => import('./pages/fitness/fitness').then((m) => m.Fitness),
+  },
+  {
+    path: 'solutions/iwaste',
+    title: 'iWaste Industrial Waste Management - Responscity',
+    loadComponent: () => import('./pages/iwaste/iwaste').then((m) => m.Iwaste),
+  },
+  {
+    path: 'solutions/martial-arts',
+    title: 'Martial Arts Academy Management - Responscity',
+    loadComponent: () => import('./pages/martial-arts/martial-arts').then((m) => m.MartialArts),
+  },
+  {
     path: 'solutions',
     title: 'Solutions - Responscity',
     loadComponent: () => import('./pages/solutions/solutions').then((m) => m.Solutions),
   },
   {
+    // The contact page is now the home page's contact section; old links and bookmarks land there.
     path: 'contact',
-    title: 'Contact - Responscity',
-    loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
+    redirectTo: () => inject(Router).createUrlTree(['/'], { fragment: 'contact' }),
   },
   {
     // Path kept from the live site — Services in the Solutions mega-menu links
@@ -109,6 +135,34 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
   },
   {
+    path: 'case-studies/iwaste-waste-to-energy',
+    title: 'iWaste: Tracking Industrial Waste from Pickup to Power - Responscity',
+    loadComponent: () =>
+      import('./pages/iwaste-case-study/iwaste-case-study').then((m) => m.IwasteCaseStudy),
+  },
+  {
+    path: 'case-studies/disaster-command-center',
+    title: 'Disaster Command Center for Industrial Safety - Responscity',
+    loadComponent: () => import('./pages/dcc-case-study/dcc-case-study').then((m) => m.DccCaseStudy),
+  },
+  {
+    path: 'case-studies/kudo-championships',
+    title: 'Running National Kudo Championships with STRADIA - Responscity',
+    loadComponent: () => import('./pages/kudo-case-study/kudo-case-study').then((m) => m.KudoCaseStudy),
+  },
+  {
+    path: 'case-studies/athletica-fitness',
+    title: 'Athletica Fitness Case Study - Responscity',
+    loadComponent: () =>
+      import('./pages/athletica-case-study/athletica-case-study').then((m) => m.AthleticaCaseStudy),
+  },
+  {
+    path: 'case-studies/spartan-martial-arts',
+    title: 'Spartan: One System for a Martial Arts Academy Across Eight Centres - Responscity',
+    loadComponent: () =>
+      import('./pages/spartan-case-study/spartan-case-study').then((m) => m.SpartanCaseStudy),
+  },
+  {
     path: 'case-studies',
     title: 'Case studies - Responscity',
     loadComponent: () => import('./pages/case-studies/case-studies').then((m) => m.CaseStudies),
@@ -143,6 +197,11 @@ export const routes: Routes = [
     path: 'why-us',
     title: 'Why us - Responscity',
     loadComponent: () => import('./pages/why-us/why-us').then((m) => m.WhyUs),
+  },
+  {
+    path: 'brochure',
+    title: 'Brochure - Responscity',
+    loadComponent: () => import('./pages/brochure/brochure').then((m) => m.Brochure),
   },
   {
     path: 'faq',

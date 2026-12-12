@@ -4,13 +4,13 @@ img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 15
 /* ---- vamtam-theme-options ---- */
 body {--vamtam-body-link-regular:#242627;
 --vamtam-body-link-visited:#242627;
---vamtam-body-link-hover:#010ED0;
---vamtam-body-link-active:#010ED0;
+--vamtam-body-link-hover:#2563EB;
+--vamtam-body-link-active:#2563EB;
 --vamtam-input-border-radius:4px 4px 4px 4px;
 --vamtam-input-border-color:#00000026;
 --vamtam-btn-text-color:#FFFFFF;
 --vamtam-btn-hover-text-color:#FFFFFF;
---vamtam-btn-bg-color:#010ED0;
+--vamtam-btn-bg-color:#2563EB;
 --vamtam-btn-hover-bg-color:#242627;
 --vamtam-btn-border-radius:4px 4px 4px 4px;
 --vamtam-site-max-width:1280px;

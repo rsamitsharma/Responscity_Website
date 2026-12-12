@@ -17,7 +17,7 @@ export class ContactRequestDto {
     @MaxLength(40)
     phone!: string;
 
-    /** One of the select's options: Disaster Management, Smart City Solution, Others. */
+    /** One of the select's options: a service from the Solutions page (e.g. Disaster Command Center) or Others. */
     @IsString()
     @IsNotEmpty({ message: 'Please choose what your requirement is.' })
     @MaxLength(120)

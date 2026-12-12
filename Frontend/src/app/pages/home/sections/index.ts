@@ -1,12 +1,9 @@
 export { HeroSection } from './hero';
-export { IntroSection } from './intro';
-export { SolutionsSection } from './solutions';
-export { CaseStudiesSection } from './case-studies';
-export { PlatformsSection } from './platforms';
 export { ClientsSection } from './clients';
-export { TestimonialsSection } from './testimonials';
-export { HighlightsSection } from './highlights';
-export { StatsSection } from './stats';
+export { SolutionsSection } from './solutions';
+export { PlatformsSection } from './platforms';
+export { CaseStudiesSection } from './case-studies';
+export { RecognitionSection } from './recognition';
 export { TeamSection } from './team';
 export { InsightsSection } from './insights';
 export { ContactSection } from './contact';

@@ -1,106 +1,138 @@
 <div id="top"></div>
-<div
-  data-elementor-type="header"
-  data-elementor-id="171"
-  class="elementor elementor-171 elementor-location-header"
-  data-elementor-post-type="elementor_library"
-></div>
+<div data-elementor-type="header" data-elementor-id="171" class="elementor elementor-171 elementor-location-header"
+    data-elementor-post-type="elementor_library"></div>
 <div id="page" class="main-container">
-  <div id="main-content">
-    <div id="sub-header" class="layout-full elementor-page-title"><div class="meta-header"></div></div>
-    <div id="main" role="main" class="vamtam-main layout-full">
+    <div id="main-content">
+        <div id="sub-header" class="layout-full elementor-page-title">
+            <div class="meta-header"></div>
+        </div>
+        <div id="main" role="main" class="vamtam-main layout-full">
             <article class="careers-page">
-                <!-- Page intro -->
-                <header class="careers-intro text-center">
-                    <div class="careers-intro__badge d-table mx-auto rounded">
-                        <span class="text-uppercase fw-semibold">Careers</span>
-                    </div>
-                </header>
+                <div class="careers-inner">
+                    <!-- Page intro and the office photo -->
+                    <header class="careers-intro" appReveal="fadeInUp">
+                        <p class="careers-eyebrow">Careers</p>
+                        <h1 class="careers-title">Careers at Responscity</h1>
+                        <p class="careers-lead">
+                            Grow your career as we grow. Join the team that’s changing IT services.
+                        </p>
+                        <div class="careers-actions">
+                            <a class="careers-button" [href]="openPositions" target="_blank" rel="noopener">
+                                Explore open positions
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M7 17 17 7M8 7h9v9" />
+                                </svg>
+                            </a>
+                            <a class="careers-button careers-button--outline" href="/team/">Meet the team</a>
+                        </div>
+                    </header>
 
-                <section class="careers-hero text-center">
-                    <h1 class="careers-hero__title fw-semibold" appReveal="fadeIn" revealSlow>Careers at Responscity</h1>
-                    <p class="careers-hero__lead" appReveal="fadeIn" [revealDelay]="300" revealSlow>
-                        Grow your career as we grow. Join the team that's changing IT services
-                    </p>
-                    <div class="careers-hero__cta">
-                        <a class="btn btn-primary" [href]="openPositions" target="_blank" rel="noopener">Explore Open Positions</a>
-                    </div>
-                </section>
+                    <figure class="careers-hero" appReveal="fadeInUp" [revealDelay]="100">
+                        <img src="/wp-content/uploads/2025/07/71994a_7ba5effc699d434d8c90495b85c3e810mv2.png"
+                            width="1663" height="920" fetchpriority="high" decoding="async" alt="">
+                    </figure>
 
-                <div class="careers-band" role="presentation"></div>
+                    <!-- People first: the promise as a large quote -->
+                    <section class="careers-section careers-people" aria-labelledby="careers-people-title">
+                        <div class="careers-people__quote" appReveal="fadeInUp">
+                            <p class="careers-eyebrow">People first</p>
+                            <svg class="careers-people__mark" viewBox="0 0 32 32" width="40" height="40"
+                                aria-hidden="true">
+                                <path fill="currentColor"
+                                    d="M13 7v4c-3 .6-4.6 2.4-5 5h5v9H4v-8c0-5.5 3-9.3 9-10Zm15 0v4c-3 .6-4.6 2.4-5 5h5v9h-9v-8c0-5.5 3-9.3 9-10Z" />
+                            </svg>
+                            <h2 id="careers-people-title" class="careers-people__title">We put our people first.</h2>
+                        </div>
+                        <div class="careers-people__copy" appReveal="fadeInUp" [revealDelay]="150">
+                            <p class="careers-text">
+                                It’s something a lot of companies say, but not a lot of companies do. Here at
+                                Responscity, it’s our most important core value.
+                            </p>
+                            <p class="careers-text">
+                                We believe when we place a high value on our team’s happiness, work/life balance, and
+                                professional development, everybody wins—clients included.
+                            </p>
+                        </div>
+                    </section>
 
-                <!-- People first -->
-                <section class="careers-people">
-                    <div class="careers-badge">People first</div>
-                    <p>
-                        “We put our people first.” It’s something a lot of companies say, but not a lot of companies do.
-                        Here at Responscity, it’s our most important core value.<br>
-                        We believe when we place a high value on our team’s happiness, work/life balance, and professional
-                        development, everybody wins—clients included.
-                    </p>
-                </section>
+                    <!-- A place to grow -->
+                    <section class="careers-section careers-grow" aria-labelledby="careers-grow-title">
+                        <header class="careers-grow__head" appReveal="fadeInUp">
+                            <p class="careers-eyebrow">Grow with us</p>
+                            <h2 id="careers-grow-title" class="careers-heading">Responscity is a place to grow</h2>
+                        </header>
+                        <div class="careers-grow__cols">
+                            <p class="careers-text" appReveal="fadeInUp">
+                                Responscity is expanding across India, partnering with visionary civic bodies and
+                                deploying cutting-edge smart city solutions. From disaster management to citizen
+                                engagement, we’re building future-ready infrastructure that transforms everyday urban
+                                life.
+                            </p>
+                            <p class="careers-text" appReveal="fadeInUp" [revealDelay]="150">
+                                As we grow, we stay agile. You’ll join tight-knit, impact-driven teams where your work
+                                directly shapes real-world outcomes. Whether you’re passionate about tech, data, or
+                                governance, there’s a place for you to grow with purpose at Responscity.
+                            </p>
+                        </div>
+                    </section>
 
-                <!-- A place to grow -->
-                <div class="careers-grow__head">
-                    <h2 class="careers-grow__title">Responscity is a place to grow</h2>
-                </div>
+                    <!-- Benefits on a soft panel -->
+                    <section class="careers-section careers-benefits" aria-labelledby="careers-benefits-title">
+                        <header class="careers-benefits__head" appReveal="fadeInUp">
+                            <div>
+                                <p class="careers-eyebrow">Benefits</p>
+                                <h2 id="careers-benefits-title" class="careers-heading">Best-in-class benefits</h2>
+                            </div>
+                            <a class="careers-link" [href]="openPositions" target="_blank" rel="noopener">
+                                Explore open positions
+                            </a>
+                        </header>
 
-                <section class="careers-grow d-flex flex-wrap">
-                    <p>
-                        Responscity is expanding across India, partnering with visionary civic bodies and deploying
-                        cutting-edge smart city solutions. From disaster management to citizen engagement, we’re building
-                        future-ready infrastructure that transforms everyday urban life
-                    </p>
-                    <p>
-                        As we grow, we stay agile. You’ll join tight-knit, impact-driven teams where your work directly
-                        shapes real-world outcomes. Whether you’re passionate about tech, data, or governance, there’s a
-                        place for you to grow with purpose at Responscity.
-                    </p>
-                </section>
-
-                <!-- Benefits -->
-                <section class="careers-benefits">
-                    <div class="careers-benefits__inner">
-                        <div class="careers-badge">Benefits</div>
-                        <h2 class="careers-benefits__title">Best-in-class benefits</h2>
-
-                        <div class="careers-benefits__row d-flex flex-wrap">
-                            @for (benefit of benefits; track benefit.title) {
-                                <div class="careers-benefit d-flex">
-                                    <div class="careers-benefit__card">
-                                        <h4 class="careers-benefit__title">{{ benefit.title }}</h4>
-                                        <p class="careers-benefit__text">{{ benefit.text }}</p>
-                                    </div>
-                                </div>
+                        <ul class="careers-benefits__list">
+                            @for (benefit of benefits; track benefit.title; let i = $index) {
+                                <li class="careers-benefit" appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <span class="careers-benefit__icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            @for (d of benefit.icon; track $index) {
+                                                <path [attr.d]="d" />
+                                            }
+                                        </svg>
+                                    </span>
+                                    <h3 class="careers-benefit__title">{{ benefit.title }}</h3>
+                                    <p class="careers-benefit__text">{{ benefit.text }}</p>
+                                </li>
                             }
-                        </div>
+                        </ul>
+                    </section>
 
-                        <div class="careers-benefits__cta text-center">
-                            <a class="btn btn-primary" [href]="openPositions" target="_blank" rel="noopener">Explore Open Positions</a>
+                    <!-- Come on board -->
+                    <section class="careers-section careers-board" appReveal="fadeInUp">
+                        <div class="careers-board__copy">
+                            <p class="careers-eyebrow">About us</p>
+                            <h2 class="careers-heading">Come on board! Learn more about Responscity</h2>
+                            <a class="careers-button" href="/about/">Learn about the company</a>
                         </div>
-                    </div>
-                </section>
-
-                <!-- Come on board -->
-                <section class="careers-board d-flex flex-wrap">
-                    <div class="careers-board__copy d-flex flex-column align-items-start">
-                        <h2 class="careers-board__title">Come on board! Learn more about Responscity</h2>
-                        <div><a class="btn btn-primary" href="/about/">Learn about company</a></div>
-                    </div>
-                    <div class="careers-board__photo"></div>
-                </section>
+                        <div class="careers-board__photo">
+                            <img src="/wp-content/uploads/2025/07/71994a_f1d418e7301746b6900425f4ba66e526mv2.png"
+                                width="1663" height="920" loading="lazy" decoding="async" alt="">
+                        </div>
+                    </section>
+                </div>
             </article>
+        </div>
     </div>
-  </div>
-  <div class="footer-wrapper" style="">
-    <footer id="main-footer" class="main-footer">
-      <div
-        data-elementor-type="footer"
-        data-elementor-id="1273"
-        class="elementor elementor-1273 elementor-location-footer"
-        data-elementor-post-type="elementor_library"
-      ></div>
-    </footer>
-  </div>
+    <div class="footer-wrapper">
+        <footer id="main-footer" class="main-footer">
+            <div data-elementor-type="footer" data-elementor-id="1273"
+                class="elementor elementor-1273 elementor-location-footer" data-elementor-post-type="elementor_library">
+            </div>
+        </footer>
+    </div>
 </div>
-<div id="scroll-to-top" class="vamtam-scroll-to-top"><div id="scroll-to-top-text">top</div></div>
+<div id="scroll-to-top" class="vamtam-scroll-to-top">
+    <div id="scroll-to-top-text">top</div>
+</div>

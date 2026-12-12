@@ -48,7 +48,7 @@ $container-max-widths: (
   xxl: 1280px,
 );
 
-$primary: #010ed0; // --e-global-color-vamtam_accent_1
+$primary: #23262d; // $accent in shared/_page-theme.scss (also --e-global-color-vamtam_accent_1)
 $border-radius: 4px;
 $border-radius-sm: 4px;
 
@@ -241,9 +241,9 @@ $utilities: map-merge(
   --bs-btn-active-color: #fff;
 }
 
-/* Pale blue, turning solid blue on hover ("Why to choose us"). */
+/* Pale grey, turning solid charcoal on hover ("Why to choose us"). */
 .btn-soft {
-  --bs-btn-bg: #dee0ff;
+  --bs-btn-bg: #eef0f2;
   --bs-btn-color: #{$primary};
   --bs-btn-hover-bg: #{$primary};
   --bs-btn-hover-color: #fff;
@@ -251,9 +251,9 @@ $utilities: map-merge(
   --bs-btn-active-color: #fff;
 }
 
-/* Pale blue on dark cards, turning white on hover ("Partners & Clients"). */
+/* Pale grey on dark cards, turning white on hover ("Partners & Clients"). */
 .btn-pale {
-  --bs-btn-bg: #dee0ff;
+  --bs-btn-bg: #eef0f2;
   --bs-btn-color: #{$primary};
   --bs-btn-hover-bg: #fff;
   --bs-btn-hover-color: #242627;
@@ -261,15 +261,32 @@ $utilities: map-merge(
   --bs-btn-active-color: #242627;
 }
 
-/* Grey pill, turning pale blue on hover. */
+/* Grey pill, turning a shade darker on hover. */
 .btn-pill {
   --bs-btn-bg: #f5f5f5;
   --bs-btn-color: #242627;
-  --bs-btn-hover-bg: #dee0ff;
+  --bs-btn-hover-bg: #e7e8ea;
   --bs-btn-hover-color: #242627;
-  --bs-btn-active-bg: #dee0ff;
+  --bs-btn-active-bg: #e7e8ea;
   --bs-btn-active-color: #242627;
   --bs-btn-border-radius: 100px;
+}
+
+/* ---------------------------------------------------------------------------
+   The site's charcoal palette (shared/_page-theme.scss) in place of the old
+   theme's blue and navy, for the vendor styles that still read the theme's
+   colour variables (links, buttons, Elementor globals). `body.elementor-kit-5`
+   outranks the bundles' `.elementor-kit-5` and `body` rules.
+--------------------------------------------------------------------------- */
+body.elementor-kit-5 {
+  --e-global-color-vamtam_accent_1: #23262d;
+  --e-global-color-vamtam_accent_4: #eef0f2;
+  --e-global-color-vamtam_sticky_header_bg_color: #23262d;
+  --e-global-color-a9cf77f: #0f1115;
+  --vamtam-body-link-hover: #4b4e55;
+  --vamtam-body-link-active: #4b4e55;
+  --vamtam-btn-bg-color: #23262d;
+  --vamtam-btn-hover-bg-color: #0f1115;
 }
 
 /* ---------------------------------------------------------------------------

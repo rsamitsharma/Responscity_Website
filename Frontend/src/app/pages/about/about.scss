@@ -1,12 +1,17 @@
-/* About page.
-   Layout comes from Bootstrap classes in about.html; this file holds only the
-   values Bootstrap has no utility for (brand colours, exact sizes, breakpoints).
-   Everything is nested under `.about-page` so it outranks the theme's global
-   `.elementor-kit-5 h1 / h2 / h4` rules that still apply to every page. */
+/* About ("Company") page: intro over the office photo and key figures, why us,
+   the company timeline, core values on a navy panel, then the team and contact
+   cards. Everything is nested under `.about-page` so it outranks the theme's
+   global `.elementor-kit-5 h1 / h2 / h3 / a` rules that still apply to every page. */
 
 @use '../../shared/page-theme' as *;
 
+$light-eyebrow: $accent-light;
+
 .about-page {
+  @include soft-page(120px);
+
+  // Bootstrap assumes border-box sizing, which normally comes from its
+  // Reboot — left out of this project (see styles.scss).
   &,
   *,
   *::before,
@@ -14,519 +19,709 @@
     box-sizing: border-box;
   }
 
-  // Standard block: content up to $width wide, 30px gutters ($phone-gutter on phones).
-  @mixin block($width) {
-    max-width: calc(#{$width} + 60px);
+  .about-inner {
+    position: relative;
+    max-width: 1280px;
     margin-inline: auto;
-    padding-inline: 30px;
+  }
 
-    @include mobile {
-      max-width: none;
-      padding-inline: $phone-gutter;
+  /* ---- Shared type ----------------------------------------------------------------- */
+  .about-eyebrow {
+    @include eyebrow;
+
+    &--light {
+      color: $light-eyebrow;
     }
   }
 
-  /* ---- Intro: badge and headline ------------------------------------------- */
-  .about-intro {
-    max-width: 860px;
-    margin-inline: auto;
-    padding: calc(5vh + 30px) 40px calc(1vh + 10px);
+  .about-heading {
+    @include title;
+    text-transform: none;
 
-    @include mobile {
-      padding: 30px $phone-gutter 1vh;
+    &--light {
+      color: #fff;
     }
   }
 
-  .about-intro__badge {
-    margin-bottom: 20px;
-    padding: 4px 9px 6px;
-    background-color: $panel;
-
-    span {
-      font-family: var(--rc-font-heading);
-      font-size: 10px;
-      line-height: 17px;
-      letter-spacing: 1px;
-      color: $badge-text;
-    }
-
-    @include mobile {
-      margin-bottom: 10px;
-    }
-  }
-
-  .about-intro__title {
-    margin: 0 0 20px;
-    font-family: var(--rc-font-heading);
-    font-size: 60px;
-    line-height: 1;
-    letter-spacing: -1px;
-    color: $heading;
+  .about-section {
+    margin-top: 128px;
 
     @include tablet {
-      font-size: 35px;
+      margin-top: 96px;
     }
 
     @include mobile {
-      margin-bottom: 15px;
-      font-size: 30px;
+      margin-top: 72px;
     }
   }
 
-  /* ---- Timeline -------------------------------------------------------------- */
-  .about-timeline {
-    @include block(800px);
-
-    margin-top: 30px;
+  /* ---- Intro ------------------------------------------------------------------------ */
+  .about-intro {
+    max-width: 900px;
+    margin-bottom: 48px;
 
     @include mobile {
-      margin-top: 0;
+      margin-bottom: 32px;
     }
   }
 
+  .about-title {
+    @include title;
+    font-size: clamp(36px, 4.2vw, 56px);
+    line-height: 1.08;
+    text-transform: none;
+  }
+
+  .about-lead {
+    @include lead;
+    max-width: 640px;
+    margin-top: 20px;
+  }
+
+  .about-hero {
+    margin: 0;
+    aspect-ratio: 21 / 9;
+    border-radius: $radius-lg;
+    background-color: $surface;
+    box-shadow: $shadow;
+    overflow: hidden;
+
+    @include tablet {
+      aspect-ratio: 16 / 9;
+    }
+
+    @include mobile {
+      aspect-ratio: 4 / 3;
+      border-radius: $radius;
+    }
+  }
+
+  .about-hero__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Four figures in a white card over the photo's lower edge; the 1px gaps over a
+  // grey ground draw the dividers.
+  .about-stats {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: -64px 48px 0;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background-color: $line;
+    box-shadow: $shadow-hover;
+    overflow: hidden;
+
+    @include tablet {
+      margin: -44px 24px 0;
+    }
+
+    @include mobile {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: -32px 12px 0;
+      border-radius: $radius;
+    }
+  }
+
+  .about-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 28px 32px;
+    background-color: #fff;
+
+    dt {
+      font-family: var(--rc-font-body);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: rgba($navy, 0.6);
+    }
+
+    dd {
+      margin: 0;
+      font-family: var(--rc-font-heading);
+      font-size: clamp(28px, 2.6vw, 38px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: $navy;
+    }
+
+    @include tablet {
+      padding: 22px 24px;
+    }
+
+    @include mobile {
+      padding: 18px 20px;
+
+      dt {
+        font-size: 13px;
+      }
+    }
+  }
+
+  /* ---- Why us ----------------------------------------------------------------------- */
+  .about-why {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 80px;
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+
+  .about-why__copy p {
+    @include lead;
+
+    + p {
+      margin-top: 20px;
+    }
+  }
+
+  /* ---- Journey (timeline) ----------------------------------------------------------- */
+  .about-journey {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 80px;
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+  }
+
+  .about-journey__head {
+    align-self: start;
+
+    @include desktop {
+      position: sticky;
+      top: 120px;
+    }
+  }
+
+  .about-journey__text {
+    max-width: 380px;
+    margin: 16px 0 0;
+    font-family: var(--rc-font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    color: $copy;
+
+    @include tablet {
+      max-width: 560px;
+    }
+  }
+
+  // A rail down the left with a dot per year. Where the browser supports
+  // scroll-driven animation the rail fills and the dots light up as you scroll.
   .timeline {
     position: relative;
-  }
+    display: grid;
+    gap: 24px;
+    margin: 0;
+    padding: 0 0 0 40px;
+    list-style: none;
 
-  // The big marker rides down the line (it sticks 200px from the top).
-  // Only as wide as the dot: it is scaled up while scrolling, and a full-width
-  // box would spill past the screen edge.
-  .timeline__marker {
-    position: sticky;
-    top: 200px;
-    z-index: 10;
-    width: max-content;
-    margin: 0 auto -23px;
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 11px;
+      width: 2px;
+      border-radius: 2px;
+      background-color: $line;
+    }
 
-    // On phones the line sits 15px in (the milestone inset); centre the 20px dot on it.
+    &::after {
+      display: none;
+      background: linear-gradient(180deg, $accent, rgba($accent, 0.5));
+      transform-origin: top;
+    }
+
     @include mobile {
-      margin: 0 0 -20px 5px;
-    }
-  }
+      gap: 16px;
+      padding-left: 28px;
 
-  .timeline__marker-dot {
-    font-size: 20px;
-    line-height: 27px;
-    color: $accent;
-    transform-origin: center bottom;
-    transition: transform 0.1s;
-  }
-
-  .milestone__col {
-    position: relative;
-    width: 50%;
-
-    // Left column; the right column carries the line.
-    &:first-child {
-      padding: 5% 11% 5% 0;
-    }
-
-    &:last-child {
-      padding: 5% 0 5% 11%;
-      border-left: 1px solid $border;
-    }
-
-    @include tablet {
-      &:first-child {
-        padding-right: 7.5%;
-      }
-
-      &:last-child {
-        padding-left: 7.5%;
-      }
-    }
-
-    // One column on phones, every block beside the line.
-    @include mobile {
-      width: 100%;
-
-      &:first-child,
-      &:last-child {
-        padding: 0 0 30px 20px;
-        border-left: 1px solid $border;
+      &::before,
+      &::after {
+        left: 7px;
       }
     }
   }
 
   .milestone {
-    @include mobile {
-      padding-inline: 15px;
-    }
+    position: relative;
+    margin: 0;
+    padding: 0;
   }
 
   .milestone__dot {
     position: absolute;
-    top: 45%;
-    left: -9px;
-    font-size: 16px;
-    color: $accent;
+    top: 43px;
+    left: -35px; // centred on the rail
+    width: 14px;
+    height: 14px;
+    border: 3px solid $accent;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 0 0 5px #fff;
 
-    &--top {
-      @include mobile {
-        top: 3%;
+    @include mobile {
+      top: 24px;
+      left: -27px;
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .timeline::after {
+        display: block;
+        animation: about-rail-fill linear both;
+        animation-timeline: view();
+        // From the rail's top reaching the middle of the window to its bottom doing so.
+        animation-range: cover 50vh cover calc(100% - 50vh);
+      }
+
+      .milestone__dot {
+        animation: about-dot-on linear both;
+        animation-timeline: view();
+        animation-range: cover calc(50vh - 24px) cover 50vh;
       }
     }
   }
 
-  .milestone__image {
-    height: 300px;
-    border-radius: 4px;
-    object-fit: cover;
+  // Text beside the photo; the photo swaps sides from one year to the next.
+  .milestone__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background-color: #fff;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
 
-    // Stretched on desktop as on the live site; cropped on narrower screens,
-    // where stretching would squash it.
-    &--stretch {
-      object-fit: fill;
+    &:hover {
+      border-color: transparent;
+      box-shadow: $shadow-hover;
+    }
 
-      @include tablet {
-        object-fit: cover;
-      }
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+      border-radius: $radius;
+    }
+  }
+
+  .milestone:nth-child(even) .milestone__card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+
+    .milestone__media {
+      order: -1;
+    }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .milestone__body {
+    padding: 32px 36px 36px;
+
+    @include mobile {
+      padding: 22px 20px 26px;
     }
   }
 
   .milestone__year {
-    margin: 0 0 4px;
-    font-size: 14px;
-    line-height: 22.4px;
-    color: $muted;
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: $accent;
 
     @include mobile {
-      line-height: 24px;
+      font-size: 30px;
     }
   }
 
   .milestone__title {
-    margin: 0 0 20px;
+    margin: 14px 0 0;
     font-family: var(--rc-font-heading);
-    font-size: 24px;
+    font-size: 21px;
     font-weight: 600;
     line-height: 1.3;
-    color: $heading;
-
-    @include tablet {
-      font-size: 22px;
-    }
-
-    @include mobile {
-      font-size: 18px;
-      line-height: 1.4;
-    }
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: $navy;
   }
 
   .milestone__text {
-    margin: 0 0 16px;
-    font-size: 16px;
-    line-height: 1.4;
-    color: $muted;
-
-    @include mobile {
-      line-height: 1.5;
-    }
+    margin: 10px 0 0;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    color: $copy;
   }
 
-  /* ---- Why us ----------------------------------------------------------------- */
-  .about-why {
-    @include block(800px);
-
-    margin-top: 100px;
-    // The copy ends with an empty paragraph's worth of space.
-    padding-bottom: 50px;
-
-    @include tablet {
-      margin-top: 60px;
-    }
-
-    @include mobile {
-      margin-top: 40px;
-      padding-bottom: 20px;
-    }
-
-    p {
-      margin: 0 0 20px;
-      font-size: 20px;
-      line-height: 1.5;
-      color: $muted;
-    }
-  }
-
-  .about-why__badge {
-    @include badge;
-
-    display: table;
-    margin-bottom: 20px;
-
-    @include mobile {
-      margin-bottom: 15px;
-    }
-  }
-
-  /* ---- Core values banner --------------------------------------------------- */
-  .about-banner {
-    @include block(1280px);
-
-    margin-top: 90px;
-
-    @include tablet {
-      margin-top: 60px;
-    }
-
-    @include mobile {
-      margin-top: 10px;
-    }
-  }
-
-  .about-banner__panel {
-    padding: 25px;
-    border-radius: 4px;
-    background: $ink url('/wp-content/uploads/2023/03/shape-dots.svg') no-repeat 90% 100% / auto;
-
-    @include tablet {
-      background-position: 65vw 15vh;
-      background-size: 30vw auto;
-    }
-
-    @include mobile {
-      padding: 20px 35px;
-      background-position: 60vw 4em;
-      background-size: 200px auto;
-    }
-
-    // Wider phones: the dots stay against the right edge, clear of the text.
-    @include large-phone {
-      background-position: right -50px top 4em;
-    }
-  }
-
-  .about-banner__badge {
-    @include badge;
-
-    display: table;
-    margin-bottom: calc(20px + 13vh);
-    background-color: rgb(0 0 0 / 15%);
-    color: $accent-soft;
-
-    @include tablet {
-      margin-bottom: calc(20px + 8vh);
-    }
-
-    @include mobile {
-      margin-bottom: calc(15px + 4vh);
-    }
-  }
-
-  .about-banner__title {
-    @include section-heading;
-
-    padding-right: 35%;
-    color: $accent-soft;
-
-    @include mobile {
-      padding-right: 30%;
-    }
-  }
-
-  /* ---- Values ------------------------------------------------------------------ */
-  .about-values {
-    @include block(1280px);
-
-    margin-top: 90px;
-
-    @include tablet {
-      margin-top: 40px;
-    }
-
-    @include mobile {
-      margin-top: 40px;
-    }
-  }
-
-  // Each value keeps the 66px space of its (never-loaded) icon above the title,
-  // except on phones where that space is dropped.
-  .about-value {
-    width: 25%;
-    padding: 86px 5% 0 0;
-
-    // Two per row on tablet and phones.
-    @include tablet {
-      width: 50%;
-    }
-
-    @include mobile {
-      margin-bottom: 30px;
-      padding: 0 15px 0 0;
-
-      &:nth-child(even) {
-        padding: 0 0 0 10px;
-      }
-    }
-  }
-
-  .about-value__title {
-    margin: 0.6em 0 20px;
-    font-family: var(--rc-font-heading);
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: $heading;
-
-    @include tablet {
-      font-size: 22px;
-    }
-
-    @include mobile {
-      margin: 0 0 10px;
-      font-size: 18px;
-      line-height: 1.4;
-    }
-  }
-
-  .about-value__text {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.4;
-    color: $muted;
-  }
-
-  /* ---- Team band ----------------------------------------------------------------- */
-  .about-team {
+  .milestone__media {
     position: relative;
-    margin-top: 80px;
-    padding: calc(18vh + 20px) 30px;
-    background-image: linear-gradient(230deg, #afc6e6 0%, #e9e6ef 86%);
+    min-height: 240px;
+    background-color: $surface;
+    overflow: hidden;
 
-    @include tablet {
-      margin-top: 40px;
-      padding-block: calc(10vh + 20px);
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s $ease;
     }
 
     @include mobile {
-      margin-top: 0;
-      padding: calc(6vh + 20px) $phone-gutter;
+      order: -1;
+      min-height: 0;
+      aspect-ratio: 16 / 10;
     }
+  }
 
-    // Scattered dots over the gradient.
+  .milestone__card:hover .milestone__media img {
+    transform: scale(1.04);
+  }
+
+  /* ---- Core values ------------------------------------------------------------------ */
+  .about-values {
+    position: relative;
+    padding: 72px 64px;
+    border-radius: $radius-lg;
+    background:
+      radial-gradient(55% 80% at 100% 0%, rgba($accent, 0.5), transparent 70%),
+      linear-gradient(160deg, $navy-2 0%, $navy 70%);
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+
+    // Faint grid lines in the top-right corner.
     &::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: url('/wp-content/uploads/2023/03/bg-dot-shape.svg') no-repeat center / auto;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 50% 70% at 100% 0%, #000 10%, transparent 70%);
     }
-
-    p {
-      margin: 0 0 16px;
-      font-size: 16px;
-      line-height: 1.4;
-      color: $muted;
-
-      &:last-of-type {
-        margin-bottom: 36px;
-      }
-
-      @include mobile {
-        line-height: 1.5;
-      }
-    }
-  }
-
-  .about-team__inner {
-    position: relative;
-    z-index: 5;
-    max-width: 700px;
-    margin-inline: auto;
-  }
-
-  .about-team__title {
-    @include section-heading;
-
-    margin-bottom: 20px;
-  }
-
-  /* ---- Better together -------------------------------------------------------- */
-  .about-together {
-    @include block(1280px);
-
-    margin-top: 60px;
-    margin-bottom: 201px;
 
     @include tablet {
-      margin-top: 30px;
-      margin-bottom: 61px;
+      padding: 56px 40px;
     }
 
     @include mobile {
-      margin-top: 40px;
-      margin-bottom: 41px;
-    }
-
-    p {
-      margin: 0 0 16px;
-      font-size: 16px;
-      line-height: 1.4;
-      color: $muted;
-
-      &:last-of-type {
-        margin-bottom: 31px;
-
-        @include tablet {
-          margin-bottom: 21px;
-        }
-      }
-
-      @include mobile {
-        line-height: 1.5;
-      }
+      padding: 40px 20px 20px;
+      border-radius: $radius;
     }
   }
 
-  .about-together__copy {
-    justify-content: center;
-    width: 40%;
-    min-height: 475px;
-    padding-right: 55px;
+  .about-values__head {
+    max-width: 640px;
+    margin-bottom: 48px;
+
+    @include mobile {
+      margin-bottom: 32px;
+    }
+  }
+
+  .about-values__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
     @include tablet {
-      width: 50%;
-      min-height: 300px;
-      padding-right: 30px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @include mobile {
-      justify-content: flex-start;
-      width: 100%;
-      min-height: 0;
-      margin-bottom: 30px;
-      padding-right: 0;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
     }
   }
 
-  .about-together__title {
-    @include section-heading;
+  .about-value {
+    margin: 0;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: $radius;
+    background-color: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.3s, border-color 0.3s, transform 0.3s $ease;
 
-    margin-bottom: calc(5% + 15px);
-
-    @include tablet {
-      margin-bottom: 25px;
+    &:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      background-color: rgba(255, 255, 255, 0.08);
+      transform: translateY(-4px);
     }
+
+    @include mobile {
+      padding: 22px 20px;
+    }
+  }
+
+  .about-value__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 40px;
 
     @include mobile {
       margin-bottom: 20px;
     }
   }
 
-  .about-together__photo {
-    width: 60%;
-    border-radius: 4px;
-    background: url('/wp-content/uploads/2025/07/71994a_f1d418e7301746b6900425f4ba66e526mv2.png') center / cover
-      no-repeat;
+  .about-value__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: $accent;
+    box-shadow: 0 8px 20px rgba($accent, 0.4);
+    color: #fff;
+  }
+
+  .about-value__number {
+    font-family: var(--rc-font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .about-value__title {
+    margin: 0;
+    font-family: var(--rc-font-heading);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-transform: none;
+    color: #fff;
+  }
+
+  .about-value__text {
+    margin: 10px 0 0;
+    font-family: var(--rc-font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  /* ---- Team and Better together ----------------------------------------------------- */
+  .about-people {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
 
     @include tablet {
-      width: 50%;
-      background-image: url('/wp-content/uploads/2023/03/campaign-creators-gMsnXqILjp4-unsplash.jpg');
+      grid-template-columns: minmax(0, 1fr);
     }
 
     @include mobile {
-      width: 100%;
-      height: 35vh;
+      gap: 16px;
     }
+  }
+
+  .about-card-title {
+    margin: 0 0 16px;
+    font-family: var(--rc-font-heading);
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: $navy;
+
+    &--light {
+      color: #fff;
+    }
+  }
+
+  .about-card-text {
+    max-width: 520px;
+    margin: 0;
+    font-family: var(--rc-font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    color: $copy;
+
+    + .about-card-text {
+      margin-top: 12px;
+    }
+
+    &--light {
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+
+  .about-button {
+    @include button;
+    margin-top: auto;
+
+    &::after {
+      content: '\2192';
+      transition: transform 0.25s $ease;
+    }
+
+    &:hover::after {
+      transform: translateX(3px);
+    }
+
+    &--light {
+      @include button(light);
+    }
+  }
+
+  // Both cards stand as tall as each other with the button at the bottom; the gap
+  // above it is the last paragraph's margin.
+  .about-team,
+  .about-together__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    .about-card-text:last-of-type {
+      margin-bottom: 32px;
+    }
+  }
+
+  .about-team {
+    position: relative;
+    padding: 56px;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background:
+      radial-gradient(70% 60% at 100% 100%, rgba($accent, 0.1), transparent 70%),
+      $surface;
+    overflow: hidden;
+    isolation: isolate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba($navy, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba($navy, 0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 60% 70% at 100% 100%, #000 10%, transparent 70%);
+    }
+
+    @include tablet {
+      padding: 44px 40px;
+    }
+
+    @include mobile {
+      padding: 32px 22px;
+      border-radius: $radius;
+    }
+  }
+
+  .about-together {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 520px;
+    border-radius: $radius-lg;
+    background-color: $navy;
+    overflow: hidden;
+    isolation: isolate;
+
+    // Darkens the lower part of the photo so the text reads.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba($navy, 0.12) 0%,
+        rgba($navy, 0.8) 45%,
+        rgba($navy, 0.97) 100%
+      );
+    }
+
+    @include tablet {
+      min-height: 540px;
+    }
+
+    // Phones: the text fills the card, so the photo shows in the space above it.
+    @include mobile {
+      min-height: 0;
+      border-radius: $radius;
+    }
+  }
+
+  .about-together__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-together__body {
+    width: 100%;
+    padding: 56px;
+
+    @include tablet {
+      padding: 44px 40px;
+    }
+
+    @include mobile {
+      padding: 200px 22px 28px;
+    }
+  }
+}
+
+@keyframes about-rail-fill {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes about-dot-on {
+  to {
+    background-color: $accent;
+    box-shadow:
+      0 0 0 5px #fff,
+      0 0 0 9px rgba($accent, 0.15);
   }
 }

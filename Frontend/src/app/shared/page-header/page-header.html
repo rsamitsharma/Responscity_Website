@@ -5,29 +5,25 @@
     </a>
 </ng-template>
 
-<ng-template #support>
-    <div class="support flex-column align-items-start">
-        <span class="support__badge d-inline-flex align-items-center">
-            Client Support <i class="fas fa-arrow-right" aria-hidden="true"></i>
-        </span>
-        <a class="support__phone" [href]="phone.href">{{ phone.label }}</a>
-    </div>
-</ng-template>
-
-<!-- Desktop: fixed to the top; the spacer below holds its place in the page -->
-<header class="desktop-header">
-    <div class="desktop-header__bar d-flex">
-        <div class="bar-col w-logo d-flex align-items-center">
-            <ng-container [ngTemplateOutlet]="brand" />
-        </div>
-        <nav class="bar-col w-nav d-flex align-items-center justify-content-center" aria-label="Menu">
+<!-- Desktop: floating bar fixed to the top; the spacer below holds its place in the page -->
+<header class="desktop-header" [class.is-glass]="glass()" [class.is-scrolled]="scrolled()" [class.is-hidden]="hidden()">
+    <div class="desktop-header__bar">
+        <ng-container [ngTemplateOutlet]="brand" />
+        <nav aria-label="Menu">
             <ul class="site-nav d-flex list-unstyled m-0 p-0">
                 @for (link of desktopLinks; track link.url) {
                     @if (link.megaMenu; as menu) {
                         <li class="site-nav__item site-nav__item--mega" (mouseenter)="megaMenu.open(menu)"
                             (mouseleave)="megaMenu.scheduleClose()">
-                            <a class="site-nav__link d-block" [href]="link.url" [class.is-active]="isCurrent(link)"
-                                [attr.aria-current]="isCurrent(link) ? 'page' : null">{{ link.label }}</a>
+                            <a class="site-nav__link d-flex align-items-center" [href]="link.url" [class.is-active]="isCurrent(link)"
+                                [class.is-open]="megaMenu.active() === menu"
+                                [attr.aria-current]="isCurrent(link) ? 'page' : null">
+                                {{ link.label }}
+                                <svg class="site-nav__caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                                    <path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
                         </li>
                     } @else {
                         <li class="site-nav__item">
@@ -38,26 +34,30 @@
                 }
             </ul>
         </nav>
-        <div class="bar-col w-actions d-flex align-items-center justify-content-end">
-            <ng-container [ngTemplateOutlet]="support" />
-            <a class="btn btn-primary" href="/contact/">Contact Us</a>
+        <div class="actions d-flex align-items-center justify-content-end">
+            <a class="contact d-flex align-items-center" href="/#contact">
+                Contact us
+                <span class="contact__arrow d-grid" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </span>
+            </a>
         </div>
     </div>
 </header>
 <div class="desktop-header-spacer" aria-hidden="true"></div>
 
-<!-- Tablet and phone: sticky bar with the burger drawer -->
-<header class="mobile-header">
-    <div class="mobile-header__bar d-flex">
-        <div class="bar-col mobile-header__brand d-flex align-items-center">
-            <ng-container [ngTemplateOutlet]="brand" />
-        </div>
-        <div class="bar-col mobile-header__actions d-flex align-items-center justify-content-end">
-            <ng-container [ngTemplateOutlet]="support" />
-            <a class="btn btn-primary mobile-header__contact" href="/contact/">Contact Us</a>
-            <button class="burger d-flex" type="button" aria-label="Menu Toggle" aria-controls="site-drawer"
+<!-- Tablet and phone: sticky floating bar with the burger drawer -->
+<header class="mobile-header" [class.is-glass]="glass()" [class.is-hidden]="hidden()">
+    <div class="mobile-header__bar d-flex align-items-center justify-content-between">
+        <ng-container [ngTemplateOutlet]="brand" />
+        <div class="mobile-header__actions d-flex align-items-center">
+            <a class="contact mobile-header__contact" href="/#contact">Contact us</a>
+            <button class="burger d-grid" type="button" aria-label="Menu Toggle" aria-controls="site-drawer"
                 [attr.aria-expanded]="drawerOpen()" (click)="toggleDrawer()">
-                <i [class]="drawerOpen() ? 'eicon-close' : 'eicon-menu-bar'" aria-hidden="true"></i>
+                <span class="burger__lines" [class.is-open]="drawerOpen()" aria-hidden="true"><span></span></span>
             </button>
         </div>
     </div>

@@ -1,6 +1,7 @@
 /* The body of a blog post (the DHI post, the flood-management post): text
-   blocks, sub-headings, a full-width image and a pull quote. The post header
-   and "See More" row come from the case-study layout component.
+   blocks, sub-headings, an image and a pull quote, in one reading column. The
+   post header and "More case studies" row come from the case-study layout
+   component.
 
    Include it inside the page's root class:
 
@@ -19,109 +20,160 @@
     box-sizing: border-box;
   }
 
-  /* ---- Post body ---------------------------------------------------------------------- */
-  // Content up to 1280px, with 30px gutters (the phone gutter on phones).
+  // One column at a comfortable reading width.
   .post-body {
     display: flow-root;
-    max-width: calc(1280px + 60px);
-    margin: 0 auto 100px;
-    padding-inline: 30px;
+    max-width: 760px;
+    margin: 96px auto 0;
 
     @include tablet {
-      margin-bottom: 60px;
+      margin-top: 72px;
     }
 
     @include mobile {
-      margin-bottom: 40px;
-      padding-inline: $phone-gutter;
+      margin-top: 56px;
     }
   }
 
   .post-body__text {
     display: flow-root;
-    margin-bottom: 20px;
-
-    @include mobile {
-      margin-bottom: 15px;
-    }
-
-    &:last-child {
-      margin-bottom: 0;
-    }
 
     p {
-      margin: 0 0 20px;
-      font-size: 20px;
-      line-height: 1.5;
-      color: $muted;
+      margin: 0 0 24px;
+      font-family: var(--rc-font-body);
+      font-size: 18px;
+      line-height: 1.8;
+      color: $copy;
+
+      @include mobile {
+        margin-bottom: 20px;
+        font-size: 17px;
+        line-height: 1.75;
+      }
     }
 
-    // This block ends with an empty line.
-    &--gap p:last-child {
-      margin-bottom: calc(1lh + 40px);
+    strong {
+      font-weight: 600;
+      color: $navy;
     }
   }
 
-  // A sub-heading between blocks (30 / 24 / 20px).
-  .post-body__title {
-    margin: 0 0 20px;
-    font-family: var(--rc-font-heading);
-    font-size: 30px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: normal;
-    color: $heading;
-
-    @include tablet {
-      font-size: 24px;
-      line-height: 1.1;
-    }
+  // The opening paragraph reads as a lead.
+  .post-body > .post-body__text:first-child p:first-child {
+    font-size: 21px;
+    line-height: 1.65;
+    color: $navy;
 
     @include mobile {
-      margin-bottom: 15px;
-      font-size: 20px;
+      font-size: 19px;
+    }
+  }
+
+  // A sub-heading between blocks.
+  .post-body__title {
+    margin: 48px 0 16px;
+    font-family: var(--rc-font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    color: $navy;
+
+    @include mobile {
+      margin-top: 40px;
+      font-size: 23px;
     }
   }
 
   .post-body__image {
-    margin-bottom: 40px;
-    border-radius: 4px;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 40px 0 48px;
+    border-radius: $radius-lg;
+    box-shadow: $shadow;
 
     @include mobile {
-      margin-bottom: 30px;
+      margin: 32px 0 36px;
+      border-radius: $radius;
     }
   }
 
+  // Pull quote: a soft panel with a quote mark and a share link.
   .post-quote {
-    margin: 0 0 40px;
-    padding: 8%;
-    background-color: $accent-soft;
+    position: relative;
+    margin: 24px 0 48px;
+    padding: 44px 48px 36px;
+    border: 1px solid $line;
+    border-radius: $radius-lg;
+    background:
+      radial-gradient(60% 70% at 100% 0%, rgba($accent, 0.1), transparent 70%),
+      $surface;
+    overflow: hidden;
+    isolation: isolate;
+
+    // Faint grid lines in the top-right corner.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba($navy, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba($navy, 0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 50% 70% at 100% 0%, #000 10%, transparent 70%);
+    }
 
     @include mobile {
-      margin-bottom: 30px;
-      padding: 30px 20px;
+      margin-bottom: 36px;
+      padding: 32px 22px 26px;
+      border-radius: $radius;
+    }
+  }
+
+  .post-quote__mark {
+    display: block;
+    margin-bottom: 16px;
+    color: $accent;
+
+    @include mobile {
+      width: 30px;
+      height: 30px;
     }
   }
 
   .post-quote__text {
     margin: 0;
-    font-size: 30px;
-    line-height: 1.4;
-    color: $heading;
-
-    @include tablet {
-      font-size: 22px;
-    }
-
-    @include mobile {
-      font-size: 18px;
-    }
+    font-family: var(--rc-font-heading);
+    font-size: clamp(21px, 2.2vw, 26px);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    color: $navy;
   }
 
-  .post-quote__tweet {
-    width: 20px;
-    margin: 20px auto 0;
-    font-size: 20px;
-    color: $ink;
+  .post-quote__share {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 9px 16px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background-color: #fff;
+    font-family: var(--rc-font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: $navy;
+    text-decoration: none;
+    transition: border-color 0.25s, color 0.25s;
+
+    &:hover {
+      border-color: $accent;
+      color: $accent;
+    }
   }
 }

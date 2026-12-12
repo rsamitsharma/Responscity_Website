@@ -1,10 +1,12 @@
+<p class="label">Trusted by governments, smart cities and global organisations</p>
+
 <div class="viewport">
     <div class="track d-flex align-items-center">
         @for (copy of loops; track $index) {
             @for (logo of logos; track logo.src) {
                 <figure class="logo" [attr.aria-hidden]="copy || null">
-                    <img [src]="'/wp-content/uploads/2025/07/' + logo.src" [width]="logo.width"
-                        [height]="logo.height" [alt]="copy ? '' : logo.alt">
+                    <img [src]="'/wp-content/uploads/2025/07/' + logo.src" [width]="logo.width" [height]="logo.height"
+                        [style.--h]="logo.shown + 'px'" [alt]="copy ? '' : logo.alt" loading="lazy">
                 </figure>
             }
         }

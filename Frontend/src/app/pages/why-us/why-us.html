@@ -8,142 +8,163 @@
         </div>
         <div id="main" role="main" class="vamtam-main layout-full">
             <article class="why-page">
-                <!-- Page intro -->
-                <header class="why-intro text-center">
-                    <div class="why-intro__badge d-table mx-auto rounded">
-                        <span class="text-uppercase fw-semibold">Why us</span>
-                    </div>
-                </header>
+                <div class="why-inner">
+                    <!-- Page intro and the office photo, with the Clutch badge on its corner -->
+                    <header class="why-intro" appReveal="fadeInUp">
+                        <p class="why-eyebrow">Why us</p>
+                        <h1 class="why-title">Built for Cities. Trusted by Governments.</h1>
+                        <p class="why-lead">Everyone has a story. Here is ours.</p>
+                    </header>
 
-                <section class="why-hero text-center">
-                    <h1 class="why-hero__title fw-semibold" appReveal="fadeIn" revealSlow>
-                        Built for Cities. Trusted by Governments.
-                    </h1>
-                    <p class="why-hero__lead" appReveal="fadeIn" [revealDelay]="300" revealSlow>
-                        Everyone has a story. Here is ours.
-                    </p>
-                </section>
+                    <figure class="why-hero" appReveal="fadeInUp" [revealDelay]="100">
+                        <img class="why-hero__photo" src="/wp-content/uploads/2025/07/New2-1.png" width="1663"
+                            height="920" fetchpriority="high" decoding="async" alt="">
+                        <figcaption class="why-hero__badge">
+                            <app-clutch-rating />
+                        </figcaption>
+                    </figure>
 
-                <div class="why-band" role="presentation"></div>
-
-                <section class="why-statement">
-                    <p>
-                        With a deep commitment to public service innovation, Responscity combines cutting-edge
-                        technology
-                        with a clear understanding of urban challenges. Backed by years of field-tested expertise, a
-                        modular product suite, and responsive support, we empower governments to act faster, serve
-                        better,
-                        and build smarter cities—every single time.
-                    </p>
-                </section>
-
-                <div class="why-rule why-rule--first"></div>
-
-                <!-- People, purpose, process -->
-                <section class="why-pillars d-flex flex-wrap">
-                    @for (pillar of pillars; track pillar.title) {
-                    <div class="why-pillar">
-                        <h4 class="why-pillar__title">{{ pillar.title }}</h4>
-                        <p class="why-pillar__text">{{ pillar.text }}</p>
-                    </div>
-                    }
-                </section>
-
-                <div class="why-rule why-rule--second"></div>
-
-                <!-- How we do it -->
-                <section class="why-how d-flex flex-wrap">
-                    <div class="why-how__copy">
-                        <h2 class="why-how__title">How we do it</h2>
-                        <p>
-                            At Responscity, we start by understanding the unique needs and challenges of each city
-                            through
-                            in-depth consultation and stakeholder engagement. We then co-create tailored
-                            solutions—combining
-                            modular technology with practical governance insight. Our in-house teams build and integrate
-                            scalable systems that work seamlessly with existing infrastructure.
+                    <!-- Our story: one statement, then people, purpose and process -->
+                    <section class="why-section" aria-labelledby="why-story-title">
+                        <p id="why-story-title" class="why-eyebrow" appReveal="fadeInUp">Our story</p>
+                        <p class="why-story" appReveal="fadeInUp">
+                            With a deep commitment to public service innovation, Responscity combines cutting-edge
+                            technology with a clear understanding of urban challenges. Backed by years of field-tested
+                            expertise, a modular product suite, and responsive support, we empower governments to
+                            <span class="why-story__accent">act faster, serve better, and build smarter cities</span>—every
+                            single time.
                         </p>
-                        <p>
-                            With structured deployments, hands-on training, and continuous support, we ensure smooth
-                            adoption. Post-launch, we actively monitor impact, gather feedback, and refine solutions to
-                            keep
-                            your city agile, efficient, and future-ready.
-                        </p>
-                        <div><a class="why-link" href="/solutions/">Explore our services</a></div>
-                    </div>
-                    <div class="why-how__photo"></div>
-                </section>
 
-                <!-- Our impact banner -->
-                <section class="why-impact">
-                    <div class="why-impact__panel">
-                        <div class="why-impact__body">
-                            <div class="why-impact__badge">Our impact</div>
-                            <h2 class="why-impact__title">
+                        <ul class="why-pillars">
+                            @for (pillar of pillars; track pillar.title; let i = $index) {
+                                <li class="why-pillar" appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <span class="why-pillar__top">
+                                        <span class="why-pillar__icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+                                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                @for (d of pillar.icon; track $index) {
+                                                    <path [attr.d]="d" />
+                                                }
+                                            </svg>
+                                        </span>
+                                        <span class="why-pillar__number" aria-hidden="true">0{{ i + 1 }}</span>
+                                    </span>
+                                    <h3 class="why-pillar__title">{{ pillar.title }}</h3>
+                                    <p class="why-pillar__text">{{ pillar.text }}</p>
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- How we do it -->
+                    <section class="why-section why-how" aria-labelledby="why-how-title">
+                        <div class="why-how__copy" appReveal="fadeInUp">
+                            <p class="why-eyebrow">Our approach</p>
+                            <h2 id="why-how-title" class="why-heading">How we do it</h2>
+                            <p class="why-text">
+                                At Responscity, we start by understanding the unique needs and challenges of each city
+                                through in-depth consultation and stakeholder engagement. We then co-create tailored
+                                solutions—combining modular technology with practical governance insight. Our in-house
+                                teams build and integrate scalable systems that work seamlessly with existing
+                                infrastructure.
+                            </p>
+                            <p class="why-text">
+                                With structured deployments, hands-on training, and continuous support, we ensure smooth
+                                adoption. Post-launch, we actively monitor impact, gather feedback, and refine solutions
+                                to keep your city agile, efficient, and future-ready.
+                            </p>
+                            <a class="why-link" href="/solutions/">Explore our services</a>
+                        </div>
+                        <figure class="why-how__photo" appReveal="fadeInUp" [revealDelay]="150">
+                            <img src="/wp-content/uploads/2025/07/71994a_8e7fc45fdf524b28b1b0126bf05c68c9mv2.png"
+                                width="1663" height="920" loading="lazy" decoding="async" alt="">
+                        </figure>
+                    </section>
+
+                    <!-- Our impact, with the key numbers along the bottom -->
+                    <section class="why-section why-impact" aria-labelledby="why-impact-title">
+                        <div class="why-impact__head" appReveal="fadeInUp">
+                            <p class="why-eyebrow why-eyebrow--light">Our impact</p>
+                            <h2 id="why-impact-title" class="why-impact__title">
                                 Empowering you to streamline operations, reduce civic inefficiencies, and unlock new
                                 avenues for sustainable revenue growth.
                             </h2>
-                            <a class="btn btn-pale" href="#form">Schedule a Free Consultation</a>
+                            <a class="why-button" href="/#contact">Schedule a free consultation</a>
                         </div>
-                    </div>
-                </section>
 
-                <!-- Clutch rating and key numbers (hidden on phones) -->
-                <section class="why-stats d-none d-md-flex flex-wrap">
-                    <app-clutch-rating class="why-clutch" />
-
-                    @for (stat of stats; track stat.value) {
-                    <div class="why-stat">
-                        <div class="d-flex">
-                            <div class="why-stat__value"><span>{{ stat.value }}</span></div>
-                            @if (stat.unit) {
-                            <div class="why-stat__unit"><span>{{ stat.unit }}</span></div>
+                        <dl class="why-stats" appReveal="fadeInUp" [revealDelay]="150">
+                            @for (stat of stats; track stat.label) {
+                                <div class="why-stat">
+                                    <dt>{{ stat.label }}</dt>
+                                    @if (stat.count) {
+                                        <dd [appCountUp]="stat.value">{{ stat.value }}</dd>
+                                    } @else {
+                                        <dd>{{ stat.value }}</dd>
+                                    }
+                                </div>
                             }
+                        </dl>
+                    </section>
+
+                    <!-- Executive management -->
+                    <section class="why-section" aria-labelledby="why-team-title">
+                        <header class="why-section__head" appReveal="fadeInUp">
+                            <div>
+                                <p class="why-eyebrow">Leadership</p>
+                                <h2 id="why-team-title" class="why-heading">Executive management</h2>
+                            </div>
+                            <a class="why-link" href="/team/">Explore our team</a>
+                        </header>
+
+                        <ul class="why-leaders">
+                            @for (leader of leaders; track leader.name; let i = $index) {
+                                <li appReveal="fadeInUp" [revealDelay]="i * 100">
+                                    <a class="why-leader" [href]="leader.href">
+                                        <div class="why-leader__photo">
+                                            <img [src]="'/wp-content/uploads/2025/07/' + leader.photo"
+                                                [width]="leader.width" height="841" loading="lazy" decoding="async"
+                                                alt="">
+                                        </div>
+                                        <div class="why-leader__body">
+                                            <div>
+                                                <h3 class="why-leader__name">{{ leader.name }}</h3>
+                                                <span class="why-leader__role">{{ leader.role }}</span>
+                                            </div>
+                                            <span class="why-leader__arrow" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                    stroke-linejoin="round">
+                                                    <path d="M7 17 17 7M8 7h9v9" />
+                                                </svg>
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </section>
+
+                    <!-- Partners -->
+                    <section class="why-section why-partners" aria-labelledby="why-partners-title">
+                        <div class="why-partners__intro" appReveal="fadeInUp">
+                            <p class="why-eyebrow">Partners</p>
+                            <h2 id="why-partners-title" class="why-heading">Recognized by the best</h2>
+                            <p class="why-text">
+                                We work with these industry leaders to bring you the best in technology.
+                            </p>
                         </div>
-                        <p class="why-stat__label">{{ stat.label }}</p>
-                    </div>
-                    }
-                </section>
 
-                <!-- Executive management -->
-                <section class="why-team">
-                    <h2 class="why-team__title">Executive Management</h2>
-                    <div class="why-team__link"><a class="why-link" href="/team/">Explore our team</a></div>
-
-                    <div class="why-team__row" role="list">
-                        @for (leader of leaders; track leader.name; let first = $first, last = $last) {
-                        <article class="why-leader d-flex flex-column overflow-hidden text-center" role="listitem">
-                            <a class="why-leader__photo" [href]="leader.href" tabindex="-1">
-                                <img class="d-block w-100 h-auto" [src]="'/wp-content/uploads/2025/07/' + leader.photo"
-                                    [width]="leader.width" height="841" alt=""
-                                    [attr.fetchpriority]="first ? 'high' : null" [attr.loading]="last ? 'lazy' : null">
-                            </a>
-                            <h5 class="why-leader__name"><a [href]="leader.href">{{ leader.name }}</a></h5>
-                            <p class="why-leader__role">{{ leader.role }}</p>
-                        </article>
-                        }
-                    </div>
-                </section>
-
-                <!-- Partners -->
-                <section class="why-partners d-flex flex-wrap overflow-hidden">
-                    <div class="why-partners__intro d-flex flex-column justify-content-center">
-                        <div class="why-partners__badge">Partners</div>
-                        <h2 class="why-partners__title">Recognized by the best</h2>
-                        <p>We work with these industry leaders to bring you the best in technology.</p>
-                    </div>
-
-                    @for (column of logoColumns; track column.modifier) {
-                    <div class="why-logos" [class]="'why-logos--' + column.modifier">
-                        @for (logo of column.logos; track logo.name) {
-                        <div class="why-logo" [class]="'why-logo--' + logo.modifier" [appReveal]="logo.animation"
-                            [revealDelay]="logo.delay ?? 0" revealEverywhere>
-                            <img [src]="logo.src" [width]="logo.width" [height]="logo.height" [alt]="logo.name">
-                        </div>
-                        }
-                    </div>
-                    }
-                </section>
+                        <ul class="why-logos">
+                            @for (logo of logos; track logo.name; let i = $index) {
+                                <li class="why-logo" appReveal="fadeIn" [revealDelay]="(i % 4) * 80">
+                                    <img [src]="logo.src" [width]="logo.width" [height]="logo.height"
+                                        [style.height.px]="logo.size" loading="lazy" decoding="async" [alt]="logo.name">
+                                </li>
+                            }
+                        </ul>
+                    </section>
+                </div>
             </article>
         </div>
     </div>
