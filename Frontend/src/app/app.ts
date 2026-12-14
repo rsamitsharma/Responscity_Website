@@ -2,6 +2,7 @@ import { Component, HostListener, inject } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
 import { Router, RouterOutlet, Scroll } from '@angular/router';
 import { MegaMenu } from './shared/mega-menu/mega-menu';
+import { VisitorCount } from './shared/visitor-count';
 
 @Component({
   selector: 'app-root',
@@ -14,6 +15,9 @@ export class App {
   private readonly scroller = inject(ViewportScroller);
 
   constructor() {
+    // Count this visit (once a day per browser) and load the footer's visitor total.
+    inject(VisitorCount).start();
+
     // Anchor links such as "Contact us" (/#contact) jump across a whole page.
     // - The router ignores CSS scroll-margin, so give it the same 100px the
     //   .anchor elements use: the section stops clear of the fixed header.
