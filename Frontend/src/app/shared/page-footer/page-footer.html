@@ -90,6 +90,15 @@
 
     <div class="footer-bottom">
         <p class="footer-legal">© {{ year }} Responscity Systems (P.) Ltd. All rights reserved.</p>
+        @let total = visitors();
+        @if (total !== null) {
+            <p class="footer-visitors">
+                <span class="footer-visitors__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                </span>
+                <span><strong>{{ total | number }}</strong> {{ total === 1 ? 'visitor' : 'visitors' }}</span>
+            </p>
+        }
         <button class="footer-totop" type="button" (click)="toTop()">
             Back to top
             <span class="footer-totop__icon" aria-hidden="true">

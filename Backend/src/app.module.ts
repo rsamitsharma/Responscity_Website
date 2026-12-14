@@ -3,9 +3,10 @@ import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ContactModule } from './contact/contact.module';
+import { VisitorsModule } from './visitors/visitors.module';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), ContactModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), ContactModule, VisitorsModule],
   controllers: [AppController],
   providers: [AppService],
 })

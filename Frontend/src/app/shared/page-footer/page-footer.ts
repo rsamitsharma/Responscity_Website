@@ -1,6 +1,8 @@
+import { DecimalPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { isCurrentPage } from '../is-current-page';
+import { VisitorCount } from '../visitor-count';
 
 interface FooterLink {
   label: string;
@@ -23,6 +25,7 @@ interface Social {
 // Site footer, hosted on the `<div data-elementor-id="1273">` each page template has.
 @Component({
   selector: 'div[data-elementor-id="1273"]',
+  imports: [DecimalPipe],
   templateUrl: './page-footer.html',
   styleUrl: './page-footer.scss',
 })
@@ -30,6 +33,9 @@ export class PageFooter {
   private readonly url = inject(Router).url;
 
   protected readonly year = new Date().getFullYear();
+
+  // Total website visits; hidden until loaded or if the API is unreachable.
+  protected readonly visitors = inject(VisitorCount).total;
 
   protected readonly email: FooterLink = { label: 'hello@responscity.com', url: 'mailto:hello@responscity.com' };
 
