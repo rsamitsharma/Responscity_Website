@@ -17,10 +17,20 @@ async function bootstrap() {
   app.use(json({ limit: '50mb' }));
   app.use(urlencoded({ extended: true, limit: '50mb' }));
 
-  // The Angular dev server is a different origin, so the browser preflights.
-  app.enableCors({
-    origin: (process.env.CORS_ORIGIN ?? 'http://localhost:4200').split(','),
-  });
+  // CORS: which websites may call this API from the browser. CORS_ORIGIN in .env
+  // lists them, comma-separated (local: http://localhost:4200; live:
+  // https://responscity.com,https://www.responscity.com). Unset: any website.
+  // One enableCors only: with two, the first answers every preflight (POST with
+  // JSON) and the second is never used.
+  const origins = (process.env.CORS_ORIGIN ?? '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  const corsOptions: CorsOptions = {
+    origin: origins.length ? origins : '*',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+  };
+  app.enableCors(corsOptions);
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -29,14 +39,6 @@ async function bootstrap() {
       transform: true,
     }),
   );
-
-  //CORS
-  const corsOptions: CorsOptions = {
-    origin: '*', // Replace with the actual origin(s) of your frontend app
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-    credentials: true,
-  };
-  app.enableCors(corsOptions);
 
   await app.listen(port);
 

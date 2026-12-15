@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import { API_BASE_URL } from './api';
+import { environment } from '../../environment/environment';
 
 interface VisitorTotal {
   total: number;
@@ -31,7 +31,7 @@ export class VisitorCount {
     const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local time
     const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
     const count = !local && !navigator.webdriver && read(COUNTED_KEY) !== today;
-    const url = `${API_BASE_URL}/visitors`;
+    const url = `${environment.url}/visitors`;
     const request = count ? this.http.post<VisitorTotal>(url, {}) : this.http.get<VisitorTotal>(url);
 
     request.subscribe({

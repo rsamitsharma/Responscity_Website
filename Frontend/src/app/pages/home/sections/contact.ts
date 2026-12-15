@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { API_BASE_URL } from '../../../shared/api';
+import { environment } from '../../../../environment/environment';
 import { Reveal } from '../../../shared/reveal';
 
 interface ContactResponse {
@@ -106,7 +106,7 @@ export class ContactSection {
     this.busy.set(true);
     this.result.set(null);
     try {
-      const res = await firstValueFrom(this.http.post<ContactResponse>(`${API_BASE_URL}/contact`, payload));
+      const res = await firstValueFrom(this.http.post<ContactResponse>(`${environment.url}/contact`, payload));
       form.reset();
       this.result.set({ ok: true, text: res.message });
     } catch {
