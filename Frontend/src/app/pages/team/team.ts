@@ -22,7 +22,7 @@ interface Group {
   members: Member[];
 }
 
-const UPLOADS = '/wp-content/uploads/';
+const UPLOADS = 'wp-content/uploads/';
 
 /** The Team page: intro, leadership and the wider team. */
 @Component({

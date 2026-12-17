@@ -14,7 +14,7 @@ body {--vamtam-body-link-regular:#242627;
 --vamtam-btn-hover-bg-color:#242627;
 --vamtam-btn-border-radius:4px 4px 4px 4px;
 --vamtam-site-max-width:1280px;
---vamtam-loading-animation:url('/wp-content/themes/tecnologia/vamtam/assets/images/loader-ring.gif');
+--vamtam-loading-animation:url('../wp-content/themes/tecnologia/vamtam/assets/images/loader-ring.gif');
 }
 
 /* ---- classic-theme-styles-inline-css ---- */

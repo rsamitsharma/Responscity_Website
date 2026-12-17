@@ -11,7 +11,7 @@ interface Service {
   title: string;
   text: string;
   url: string;
-  /** A line icon in /images/home/, drawn in the accent colour. */
+  /** A line icon in images/home/, drawn in the accent colour. */
   icon: string;
   /** The case study or article about a project built on it, if there is one. */
   caseStudy?: string;
@@ -162,32 +162,32 @@ export class Solutions extends ElementorPage {
         {
           title: 'Digital House Identification (DHI)',
           text: 'Assigns unique QR/NFC codes to every property for accurate service delivery and digital record keeping.',
-          icon: '/images/solutions/dhi.svg',
+          icon: 'images/solutions/dhi.svg',
         },
         {
           title: 'Waste Management',
           text: 'Monitors sanitation routes, bin pickup and cleaning schedules to ensure a cleaner, more efficient city.',
-          icon: '/images/solutions/waste-management.svg',
+          icon: 'images/solutions/waste-management.svg',
         },
         {
           title: 'Tax & Revenue',
           text: 'Automates property tax calculations, billing cycles and revenue reporting for better fiscal transparency.',
-          icon: '/images/solutions/tax-revenue.svg',
+          icon: 'images/solutions/tax-revenue.svg',
         },
         {
           title: 'Citizen Connect',
           text: 'Empowers residents with mobile and web-based access to complaints, updates and local services.',
-          icon: '/images/solutions/citizen-connect.svg',
+          icon: 'images/solutions/citizen-connect.svg',
         },
         {
           title: 'Complaint Management',
           text: 'Streamlines raising, tracking and resolving complaints through a centralized dashboard.',
-          icon: '/images/solutions/complaint-management.svg',
+          icon: 'images/solutions/complaint-management.svg',
         },
         {
           title: 'Smart Addressing System',
           text: 'Generates geo-tagged digital addresses to simplify navigation, service delivery and verification.',
-          icon: '/images/solutions/smart-addressing.svg',
+          icon: 'images/solutions/smart-addressing.svg',
         },
       ],
     },
@@ -198,27 +198,27 @@ export class Solutions extends ElementorPage {
         {
           title: 'Early Warning System (EWS)',
           text: 'Uses IoT sensors to monitor water levels and trigger alerts and sirens in real time.',
-          icon: '/images/solutions/early-warning.svg',
+          icon: 'images/solutions/early-warning.svg',
         },
         {
           title: 'Emergency Alert System',
           text: 'Sends critical SMS alerts and audio notifications to residents and authorities during emergencies.',
-          icon: '/images/solutions/emergency-alert.svg',
+          icon: 'images/solutions/emergency-alert.svg',
         },
         {
           title: 'Barrier Control Module',
           text: 'Automates boom barriers to restrict access to high-risk flood zones.',
-          icon: '/images/solutions/barrier-control.svg',
+          icon: 'images/solutions/barrier-control.svg',
         },
         {
           title: 'Incident Command Center',
           text: 'A real-time dashboard for monitoring, coordination and decision-making during disasters.',
-          icon: '/images/solutions/incident-command.svg',
+          icon: 'images/solutions/incident-command.svg',
         },
         {
           title: 'Sensor Management',
           text: 'Manages field-deployed IoT devices for predictive analytics and maintenance alerts.',
-          icon: '/images/solutions/sensor-management.svg',
+          icon: 'images/solutions/sensor-management.svg',
         },
       ],
     },
@@ -229,32 +229,32 @@ export class Solutions extends ElementorPage {
         {
           title: 'E-Auction Module',
           text: 'Lets government bodies list, bid on and close auctions online with complete transparency.',
-          icon: '/images/e-governance/e-auction.svg',
+          icon: 'images/e-governance/e-auction.svg',
         },
         {
           title: 'Pension Management',
           text: 'Digitizes pension distribution, verification and compliance for retired government staff.',
-          icon: '/images/solutions/pension-management.svg',
+          icon: 'images/solutions/pension-management.svg',
         },
         {
           title: 'Accounts & Finance',
           text: 'Tracks income, expenditure and service-based billing with real-time reporting.',
-          icon: '/images/e-governance/accounts-finance.svg',
+          icon: 'images/e-governance/accounts-finance.svg',
         },
         {
           title: 'Public Grievance Redressal',
           text: 'Lets citizens lodge and follow grievances, improving response times and satisfaction.',
-          icon: '/images/e-governance/grievance-management.svg',
+          icon: 'images/e-governance/grievance-management.svg',
         },
         {
           title: 'Broadcast Communication (DHI Connect)',
           text: 'Distributes verified messages and service updates to citizens by SMS, app or email.',
-          icon: '/images/solutions/broadcast-communication.svg',
+          icon: 'images/solutions/broadcast-communication.svg',
         },
         {
           title: 'Utility Billing',
           text: 'Automates the generation and dispatch of bills for water, sanitation or power utilities.',
-          icon: '/images/solutions/utility-billing.svg',
+          icon: 'images/solutions/utility-billing.svg',
         },
       ],
     },

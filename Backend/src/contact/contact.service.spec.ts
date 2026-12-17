@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
 import Mail from 'nodemailer/lib/mailer';
@@ -70,7 +69,9 @@ describe('ContactService', () => {
             'social-x',
         ]);
         for (const attachment of options.attachments ?? []) {
-            expect(existsSync(String(attachment.path))).toBe(true);
+            expect(attachment.contentType).toBe('image/png');
+            expect(Buffer.isBuffer(attachment.content)).toBe(true);
+            expect((attachment.content as Buffer).length).toBeGreaterThan(0);
         }
     });
 

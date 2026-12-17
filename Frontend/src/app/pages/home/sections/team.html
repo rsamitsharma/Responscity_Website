@@ -11,7 +11,7 @@
         @for (person of people; track person.url; let i = $index) {
             <a class="person" [href]="person.url" appReveal="fadeInUp" [revealDelay]="i * 100">
                 <span class="photo d-block">
-                    <img [src]="'/wp-content/uploads/2025/07/' + person.photo" [width]="person.width" height="841"
+                    <img [src]="'wp-content/uploads/2025/07/' + person.photo" [width]="person.width" height="841"
                         alt="" loading="lazy">
                 </span>
                 <span class="name">{{ person.name }}</span>

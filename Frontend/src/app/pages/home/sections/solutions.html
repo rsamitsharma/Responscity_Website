@@ -25,7 +25,7 @@
         @for (card of cards; track card.url; let i = $index) {
             <li appReveal="fadeInUp" [revealDelay]="i * 80">
                 <a class="service" [href]="card.url">
-                    <span class="icon" [style.--icon]="'url(/images/home/' + card.icon + '.svg)'" aria-hidden="true"></span>
+                    <span class="icon" [style.--icon]="'url(images/home/' + card.icon + '.svg)'" aria-hidden="true"></span>
                     <span class="service-body">
                         <span class="service-title">
                             <span class="service-number">0{{ i + 1 }}</span>

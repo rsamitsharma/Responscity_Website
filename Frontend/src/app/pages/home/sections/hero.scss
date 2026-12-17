@@ -11,7 +11,7 @@
   background:
     linear-gradient(90deg, rgba($navy, 0.92) 0%, rgba($navy, 0.7) 45%, rgba($navy, 0.25) 100%),
     linear-gradient(180deg, rgba($navy, 0.2) 0%, rgba($navy, 0.1) 55%, rgba($navy, 0.95) 100%),
-    $navy url('/images/home/hero-city.jpg') center / cover no-repeat;
+    $navy url('../../../../../public/images/home/hero-city.jpg') center / cover no-repeat;
   color: #fff;
 
   // Faint city-grid lines, fading out towards the edges.

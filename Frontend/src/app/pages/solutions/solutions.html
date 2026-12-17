@@ -25,7 +25,7 @@
                     </header>
 
                     <figure class="sols-banner" appReveal="fadeInUp" [revealDelay]="100">
-                        <img src="/images/solutions/city-services.jpg" width="1920" height="1080" fetchpriority="high"
+                        <img src="images/solutions/city-services.jpg" width="1920" height="1080" fetchpriority="high"
                             decoding="async" alt="A city skyline at dusk, dotted with markers for its public services">
                     </figure>
 
@@ -74,7 +74,7 @@
                                     @for (service of sector.services; track service.url; let i = $index) {
                                         <li class="sols-card" appReveal="fadeInUp" [revealDelay]="i * 100">
                                             <span class="sols-card__icon" aria-hidden="true">
-                                                <span [style.--icon]="'url(/images/home/' + service.icon + '.svg)'"></span>
+                                                <span [style.--icon]="'url(images/home/' + service.icon + '.svg)'"></span>
                                             </span>
                                             <h4 class="sols-card__title">
                                                 <a class="sols-card__link" [href]="service.url">{{ service.title }}</a>
@@ -171,7 +171,7 @@
                             </div>
                         </div>
                         <figure class="sol-split__photo" appReveal="fadeInUp" [revealDelay]="150">
-                            <img src="/images/solutions/office.jpg" width="1400" height="775" loading="lazy"
+                            <img src="images/solutions/office.jpg" width="1400" height="775" loading="lazy"
                                 decoding="async" alt="People at work in a bright, modern office">
                         </figure>
                     </section>

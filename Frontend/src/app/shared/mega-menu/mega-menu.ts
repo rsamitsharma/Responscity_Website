@@ -180,7 +180,7 @@ export class MegaMenu {
     tag: 'Featured story',
     label: 'How Digital House Identification (DHI) is Transforming Urban Governance',
     url: '/how-startups-are-cutting-cloud-costs-renegotiating-deals-with-service-providers/',
-    image: '/images/home/cs-silvassa.jpg',
+    image: 'images/home/cs-silvassa.jpg',
   };
 
   protected readonly industryLinks: MenuLink[] = [

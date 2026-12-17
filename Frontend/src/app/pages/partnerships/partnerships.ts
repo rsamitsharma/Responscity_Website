@@ -17,7 +17,7 @@ interface Partnership {
   size: number;
 }
 
-const UPLOADS = '/wp-content/uploads/';
+const UPLOADS = 'wp-content/uploads/';
 
 /**
  * The "Partners & Certifications" page. Its URL is /partnerships/ — the menu

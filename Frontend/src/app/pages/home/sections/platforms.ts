@@ -45,7 +45,7 @@ export class PlatformsSection {
         'Multilingual interface',
       ],
       url: '/industries__trashed/citizen_connect_mobile/',
-      image: { src: '/wp-content/uploads/2023/03/Device-14PM.png', width: 431, height: 883, fit: 'contain' },
+      image: { src: 'wp-content/uploads/2023/03/Device-14PM.png', width: 431, height: 883, fit: 'contain' },
     },
     {
       key: 'portal',
@@ -60,7 +60,7 @@ export class PlatformsSection {
         'Take part in polls, sewage and utility surveys',
       ],
       url: '/industries__trashed/citizen_connect_portal/',
-      image: { src: '/wp-content/uploads/2023/03/laptop.png', width: 2548, height: 1421, fit: 'contain' },
+      image: { src: 'wp-content/uploads/2023/03/laptop.png', width: 2548, height: 1421, fit: 'contain' },
     },
     {
       key: 'disaster',
@@ -75,7 +75,7 @@ export class PlatformsSection {
         'Post-disaster analytics and recovery',
       ],
       url: '/solutions/disaster_management/',
-      image: { src: '/images/home/flood-sensor.jpg', width: 900, height: 1146, fit: 'cover' },
+      image: { src: 'images/home/flood-sensor.jpg', width: 900, height: 1146, fit: 'cover' },
     },
     {
       key: 'dcc',
@@ -90,7 +90,7 @@ export class PlatformsSection {
         'GPS-tracked vehicle dispatch',
       ],
       url: '/solutions/dcc/',
-      image: { src: '/images/dcc/dashboard.jpg', width: 1440, height: 900, fit: 'screen' },
+      image: { src: 'images/dcc/dashboard.jpg', width: 1440, height: 900, fit: 'screen' },
     },
   ];
 

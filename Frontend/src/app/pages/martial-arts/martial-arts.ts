@@ -235,22 +235,22 @@ export class MartialArts extends ElementorPage {
   /** Screens from the Spartan app, all 366×792, with names and contact details painted out. */
   protected readonly screens = [
     {
-      src: '/images/martial-arts/app-schedule.jpg',
+      src: 'images/martial-arts/app-schedule.jpg',
       caption: 'Today’s classes and the week ahead',
       alt: 'The overview screen: the next class with its time and centre, then the day’s MMA and Kudo batches on a weekly schedule',
     },
     {
-      src: '/images/martial-arts/app-centres.jpg',
+      src: 'images/martial-arts/app-centres.jpg',
       caption: 'One centre or all of them',
       alt: 'The centre picker: seven centres, each with a tick box, and Select All',
     },
     {
-      src: '/images/martial-arts/app-classes.jpg',
+      src: 'images/martial-arts/app-classes.jpg',
       caption: 'Classes, coaches and places',
       alt: 'The classes list: each class with its coach, centre, packages, days and timings, and how many places are taken',
     },
     {
-      src: '/images/martial-arts/app-menu.jpg',
+      src: 'images/martial-arts/app-menu.jpg',
       caption: 'Every module a tap away',
       alt: 'The menu: Overview, Classes, Coach, Students, Accounts, User Access, Settings, Inquiries and Events',
     },
