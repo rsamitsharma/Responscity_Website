@@ -22,6 +22,13 @@ interface Social {
   icon: string;
 }
 
+interface Certification {
+  label: string;
+  code: string;
+  logo: string;
+  certificateUrl: string;
+}
+
 // Site footer, hosted on the `<div data-elementor-id="1273">` each page template has.
 @Component({
   selector: 'div[data-elementor-id="1273"]',
@@ -119,6 +126,21 @@ export class PageFooter {
         'M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19' +
         'C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14' +
         'C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z',
+    },
+  ];
+
+  protected readonly certifications: Certification[] = [
+    {
+      label: 'ISO 9001:2015 Certified',
+      code: '3050260113123Q',
+      logo: '/images/certifications/iso-9001-2015.png',
+      certificateUrl: '/RSPL_ISO_9001_2015.jpeg',
+    },
+    {
+      label: 'ISO/IEC 27001:2022 Certified',
+      code: '3050260113124IS',
+      logo: '/images/certifications/iso-27001-2022.png',
+      certificateUrl: '/RSPL_ISO_IEC_27001_2022.jpeg',
     },
   ];
 

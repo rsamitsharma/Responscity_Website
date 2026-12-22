@@ -12,6 +12,8 @@ const enquiry = (over: Partial<ContactRequestDto> = {}): ContactRequestDto => ({
     email: 'someone.random@gmail.com',
     phone: '+91 99253 22426',
     project: 'Disaster Management',
+    captchaId: 'test-id',
+    captchaAnswer: '19',
     ...over,
 });
 

@@ -1,5 +1,5 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../../environment/environment';
 import { Reveal } from '../../../shared/reveal';
@@ -8,6 +8,12 @@ interface ContactResponse {
   ok: boolean;
   message: string;
   delivered: boolean;
+}
+
+/** An addition question (e.g. "12 + 7 = ?") drawn as an SVG image by the server. */
+interface CaptchaChallenge {
+  id: string;
+  image: string;
 }
 
 // "Got a project? Let's talk": the ways to reach us and the head office beside the enquiry form.
@@ -21,6 +27,9 @@ interface ContactResponse {
 })
 export class ContactSection {
   private readonly http = inject(HttpClient);
+  private readonly destroyRef = inject(DestroyRef);
+  private activeAudio: HTMLAudioElement | null = null;
+  private activeAudioUrl: string | null = null;
 
   /** Ways to reach us, each with a stroke icon (24 × 24 paths). */
   protected readonly channels = [
@@ -83,6 +92,85 @@ export class ContactSection {
   ];
   protected readonly busy = signal(false);
   protected readonly result = signal<{ ok: boolean; text: string } | null>(null);
+  protected readonly captcha = signal<CaptchaChallenge | null>(null);
+  protected readonly captchaLoading = signal(false);
+  protected readonly captchaSpeaking = signal(false);
+  protected readonly captchaError = signal<string | null>(null);
+
+  constructor() {
+    this.destroyRef.onDestroy(() => this.stopAudio());
+    afterNextRender(() => {
+      void this.loadCaptcha();
+    });
+  }
+
+  protected async loadCaptcha(): Promise<void> {
+    this.stopAudio();
+    this.captchaLoading.set(true);
+    this.captchaError.set(null);
+    try {
+      const challenge = await firstValueFrom(
+        this.http.get<CaptchaChallenge>(`${environment.url}/contact/captcha`),
+      );
+      this.captcha.set(challenge);
+    } catch {
+      this.captcha.set(null);
+      this.captchaError.set('Could not load CAPTCHA. Please click refresh to try again.');
+    } finally {
+      this.captchaLoading.set(false);
+    }
+  }
+
+  protected async playCaptchaAudio(): Promise<void> {
+    const challenge = this.captcha();
+    if (!challenge || this.captchaSpeaking()) return;
+
+    this.stopAudio();
+    this.captchaSpeaking.set(true);
+    this.captchaError.set(null);
+    try {
+      const wav = await firstValueFrom(
+        this.http.get(`${environment.url}/contact/captcha/${encodeURIComponent(challenge.id)}/audio`, {
+          responseType: 'blob',
+        }),
+      );
+      const url = URL.createObjectURL(wav);
+      const audio = new Audio(url);
+      this.activeAudio = audio;
+      this.activeAudioUrl = url;
+      const cleanup = () => {
+        this.stopAudio();
+        this.captchaSpeaking.set(false);
+      };
+      audio.onended = cleanup;
+      audio.onerror = () => {
+        cleanup();
+        this.captchaError.set('Could not play CAPTCHA audio. Please refresh the question.');
+      };
+      await audio.play();
+    } catch (err) {
+      this.stopAudio();
+      this.captchaSpeaking.set(false);
+      let message = 'Audio playback is unavailable right now. Please refresh the question.';
+      if (err instanceof HttpErrorResponse && err.status === 404) {
+        message = 'CAPTCHA expired. Please refresh to hear a new question.';
+      }
+      this.captchaError.set(message);
+    }
+  }
+
+  private stopAudio(): void {
+    if (this.activeAudio) {
+      this.activeAudio.onended = null;
+      this.activeAudio.onerror = null;
+      this.activeAudio.pause();
+      this.activeAudio = null;
+    }
+    if (this.activeAudioUrl) {
+      URL.revokeObjectURL(this.activeAudioUrl);
+      this.activeAudioUrl = null;
+    }
+  }
 
   protected async send(event: SubmitEvent): Promise<void> {
     event.preventDefault();
@@ -90,6 +178,12 @@ export class ContactSection {
     // The browser's own required / type=email checks first, so the user gets
     // the native bubbles instead of a round trip.
     if (this.busy() || !form.reportValidity()) return;
+
+    const challenge = this.captcha();
+    if (!challenge) {
+      this.captchaError.set('Please refresh the CAPTCHA and try again.');
+      return;
+    }
 
     const data = new FormData(form);
     const text = (name: string) => String(data.get(name) ?? '').trim();
@@ -99,18 +193,33 @@ export class ContactSection {
       phone: text('phone'),
       project: text('project'),
       message: text('message') || undefined,
-      nda: data.has('nda'),
+      captchaId: challenge.id,
+      captchaAnswer: text('captcha'),
       page: location.pathname,
     };
 
     this.busy.set(true);
     this.result.set(null);
+    this.captchaError.set(null);
     try {
       const res = await firstValueFrom(this.http.post<ContactResponse>(`${environment.url}/contact`, payload));
       form.reset();
       this.result.set({ ok: true, text: res.message });
-    } catch {
-      this.result.set({ ok: false, text: 'Sorry, the request could not be sent. Please try again.' });
+      void this.loadCaptcha();
+    } catch (err) {
+      const input = form.querySelector<HTMLInputElement>('#contact-captcha');
+      if (input) input.value = '';
+      let message = 'Sorry, the request could not be sent. Please try again.';
+      if (err instanceof HttpErrorResponse) {
+        const bodyMessage = err.error?.message;
+        if (typeof bodyMessage === 'string' && bodyMessage.trim()) {
+          message = bodyMessage;
+        } else if (Array.isArray(bodyMessage) && bodyMessage.length) {
+          message = bodyMessage.join(' ');
+        }
+      }
+      this.result.set({ ok: false, text: message });
+      void this.loadCaptcha();
     } finally {
       this.busy.set(false);
     }

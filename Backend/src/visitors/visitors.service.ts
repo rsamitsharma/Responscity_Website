@@ -1,6 +1,9 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { WebsiteVisitTable } from 'src/database/tables/website-visit.model';
 
+/** The number the public counter starts from; real visits are added on top. */
+const STARTING_COUNT = 3452;
+
 /** Today's date in India, as YYYY-MM-DD. */
 const today = () =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(
@@ -32,8 +35,9 @@ export class VisitorsService implements OnModuleInit {
     return this.total();
   }
 
-  /** All visits since the counter started (soft-deleted days excluded). */
+  /** STARTING_COUNT plus all visits recorded so far (soft-deleted days excluded). */
   async total(): Promise<number> {
-    return Number((await WebsiteVisitTable.sum('visits')) ?? 0);
+    const recorded = Number((await WebsiteVisitTable.sum('visits')) ?? 0);
+    return STARTING_COUNT + recorded;
   }
 }
