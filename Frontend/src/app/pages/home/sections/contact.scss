@@ -281,27 +281,120 @@
   resize: vertical;
 }
 
-.enquiry .field--check {
-  gap: 10px;
+.enquiry .field--captcha {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
 
-  input {
-    flex-shrink: 0;
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    padding: 0;
-    accent-color: $accent;
-    cursor: pointer;
+.captcha-top {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.captcha-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 320px;
+  height: 74px;
+  border: 1px solid rgba($navy, 0.28);
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+  }
+}
+
+.captcha-loading {
+  font-family: var(--rc-font-body);
+  font-size: 13px;
+  color: rgba($navy, 0.55);
+}
+
+.captcha-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.captcha-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba($navy, 0.28);
+  border-radius: 6px;
+  background: $surface;
+  color: $navy;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+
+  &:hover:not(:disabled) {
+    border-color: $accent;
+    background: #fff;
+    color: $accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.captcha-caption {
+  margin: 0;
+  font-family: var(--rc-font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  color: $copy;
+}
+
+.captcha-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 364px;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
   }
 
   label {
+    flex-shrink: 0;
     margin: 0;
-    font-family: var(--rc-font-body);
-    font-weight: 400;
-    font-size: 14px;
-    color: $copy;
-    cursor: pointer;
+    font-family: var(--rc-font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    color: $navy;
   }
+}
+
+.captcha-error {
+  margin: 0;
+  font-family: var(--rc-font-body);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #c0262d;
 }
 
 .submit-row {

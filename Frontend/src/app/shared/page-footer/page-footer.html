@@ -10,15 +10,27 @@
                     Innovative technology solutions for urban development, disaster management, and governance.
                 </p>
             </div>
-            <ul class="footer-social">
-                @for (social of socials; track social.label) {
-                    <li>
-                        <a [href]="social.url" target="_blank" rel="noopener" [attr.aria-label]="social.label">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="social.icon" /></svg>
+            <div class="footer-brand__meta">
+                <ul class="footer-social">
+                    @for (social of socials; track social.label) {
+                        <li>
+                            <a [href]="social.url" target="_blank" rel="noopener" [attr.aria-label]="social.label">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="social.icon" /></svg>
+                            </a>
+                        </li>
+                    }
+                </ul>
+                <div class="footer-certifications" aria-label="ISO Certifications">
+                    @for (cert of certifications; track cert.code) {
+                        <a class="cert-badge" [href]="cert.certificateUrl" target="_blank" rel="noopener"
+                            [attr.aria-label]="cert.label + ' — Certificate ' + cert.code + ' (opens in a new tab)'"
+                            [title]="cert.label + ' (' + cert.code + ')'">
+                            <img [src]="cert.logo" [alt]="cert.label + ' — ' + cert.code" width="440" height="440"
+                                loading="lazy">
                         </a>
-                    </li>
-                }
-            </ul>
+                    }
+                </div>
+            </div>
         </div>
 
         @for (column of columns; track column.heading) {

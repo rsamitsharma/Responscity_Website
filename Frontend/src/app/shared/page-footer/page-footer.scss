@@ -120,6 +120,22 @@ svg {
   color: rgba(255, 255, 255, 0.7);
 }
 
+.footer-brand__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  @include tablet {
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  @include mobile {
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
 .footer-social {
   display: flex;
   gap: 8px;
@@ -277,6 +293,46 @@ svg {
       content: ' \2197';
       color: $tint;
     }
+  }
+}
+
+// Compact ISO badges nested under the brand column so the footer stays the same height.
+.footer-certifications {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cert-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s $ease, box-shadow 0.25s;
+
+  img {
+    display: block;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+
+    @include mobile {
+      width: 56px;
+      height: 56px;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $tint;
+    outline-offset: 3px;
   }
 }
 
