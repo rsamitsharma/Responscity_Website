@@ -133,14 +133,14 @@ export class PageFooter {
     {
       label: 'ISO 9001:2015 Certified',
       code: '3050260113123Q',
-      logo: '/images/certifications/iso-9001-2015.png',
-      certificateUrl: '/RSPL_ISO_9001_2015.jpeg',
+      logo: 'images/certifications/iso-9001-2015.png',
+      certificateUrl: 'RSPL_ISO_9001_2015.jpeg',
     },
     {
       label: 'ISO/IEC 27001:2022 Certified',
       code: '3050260113124IS',
-      logo: '/images/certifications/iso-27001-2022.png',
-      certificateUrl: '/RSPL_ISO_IEC_27001_2022.jpeg',
+      logo: 'images/certifications/iso-27001-2022.png',
+      certificateUrl: 'RSPL_ISO_IEC_27001_2022.jpeg',
     },
   ];
 
