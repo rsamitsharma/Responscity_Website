@@ -53,14 +53,14 @@ export class DisasterManagementPost extends ElementorPage {
   // each square crop on the hardware (and the camera watermark out of frame).
   protected readonly photos = [
     {
-      src: '/wp-content/uploads/2025/07/image-2.png',
+      src: 'wp-content/uploads/2025/07/image-2.png',
       alt: 'A Responscity alarm panel with a flashing beacon and hooter',
       position: '50% 50%',
     },
-    { src: '/wp-content/uploads/2025/07/image-1-3.png', alt: 'A caged Responscity siren on a rooftop', position: '50% 55%' },
-    { src: '/wp-content/uploads/2025/07/image.png', alt: 'A water-level sensor on an arm above a river', position: '50% 50%' },
+    { src: 'wp-content/uploads/2025/07/image-1-3.png', alt: 'A caged Responscity siren on a rooftop', position: '50% 55%' },
+    { src: 'wp-content/uploads/2025/07/image.png', alt: 'A water-level sensor on an arm above a river', position: '50% 50%' },
     {
-      src: '/wp-content/uploads/2025/07/image-3.png',
+      src: 'wp-content/uploads/2025/07/image-3.png',
       alt: 'A bridge pier with a water-level sensor mounted on top',
       position: '50% 0%',
     },

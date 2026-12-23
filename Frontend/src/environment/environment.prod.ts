@@ -1,6 +1,6 @@
 import { Environment } from '../app/models/global.model';
 
 export const environment: Environment = {
-  url: '/api',
+  url: 'https://api.responscity.com/api',
   production: true,
 };

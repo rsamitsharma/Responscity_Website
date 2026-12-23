@@ -10,7 +10,7 @@
     <div id="main" role="main" class="vamtam-main layout-full">
       <article class="dmp-page">
         <app-case-study-layout heading="Disaster Management System" [tags]="tags"
-          photo="/wp-content/uploads/2023/03/kelly-sikkema-_whs7FPfkwQ-unsplash.jpg" url="/disaster_management/">
+          photo="wp-content/uploads/2023/03/kelly-sikkema-_whs7FPfkwQ-unsplash.jpg" url="/disaster_management/">
           <div class="dmp-body">
             <!-- Overview -->
             <section class="sol-pair" aria-labelledby="dmp-overview-title">
@@ -80,7 +80,7 @@
               <ul class="sol-impacts">
                 @for (impact of impacts; track impact.title; let i = $index) {
                   <li class="sol-impact" appReveal="fadeInUp" [revealDelay]="i * 100">
-                    <img class="sol-impact__icon" [src]="'/images/disaster-management-post/' + impact.icon + '.svg'"
+                    <img class="sol-impact__icon" [src]="'images/disaster-management-post/' + impact.icon + '.svg'"
                       width="56" height="56" alt="">
                     <h3 class="sol-impact__title">{{ impact.title }}</h3>
                     <p class="sol-impact__text">{{ impact.text }}</p>

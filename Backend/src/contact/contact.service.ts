@@ -1,15 +1,26 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { EmailService } from '../services/email.service';
 import { TemplateService } from '../services/template.service';
 import { ContactRequestDto } from './dto/contact-request.dto';
+import responscityLogo from '../templates/assets/responscity-logo.png';
+import socialFacebook from '../templates/assets/social-facebook.png';
+import socialLinkedin from '../templates/assets/social-linkedin.png';
+import socialX from '../templates/assets/social-x.png';
+import socialYoutube from '../templates/assets/social-youtube.png';
 
 // The email's images travel inside it as inline attachments, so they show even where
 // remote images are blocked. Each is a PNG in templates/assets, named by its cid;
-// nest-cli copies them into dist/ next to the templates.
-const ASSETS = join(__dirname, '..', 'templates', 'assets');
+// webpack builds them into dist/main.js as data URIs (see webpack.config.js).
+const ASSETS: Record<string, string> = {
+    'responscity-logo': responscityLogo,
+    'social-facebook': socialFacebook,
+    'social-linkedin': socialLinkedin,
+    'social-x': socialX,
+    'social-youtube': socialYoutube,
+};
 const LOGO = 'responscity-logo';
 
 /** The company's profiles, as in the website footer, shown as icons in the email footer. */
@@ -79,7 +90,8 @@ export class ContactService {
             text,
             attachments: IMAGES.map((image) => ({
                 filename: `${image}.png`,
-                path: join(ASSETS, `${image}.png`),
+                content: Buffer.from(this.dataUri(image).split(',')[1] ?? '', 'base64'),
+                contentType: 'image/png',
                 cid: image,
             })),
         });
@@ -89,11 +101,7 @@ export class ContactService {
     }
 
     private dataUri(image: string): string {
-        try {
-            return `data:image/png;base64,${readFileSync(join(ASSETS, `${image}.png`)).toString('base64')}`;
-        } catch {
-            return ''; // the alt text stands in
-        }
+        return ASSETS[image] ?? ''; // empty: the alt text stands in
     }
 
     private writePreview(html: string): string {

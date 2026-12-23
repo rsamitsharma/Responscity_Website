@@ -107,22 +107,22 @@ export class Fitness extends ElementorPage {
   /** Screens from the member app, all 366×800. */
   protected readonly screens = [
     {
-      src: '/images/athletica/app-login.jpg',
+      src: 'images/athletica/app-login.jpg',
       caption: 'Sign in with a WhatsApp code',
       alt: 'The sign-in screen, asking for the verification code sent to the member’s phone',
     },
     {
-      src: '/images/athletica/app-home.jpg',
+      src: 'images/athletica/app-home.jpg',
       caption: 'Package and gym streak',
       alt: 'The home screen: the member’s current package, how much of it is used, and their gym streak',
     },
     {
-      src: '/images/athletica/app-attendance.jpg',
+      src: 'images/athletica/app-attendance.jpg',
       caption: 'Attendance calendar',
       alt: 'The attendance screen: a calendar of the month’s visits and an activity log',
     },
     {
-      src: '/images/athletica/app-profile.jpg',
+      src: 'images/athletica/app-profile.jpg',
       caption: 'Profile and packages',
       alt: 'The profile screen: the member’s details and a My Packages button',
     },

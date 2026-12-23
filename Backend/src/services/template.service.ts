@@ -1,7 +1,14 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { Injectable } from '@nestjs/common';
 import * as handlebars from 'handlebars';
+import contactRequest from '../templates/contact-request.hbs';
+import contactRequestText from '../templates/contact-request.text.hbs';
+
+// The templates are built into dist/main.js by webpack (see webpack.config.js),
+// so nothing is read from disk at runtime.
+const SOURCES: Record<string, string> = {
+    'contact-request': contactRequest,
+    'contact-request.text': contactRequestText,
+};
 
 /**
  * Renders the Handlebars email templates in `src/templates`.
@@ -37,11 +44,11 @@ export class TemplateService {
         let template = this.cache.get(name);
 
         if (!template) {
-            // Resolved relative to this file, so it works both from src/ (ts-node)
-            // and from dist/ after a build — nest-cli copies the .hbs files across.
-            template = this.hb.compile(
-                readFileSync(join(__dirname, '..', 'templates', `${name}.hbs`), 'utf8'),
-            );
+            const source = SOURCES[name];
+            if (source === undefined) {
+                throw new Error(`Unknown email template: ${name}`);
+            }
+            template = this.hb.compile(source);
             this.cache.set(name, template);
         }
 

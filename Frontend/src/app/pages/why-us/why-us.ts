@@ -80,23 +80,23 @@ export class WhyUs extends ElementorPage {
   protected readonly logos: Logo[] = [
     {
       name: 'Intel Technology Provider',
-      src: '/wp-content/uploads/2023/03/ND-ty6SkWNaiYy3I6E9J3lgFJJIeuHzzcdx74aHvaQ-9PFabsPmUhe_uKKqItjbtrcbw.png',
+      src: 'wp-content/uploads/2023/03/ND-ty6SkWNaiYy3I6E9J3lgFJJIeuHzzcdx74aHvaQ-9PFabsPmUhe_uKKqItjbtrcbw.png',
       width: 158,
       height: 166,
       size: 64,
     },
     {
       name: 'Microsoft Gold Partner',
-      src: '/wp-content/uploads/2023/03/kisspng-microsoft-certified-partner-microsoft-partner-netw-partner-5b13fff40de7b5.358475291528037364057.png',
+      src: 'wp-content/uploads/2023/03/kisspng-microsoft-certified-partner-microsoft-partner-netw-partner-5b13fff40de7b5.358475291528037364057.png',
       width: 300,
       height: 77,
       size: 40,
     },
-    { name: 'NASSCOM', src: '/wp-content/uploads/2025/07/NASSCOM_logo.svg.png', width: 1024, height: 161, size: 26 },
-    { name: 'Government of India', src: '/wp-content/uploads/2025/07/SS.png', width: 167, height: 300, size: 84 },
-    { name: 'Dubai Airport Freezone', src: '/wp-content/uploads/2025/07/DAFZA1-1.png', width: 300, height: 156, size: 60 },
-    { name: 'Bank of Baroda', src: '/wp-content/uploads/2025/07/BOB.png', width: 300, height: 168, size: 88 },
-    { name: 'Esri', src: '/wp-content/uploads/2025/07/ESRI_logo_logotype.png', width: 300, height: 123, size: 44 },
-    { name: 'IIM Ahmedabad', src: '/wp-content/uploads/2025/07/IIM_Ahm-1.png', width: 300, height: 300, size: 80 },
+    { name: 'NASSCOM', src: 'wp-content/uploads/2025/07/NASSCOM_logo.svg.png', width: 1024, height: 161, size: 26 },
+    { name: 'Government of India', src: 'wp-content/uploads/2025/07/SS.png', width: 167, height: 300, size: 84 },
+    { name: 'Dubai Airport Freezone', src: 'wp-content/uploads/2025/07/DAFZA1-1.png', width: 300, height: 156, size: 60 },
+    { name: 'Bank of Baroda', src: 'wp-content/uploads/2025/07/BOB.png', width: 300, height: 168, size: 88 },
+    { name: 'Esri', src: 'wp-content/uploads/2025/07/ESRI_logo_logotype.png', width: 300, height: 123, size: 44 },
+    { name: 'IIM Ahmedabad', src: 'wp-content/uploads/2025/07/IIM_Ahm-1.png', width: 300, height: 300, size: 80 },
   ];
 }

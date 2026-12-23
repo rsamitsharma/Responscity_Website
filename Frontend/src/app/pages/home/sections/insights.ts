@@ -16,6 +16,6 @@ export class InsightsSection {
       'Bharuch, Daman, and Silvassa.',
     url: '/how-chat-gpt-is-revolutionizing-the-way-we-find-information/',
     tag: 'AI',
-    image: '/wp-content/uploads/2023/03/2151810138.jpg',
+    image: 'wp-content/uploads/2023/03/2151810138.jpg',
   };
 }

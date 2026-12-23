@@ -10,7 +10,7 @@
     <div id="main" role="main" class="vamtam-main layout-full">
       <article class="cc-page">
         <app-case-study-layout heading="Citizen Connect Mobile App" [tags]="tags"
-          photo="/wp-content/uploads/2023/03/Mockup-7.png" url="/citizen_connect/">
+          photo="wp-content/uploads/2023/03/Mockup-7.png" url="/citizen_connect/">
           <div class="cc-body">
             <!-- Overview -->
             <section class="sol-pair" aria-labelledby="cc-overview-title">
@@ -43,7 +43,7 @@
             <!-- What we did, beside the app's screens -->
             <section class="sol-section sol-split" aria-labelledby="cc-work-title">
               <figure class="sol-split__photo" appReveal="fadeInUp">
-                <img src="/wp-content/uploads/2023/03/Group-1171274686.png" width="1600" height="2350" loading="lazy"
+                <img src="wp-content/uploads/2023/03/Group-1171274686.png" width="1600" height="2350" loading="lazy"
                   decoding="async" alt="Citizen Connect app screens">
               </figure>
               <div appReveal="fadeInUp" [revealDelay]="150">
@@ -79,7 +79,7 @@
               <ul class="sol-impacts">
                 @for (impact of impacts; track impact.title; let i = $index) {
                   <li class="sol-impact" appReveal="fadeInUp" [revealDelay]="i * 100">
-                    <img class="sol-impact__icon" [src]="'/images/citizen-connect/' + impact.icon + '.svg'" width="56"
+                    <img class="sol-impact__icon" [src]="'images/citizen-connect/' + impact.icon + '.svg'" width="56"
                       height="56" alt="">
                     <h3 class="sol-impact__title">{{ impact.title }}</h3>
                     <p class="sol-impact__text">{{ impact.text }}</p>

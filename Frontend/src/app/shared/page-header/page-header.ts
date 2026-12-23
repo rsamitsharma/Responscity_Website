@@ -33,9 +33,9 @@ export class PageHeader {
   private lastY = 0;
 
   protected readonly logo = {
-    src: '/wp-content/uploads/2025/07/cropped-Layer_x0020_1-Copy.png',
+    src: 'wp-content/uploads/2025/07/cropped-Layer_x0020_1-Copy.png',
     srcset:
-      '/wp-content/uploads/2025/07/cropped-Layer_x0020_1-Copy.png 470w, /wp-content/uploads/2025/07/cropped-Layer_x0020_1-Copy-300x62.png 300w',
+      'wp-content/uploads/2025/07/cropped-Layer_x0020_1-Copy.png 470w, wp-content/uploads/2025/07/cropped-Layer_x0020_1-Copy-300x62.png 300w',
   };
 
   protected readonly desktopLinks: NavLink[] = [

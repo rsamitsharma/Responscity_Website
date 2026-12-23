@@ -46,7 +46,7 @@ export class About extends ElementorPage {
       text:
         'With a vision to revolutionize governance, we partnered with Vapi Nagarpalika, implementing a Complaint ' +
         'Management System, RFID tracking, and a prototype Waste Management System for smarter civic operations.',
-      image: { src: '/wp-content/uploads/2025/07/71994a_c688970460414816845980959862dfcemv2.png', width: 1024, height: 566 },
+      image: { src: 'wp-content/uploads/2025/07/71994a_c688970460414816845980959862dfcemv2.png', width: 1024, height: 566 },
     },
     {
       year: '2017',
@@ -54,7 +54,7 @@ export class About extends ElementorPage {
       text:
         'We enhanced public safety with the E-Megh Early Warning System in Valsad, providing real-time alerts ' +
         'and improved disaster response.',
-      image: { src: '/wp-content/uploads/2023/03/June-23.png', width: 820, height: 1024 },
+      image: { src: 'wp-content/uploads/2023/03/June-23.png', width: 820, height: 1024 },
     },
     {
       year: '2018',
@@ -63,7 +63,7 @@ export class About extends ElementorPage {
         'From deploying a CRM Project in Silvassa to delivering customized tech solutions for Dudh Mandli, we ' +
         'strengthened our footprint in governance and enterprise solutions. We also provided a personalized gym ' +
         'management system for Athletica Fitness.',
-      image: { src: '/wp-content/uploads/2023/03/2151672432.png', width: 696, height: 1024 },
+      image: { src: 'wp-content/uploads/2023/03/2151672432.png', width: 696, height: 1024 },
     },
     {
       year: '2019',
@@ -71,7 +71,7 @@ export class About extends ElementorPage {
       text:
         'By implementing the Silvassa Street Vendor Module, we enabled better management and support for small ' +
         'businesses, ensuring organized urban commerce.',
-      image: { src: '/wp-content/uploads/2025/07/2151823063.jpg', width: 1024, height: 683 },
+      image: { src: 'wp-content/uploads/2025/07/2151823063.jpg', width: 1024, height: 683 },
     },
     {
       year: '2025',
@@ -79,7 +79,7 @@ export class About extends ElementorPage {
       text:
         'We developed a comprehensive suite of solutions to tackle challenges in governance services and ' +
         'disaster management, setting a new standard for digital transformation.',
-      image: { src: '/wp-content/uploads/2023/03/2150913310.jpg', width: 1024, height: 778 },
+      image: { src: 'wp-content/uploads/2023/03/2150913310.jpg', width: 1024, height: 778 },
     },
   ];
 

@@ -10,7 +10,7 @@
     <div id="main" role="main" class="vamtam-main layout-full">
       <article class="dhi-page">
         <app-case-study-layout heading="Digital House Identification" [tags]="tags"
-          photo="/wp-content/uploads/2023/03/108504.jpg" url="/dhi/">
+          photo="wp-content/uploads/2023/03/108504.jpg" url="/dhi/">
           <div class="dhi-body">
             <!-- Overview -->
             <section class="sol-pair" aria-labelledby="dhi-overview-title">
@@ -42,7 +42,7 @@
             <!-- The challenge -->
             <section class="sol-section sol-split" aria-labelledby="dhi-challenge-title">
               <figure class="sol-split__photo dhi-photo" appReveal="fadeInUp">
-                <img src="/wp-content/uploads/2025/07/beautiful-bildings-with-lights-hong-kong-2.jpg" width="742"
+                <img src="wp-content/uploads/2025/07/beautiful-bildings-with-lights-hong-kong-2.jpg" width="742"
                   height="1024" loading="lazy" decoding="async" alt="A city at night, with light trails along its roads">
               </figure>
               <div appReveal="fadeInUp" [revealDelay]="150">
@@ -98,7 +98,7 @@
               <ul class="sol-impacts">
                 @for (impact of impacts; track impact.title; let i = $index) {
                   <li class="sol-impact" appReveal="fadeInUp" [revealDelay]="i * 100">
-                    <img class="sol-impact__icon" [src]="'/images/dhi/' + impact.icon + '.svg'" width="56" height="56"
+                    <img class="sol-impact__icon" [src]="'images/dhi/' + impact.icon + '.svg'" width="56" height="56"
                       alt="">
                     <h3 class="sol-impact__title">{{ impact.title }}</h3>
                     <p class="sol-impact__text">{{ impact.text }}</p>

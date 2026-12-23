@@ -22,7 +22,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: 'Spartan: One System for a Martial Arts Academy Across Eight Centres',
     url: '/case-studies/spartan-martial-arts/',
     topic: 'Martial arts',
-    image: { src: '/images/martial-arts/case-hero.jpg', width: 1600, height: 1200 },
+    image: { src: 'images/martial-arts/case-hero.jpg', width: 1600, height: 1200 },
     excerpt:
       'Spartan runs a Kudo and MMA academy with eight centres in Gujarat and Mumbai: admissions, classes, ' +
       'face-scan attendance, belts and fees, on the web and in an app for Android and iOS.',
@@ -31,7 +31,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: 'iWaste: Tracking Industrial Waste from Pickup to Power',
     url: '/case-studies/iwaste-waste-to-energy/',
     topic: 'Waste to energy',
-    image: { src: '/images/iwaste/modules-crop.jpg', width: 960, height: 720, position: '0 0' },
+    image: { src: 'images/iwaste/modules-crop.jpg', width: 960, height: 720, position: '0 0' },
     excerpt:
       'An ERP for a waste-to-energy company: customers, pickups and GPS-tracked trucks, the weighbridge and lab, ' +
       'fuel, steam and power, and billing, in one system.',
@@ -40,7 +40,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: 'Running National Kudo Championships with STRADIA',
     url: '/case-studies/kudo-championships/',
     topic: 'Sports & events',
-    image: { src: '/images/kudo/kudo-fight.jpg', width: 1536, height: 1024 },
+    image: { src: 'images/kudo/kudo-fight.jpg', width: 1536, height: 1024 },
     excerpt:
       'Responscity built STRADIA for Kudo International Federation India to run championships end to end: ' +
       'registration, draws, ring schedules, live scoring and results for more than 1,800 players.',
@@ -49,7 +49,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: 'Disaster Command Center for Industrial Safety',
     url: '/case-studies/disaster-command-center/',
     topic: 'Industrial safety',
-    image: { src: '/images/dcc/dashboard.jpg', width: 1440, height: 900 },
+    image: { src: 'images/dcc/dashboard.jpg', width: 1440, height: 900 },
     excerpt:
       'A command system for industrial emergencies around Ankleshwar: 91 factories, 28 emergency bases and 23 ' +
       'GPS-tracked vehicles on one live map, with the response raised level by level.',
@@ -58,7 +58,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: 'Athletica Fitness: a Multi-Sport Club, Online and in Every Pocket',
     url: '/case-studies/athletica-fitness/',
     topic: 'Sports & fitness',
-    image: { src: '/images/athletica/gym-floor.jpg', width: 1600, height: 1066 },
+    image: { src: 'images/athletica/gym-floor.jpg', width: 1600, height: 1066 },
     excerpt:
       'A gym management system, a website and a member app for Android and iOS for Athletica Fitness, a ' +
       'multi-sport club in Surat.',
@@ -67,7 +67,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: 'How Digital House Identification (DHI) is Transforming Urban Governance',
     url: '/how-startups-are-cutting-cloud-costs-renegotiating-deals-with-service-providers/',
     topic: 'Smart governance',
-    image: { src: '/wp-content/uploads/2023/04/ibrahim-rifath-9yQuAQkTgHE-unsplash.jpg', width: 1024, height: 683 },
+    image: { src: 'wp-content/uploads/2023/04/ibrahim-rifath-9yQuAQkTgHE-unsplash.jpg', width: 1024, height: 683 },
     excerpt:
       'Traditional municipal records have long suffered from outdated, fragmented, or manual processes—making it ' +
       'difficult for governments to efficiently manage services.',
@@ -76,7 +76,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: 'Disaster Management System',
     url: '/disaster_management/',
     topic: 'Disaster management',
-    image: { src: '/wp-content/uploads/2023/03/kelly-sikkema-_whs7FPfkwQ-unsplash.jpg', width: 1024, height: 768 },
+    image: { src: 'wp-content/uploads/2023/03/kelly-sikkema-_whs7FPfkwQ-unsplash.jpg', width: 1024, height: 768 },
     excerpt:
       'This system provides real-time alerts, coordinated communication, and seamless crisis management tools ' +
       'for district authorities to act swiftly during natural or man-made disasters.',
@@ -85,7 +85,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: 'Digital House Identification',
     url: '/dhi/',
     topic: 'Smart city',
-    image: { src: '/wp-content/uploads/2023/03/108504.jpg', width: 1000, height: 667 },
+    image: { src: 'wp-content/uploads/2023/03/108504.jpg', width: 1000, height: 667 },
     excerpt:
       'To modernize citizen services and reduce resolution delays, Responscity implemented a fully digital ' +
       'grievance redressal system in Silvassa—built on our Digital House Identification (DHI) platform.',
@@ -94,7 +94,7 @@ const CASE_STUDIES: CaseStudy[] = [
     title: 'Citizen Connect Mobile App',
     url: '/citizen_connect/',
     topic: 'Citizen services',
-    image: { src: '/wp-content/uploads/2023/03/Mockup-7.png', width: 1024, height: 592 },
+    image: { src: 'wp-content/uploads/2023/03/Mockup-7.png', width: 1024, height: 592 },
     excerpt:
       'To strengthen direct communication between local government and the public, Responscity developed the ' +
       'Citizen Connect Mobile App — a unified, multilingual platform that puts key municipal services in the hands ' +

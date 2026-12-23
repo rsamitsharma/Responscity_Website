@@ -36,7 +36,7 @@ interface Testimonial {
 })
 export class ReviewsAwards extends ElementorPage {
   protected readonly themeId = 'reviews-awards';
-  protected readonly uploads = '/wp-content/uploads/2025/07/';
+  protected readonly uploads = 'wp-content/uploads/2025/07/';
 
   protected readonly clients: Logo[] = [
     { name: 'Government of Gujarat', file: 'Valsad_Logo-1.png', width: 300, height: 510, size: 84 },
